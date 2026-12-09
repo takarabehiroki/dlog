@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Hiyori" />
+  <meta name="theme-color" content="#0F141B" id="meta-theme-color" />
+  <title>Hiyori - 毎日をととのえるライフログ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    /* =========================================================
+       テーマCSS変数（眩しくない・高コントラスト設計）
+       ========================================================= */
+    :root,
+    [data-theme="dark"] {
+      --bg-outer: #080B0F;
+      --bg-app: #0F141B;
+      --bg-card: #1A222D;
+      --bg-sub: #121821;
+      --bg-hover: #243040;
+      --border: #334155;
+      --border-strong: #475569;
+      --text-main: #F8FAFC;
+      --text-sub: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent: #38BDF8;
+      --accent-text: #082F49;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --success: #34D399;
+      --success-soft: rgba(52, 211, 153, 0.16);
+      --warning: #FBBF24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --sat: #60A5FA;
+      --sun: #F87171;
+      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --nav-bg: rgba(15, 20, 27, 0.96);
+
+      /* コンテンツ別テーマカラー（Dark） */
+      --c-sky: #38BDF8;
+      --c-sky-soft: rgba(56, 189, 248, 0.16);
+      --c-purple: #C084FC;
+      --c-purple-soft: rgba(192, 132, 252, 0.16);
+      --c-emerald: #34D399;
+      --c-emerald-soft: rgba(52, 211, 153, 0.16);
+      --c-amber: #FBBF24;
+      --c-amber-soft: rgba(251, 191, 36, 0.16);
+      --c-indigo: #818CF8;
+      --c-indigo-soft: rgba(129, 140, 248, 0.16);
+      --c-cyan: #22D3EE;
+      --c-cyan-soft: rgba(34, 211, 238, 0.16);
+      --c-orange: #FB923C;
+      --c-orange-soft: rgba(251, 146, 60, 0.16);
+      --c-rose: #FB7185;
+      --c-rose-soft: rgba(251, 113, 133, 0.16);
+      --c-violet: #A78BFA;
+      --c-violet-soft: rgba(167, 139, 250, 0.16);
+      --c-teal: #2DD4BF;
+      --c-teal-soft: rgba(45, 212, 191, 0.16);
+      --c-pink: #F472B6;
+      --c-pink-soft: rgba(244, 114, 182, 0.16);
+      --btn-dark-text: #0B1120;
+    }
+
+    [data-theme="light"] {
+      --bg-outer: #C9C5BC;
+      --bg-app: #DDDAD2;
+      --bg-card: #ECEAE4;
+      --bg-sub: #E2DFD7;
+      --bg-hover: #D5D1C7;
+      --border: #B8B3A6;
+      --border-strong: #8F8A7E;
+      --text-main: #141414;
+      --text-sub: #3F3F46;
+      --text-muted: #52504A;
+      --accent: #0369A1;
+      --accent-text: #F8FAFC;
+      --accent-soft: rgba(3, 105, 161, 0.13);
+      --success: #047857;
+      --success-soft: rgba(4, 120, 87, 0.14);
+      --warning: #B45309;
+      --warning-soft: rgba(180, 83, 9, 0.14);
+      --danger: #B91C1C;
+      --danger-soft: rgba(185, 28, 28, 0.13);
+      --sat: #1D4ED8;
+      --sun: #B91C1C;
+      --shadow-card: 0 3px 10px rgba(20, 20, 20, 0.08);
+      --nav-bg: rgba(236, 234, 228, 0.96);
+
+      /* コンテンツ別テーマカラー（Light） */
+      --c-sky: #0369A1;
+      --c-sky-soft: rgba(3, 105, 161, 0.13);
+      --c-purple: #7E22CE;
+      --c-purple-soft: rgba(126, 34, 206, 0.12);
+      --c-emerald: #047857;
+      --c-emerald-soft: rgba(4, 120, 87, 0.13);
+      --c-amber: #B45309;
+      --c-amber-soft: rgba(180, 83, 9, 0.13);
+      --c-indigo: #4338CA;
+      --c-indigo-soft: rgba(67, 56, 202, 0.12);
+      --c-cyan: #0E7490;
+      --c-cyan-soft: rgba(14, 116, 144, 0.13);
+      --c-orange: #C2410C;
+      --c-orange-soft: rgba(194, 65, 12, 0.13);
+      --c-rose: #BE123C;
+      --c-rose-soft: rgba(190, 18, 60, 0.12);
+      --c-violet: #6D28D9;
+      --c-violet-soft: rgba(109, 40, 217, 0.12);
+      --c-teal: #0F766E;
+      --c-teal-soft: rgba(15, 118, 110, 0.13);
+      --c-pink: #BE185D;
+      --c-pink-soft: rgba(190, 24, 93, 0.12);
+      --btn-dark-text: #F8FAFC;
+    }
+
+    /* タブ連動テーマカラー */
+    #app-shell[data-active-tab="home"]  { --tab-accent: var(--c-sky);     --tab-accent-soft: var(--c-sky-soft); }
+    #app-shell[data-active-tab="news"]  { --tab-accent: var(--c-amber);   --tab-accent-soft: var(--c-amber-soft); }
+    #app-shell[data-active-tab="log"]   { --tab-accent: var(--c-emerald); --tab-accent-soft: var(--c-emerald-soft); }
+    #app-shell[data-active-tab="lists"] { --tab-accent: var(--c-violet);  --tab-accent-soft: var(--c-violet-soft); }
+    #app-shell[data-active-tab="diary"] { --tab-accent: var(--c-pink);    --tab-accent-soft: var(--c-pink-soft); }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* アプリシェル（スマホ全画面・PCは中央430px） */
+    #app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-app);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 480px) {
+      body { padding: 16px 0; }
+      #app-shell {
+        min-height: calc(100dvh - 32px);
+        max-height: 900px;
+        height: calc(100dvh - 32px);
+        border-radius: 32px;
+        border: 2px solid var(--border-strong);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+      }
+      #main-scroll {
+        overflow-y: auto;
+        flex: 1;
+      }
+    }
+
+    /* 共通テーマクラス */
+    .t-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+    .t-sub {
+      background-color: var(--bg-sub);
+      border: 1.5px solid var(--border);
+    }
+    .t-input {
+      background-color: var(--bg-sub);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .t-input::placeholder {
+      color: var(--text-muted);
+    }
+    .t-input:focus {
+      border-color: var(--accent);
+    }
+    .t-btn-primary {
+      background-color: var(--tab-accent, var(--accent));
+      color: var(--btn-dark-text);
+      border: 1.5px solid var(--tab-accent, var(--accent));
+      font-weight: 700;
+    }
+    .t-btn-secondary {
+      background-color: var(--bg-sub);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-strong);
+      font-weight: 700;
+    }
+    .t-btn-secondary:hover {
+      background-color: var(--bg-hover);
+    }
+
+    /* ボトムナビのアクティブインジケーター（タブカラー連動） */
+    .nav-btn {
+      position: relative;
+      color: var(--text-muted);
+    }
+    .nav-btn.active {
+      color: var(--tab-accent, var(--accent));
+    }
+    .nav-btn.active::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 3.5px;
+      border-radius: 999px;
+      background-color: var(--tab-accent, var(--accent));
+    }
+
+    /* コンテンツ別カラー枠線カード */
+    .card-accent {
+      border-width: 2px !important;
+    }
+
+    /* =========================================================
+       全体の文字サイズ拡大（高視認性スケール）
+       ========================================================= */
+    .text-\[10px\] { font-size: 12px !important; line-height: 1.45 !important; }
+    .text-\[11px\] { font-size: 13px !important; line-height: 1.45 !important; }
+    .text-xs       { font-size: 14px !important; line-height: 1.5 !important; }
+    .text-sm       { font-size: 16px !important; line-height: 1.55 !important; }
+    .text-base     { font-size: 18px !important; line-height: 1.5 !important; }
+    .text-lg       { font-size: 20px !important; line-height: 1.4 !important; }
+    .text-xl       { font-size: 23px !important; line-height: 1.35 !important; }
+    .text-2xl      { font-size: 27px !important; line-height: 1.3 !important; }
+    .text-4xl      { font-size: 42px !important; line-height: 1.15 !important; }
+
+    /* 横並びボタン・ボトムナビのはみ出し防止調整 */
+    .nav-btn span {
+      font-size: 11.5px !important;
+      white-space: nowrap;
+    }
+    .list-cat-btn {
+      font-size: 12.5px !important;
+      white-space: nowrap;
+    }
+    .t-btn-danger {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid var(--danger);
+      font-weight: 700;
+    }
+    .t-badge-accent {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .t-badge-success {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+    .t-badge-warning {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning);
+    }
+    .t-badge-danger {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    /* タブ切替 */
+    .tab-pane {
+      display: none;
+      animation: fadeSlide 0.2s ease-out;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* セーフエリア対応 */
+    .pb-safe-nav {
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+    .nav-safe-bottom {
+      padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* トースト */
+    #toast {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+    #toast.hide {
+      opacity: 0;
+      transform: translate(-50%, 14px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell" data-active-tab="home">
+    <!-- ========================================== -->
+    <!-- 固定トップヘッダー（日付＋テーマ切替＋設定）  -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-20 px-4 pt-3.5 pb-3 border-b-[2px] flex items-center justify-between gap-2 transition-colors duration-200" style="background-color: var(--nav-bg); border-color: var(--tab-accent, var(--border)); backdrop-filter: blur(10px);">
+      <div class="min-w-0">
+        <div class="flex items-baseline gap-2">
+          <span id="header-date-main" class="text-xl font-extrabold tracking-tight" style="color: var(--text-main);">--/--</span>
+          <span id="header-date-dow" class="text-sm font-extrabold px-2 py-0.5 rounded-md border" style="background-color: var(--bg-sub); border-color: var(--border-strong); color: var(--text-main);">(-)</span>
+          <span id="header-date-year" class="text-xs font-semibold" style="color: var(--text-muted);">----</span>
+        </div>
+        <p id="header-greeting" class="text-xs font-semibold mt-0.5 truncate" style="color: var(--text-sub);">こんにちは</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle-btn" aria-label="テーマ切替" title="ダーク/ライト切替" class="w-10 h-10 rounded-xl t-btn-secondary flex items-center justify-center text-lg active:scale-95 transition">
+          🌙
+        </button>
+        <button id="open-settings-btn" aria-label="設定を開く" title="設定・バックアップ" class="w-10 h-10 rounded-xl t-btn-secondary flex items-center justify-center text-lg active:scale-95 transition">
+          <i class="ph-bold ph-gear"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- メインスクロール領域                         -->
+    <!-- ========================================== -->
+    <main id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar pb-safe-nav px-4 pt-4">
+
+      <!-- ========================================== -->
+      <!-- 1. ホームタブ                               -->
+      <!-- ========================================== -->
+      <section id="tab-home" class="tab-pane active space-y-4">
+
+        <!-- 天気カード（今日・明日 2日分 / スカイブルー） -->
+        <div class="t-card card-accent rounded-2xl p-4 space-y-3.5" style="border-color: var(--c-sky);">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="ph-fill ph-map-pin text-base" style="color: var(--c-sky);"></i>
+              <select id="city-select" aria-label="都市を選択" class="t-input rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer">
+                <option value="kanazawa">金沢</option>
+                <option value="tokyo">東京</option>
+                <option value="yokohama">横浜</option>
+                <option value="osaka">大阪</option>
+                <option value="kyoto">京都</option>
+                <option value="kobe">神戸</option>
+                <option value="nagoya">名古屋</option>
+                <option value="sapporo">札幌</option>
+                <option value="sendai">仙台</option>
+                <option value="niigata">新潟</option>
+                <option value="nagano">長野</option>
+                <option value="shizuoka">静岡</option>
+                <option value="hiroshima">広島</option>
+                <option value="okayama">岡山</option>
+                <option value="takamatsu">高松</option>
+                <option value="fukuoka">福岡</option>
+                <option value="kagoshima">鹿児島</option>
+                <option value="naha">那覇</option>
+              </select>
+            </div>
+            <button id="refresh-weather-btn" class="t-btn-secondary px-2.5 py-1 rounded-lg text-xs flex items-center gap-1 active:scale-95 transition">
+              <i class="ph-bold ph-arrows-clockwise"></i> 更新
+            </button>
+          </div>
+
+          <!-- 現在の天気 -->
+          <div class="flex items-center justify-between t-sub rounded-xl p-3.5">
+            <div>
+              <div class="flex items-baseline gap-1">
+                <span id="weather-temp" class="text-4xl font-extrabold tracking-tight" style="color: var(--text-main);">--</span>
+                <span class="text-lg font-bold" style="color: var(--text-sub);">°C</span>
+              </div>
+              <p id="weather-desc" class="text-sm font-bold mt-0.5" style="color: var(--text-main);">取得中...</p>
+              <p id="weather-apparent" class="text-xs font-medium mt-0.5" style="color: var(--text-sub);">体感 --°C</p>
+            </div>
+            <div id="weather-icon-wrap" class="text-5xl">⛅</div>
+          </div>
+
+          <!-- 今日・明日の2日分予報 -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="t-sub rounded-xl p-3">
+              <div class="flex items-center justify-between mb-1">
+                <span class="t-badge-accent text-[11px] font-bold px-2 py-0.5 rounded-md">今日</span>
+                <span id="weather-today-icon" class="text-xl">⛅</span>
+              </div>
+              <p id="weather-today-desc" class="text-xs font-bold truncate mt-1" style="color: var(--text-main);">--</p>
+              <div class="flex items-center justify-between text-xs font-bold mt-1.5">
+                <span>
+                  <span id="weather-today-max" style="color: var(--danger);">--°</span>
+                  <span style="color: var(--text-muted);">/</span>
+                  <span id="weather-today-min" style="color: var(--accent);">--°</span>
+                </span>
+                <span class="flex items-center gap-0.5" style="color: var(--text-sub);">
+                  <i class="ph-fill ph-drop text-xs" style="color: var(--accent);"></i>
+                  <span id="weather-today-rain">--%</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="t-sub rounded-xl p-3">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border" style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-sub);">明日</span>
+                <span id="weather-tomorrow-icon" class="text-xl">⛅</span>
+              </div>
+              <p id="weather-tomorrow-desc" class="text-xs font-bold truncate mt-1" style="color: var(--text-main);">--</p>
+              <div class="flex items-center justify-between text-xs font-bold mt-1.5">
+                <span>
+                  <span id="weather-tomorrow-max" style="color: var(--danger);">--°</span>
+                  <span style="color: var(--text-muted);">/</span>
+                  <span id="weather-tomorrow-min" style="color: var(--accent);">--°</span>
+                </span>
+                <span class="flex items-center gap-0.5" style="color: var(--text-sub);">
+                  <i class="ph-fill ph-drop text-xs" style="color: var(--accent);"></i>
+                  <span id="weather-tomorrow-rain">--%</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 今日の記録サマリー（エメラルド） -->
+        <div onclick="switchTab('log')" class="t-card card-accent rounded-2xl p-4 cursor-pointer active:scale-[0.99] transition" style="border-color: var(--c-emerald);">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-extrabold flex items-center gap-1.5" style="color: var(--text-main);">
+              <i class="ph-fill ph-chart-bar text-base" style="color: var(--c-emerald);"></i> 今日の記録サマリー
+            </h2>
+            <span class="text-xs font-bold flex items-center gap-0.5" style="color: var(--c-emerald);">
+              記録へ <i class="ph-bold ph-caret-right"></i>
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="t-sub rounded-xl p-2.5 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-bold" style="color: var(--text-sub);">最新体重</p>
+                <p id="summary-weight" class="text-base font-extrabold mt-0.5" style="color: var(--text-main);">-- kg</p>
+              </div>
+              <i class="ph-fill ph-scales text-2xl" style="color: var(--c-indigo);"></i>
+            </div>
+            <div class="t-sub rounded-xl p-2.5 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-bold" style="color: var(--text-sub);">水分</p>
+                <p id="summary-water" class="text-base font-extrabold mt-0.5" style="color: var(--text-main);">0%</p>
+                <p id="summary-water-ml" class="text-[11px] font-semibold" style="color: var(--text-muted);">0 ml</p>
+              </div>
+              <i class="ph-fill ph-drop text-2xl" style="color: var(--c-cyan);"></i>
+            </div>
+            <div class="t-sub rounded-xl p-2.5 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-bold" style="color: var(--text-sub);">食事</p>
+                <p id="summary-meals" class="text-base font-extrabold mt-0.5" style="color: var(--text-main);">0件</p>
+                <p id="summary-kcal" class="text-[11px] font-semibold" style="color: var(--text-muted);">0 kcal</p>
+              </div>
+              <i class="ph-fill ph-fork-knife text-2xl" style="color: var(--c-orange);"></i>
+            </div>
+            <div class="t-sub rounded-xl p-2.5 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-bold" style="color: var(--text-sub);">筋トレ</p>
+                <p id="summary-workout" class="text-base font-extrabold mt-0.5" style="color: var(--text-main);">0 / 0</p>
+                <p class="text-[11px] font-semibold" style="color: var(--text-muted);">完了数</p>
+              </div>
+              <i class="ph-fill ph-barbell text-2xl" style="color: var(--c-rose);"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- 今日のおすすめコーデ（スカイブルー） -->
+        <div class="t-card card-accent rounded-2xl p-4 space-y-3" style="border-color: var(--c-sky);">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold flex items-center gap-1.5" style="color: var(--text-main);">
+              <i class="ph-fill ph-t-shirt text-base" style="color: var(--c-sky);"></i> 今日のおすすめコーデ
+            </h2>
+            <span id="outfit-tag" class="t-badge-accent text-[11px] font-bold px-2.5 py-0.5 rounded-md">気温に最適化</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="t-sub rounded-xl p-2.5 flex items-center gap-2">
+              <span id="outfit-outer-icon" class="text-xl">🧥</span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold" style="color: var(--text-muted);">アウター</p>
+                <p id="outfit-outer" class="text-xs font-bold truncate" style="color: var(--text-main);">--</p>
+              </div>
+            </div>
+            <div class="t-sub rounded-xl p-2.5 flex items-center gap-2">
+              <span id="outfit-tops-icon" class="text-xl">🧶</span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold" style="color: var(--text-muted);">トップス</p>
+                <p id="outfit-tops" class="text-xs font-bold truncate" style="color: var(--text-main);">--</p>
+              </div>
+            </div>
+            <div class="t-sub rounded-xl p-2.5 flex items-center gap-2">
+              <span id="outfit-bottoms-icon" class="text-xl">👖</span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold" style="color: var(--text-muted);">ボトムス</p>
+                <p id="outfit-bottoms" class="text-xs font-bold truncate" style="color: var(--text-main);">--</p>
+              </div>
+            </div>
+            <div class="t-sub rounded-xl p-2.5 flex items-center gap-2">
+              <span id="outfit-acc-icon" class="text-xl">🧣</span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold" style="color: var(--text-muted);">小物・靴</p>
+                <p id="outfit-acc" class="text-xs font-bold truncate" style="color: var(--text-main);">--</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-sub rounded-xl p-3 flex items-start gap-2">
+            <i class="ph-fill ph-lightbulb text-base mt-0.5 shrink-0" style="color: var(--warning);"></i>
+            <p id="outfit-advice" class="text-xs font-medium leading-relaxed" style="color: var(--text-sub);">天気データに合わせて服装を提案します。</p>
+          </div>
+        </div>
+
+        <!-- 今日の占い（パープル） -->
+        <div class="t-card card-accent rounded-2xl p-4 space-y-3" style="border-color: var(--c-purple);">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold flex items-center gap-1.5" style="color: var(--text-main);">
+              <i class="ph-fill ph-moon-stars text-base" style="color: var(--c-purple);"></i> 今日の占い
+            </h2>
+            <select id="zodiac-select" aria-label="星座を選択" class="t-input rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer">
+              <option value="0">♈ おひつじ座</option>
+              <option value="1">♉ おうし座</option>
+              <option value="2">♊ ふたご座</option>
+              <option value="3">♋ かに座</option>
+              <option value="4">♌ しし座</option>
+              <option value="5">♍ おとめ座</option>
+              <option value="6">♎ てんびん座</option>
+              <option value="7">♏ さそり座</option>
+              <option value="8">♐ いて座</option>
+              <option value="9">♑ やぎ座</option>
+              <option value="10">♒ みずがめ座</option>
+              <option value="11">♓ うお座</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="t-sub rounded-xl py-2 px-1">
+              <p class="text-[10px] font-bold mb-0.5" style="color: var(--text-sub);">総合運</p>
+              <p id="fortune-total" class="text-xs font-bold" style="color: var(--warning);">★★★★☆</p>
+            </div>
+            <div class="t-sub rounded-xl py-2 px-1">
+              <p class="text-[10px] font-bold mb-0.5" style="color: var(--text-sub);">恋愛運</p>
+              <p id="fortune-love" class="text-xs font-bold" style="color: var(--danger);">★★★★☆</p>
+            </div>
+            <div class="t-sub rounded-xl py-2 px-1">
+              <p class="text-[10px] font-bold mb-0.5" style="color: var(--text-sub);">仕事・勉強</p>
+              <p id="fortune-work" class="text-xs font-bold" style="color: var(--accent);">★★★☆☆</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="t-sub rounded-xl px-3 py-2 flex items-center gap-2">
+              <span id="fortune-color-dot" class="w-4 h-4 rounded-full shrink-0 border" style="border-color: var(--border-strong);"></span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold" style="color: var(--text-muted);">ラッキーカラー</p>
+                <p id="fortune-color" class="text-xs font-bold truncate" style="color: var(--text-main);">--</p>
+              </div>
+            </div>
+            <div class="t-sub rounded-xl px-3 py-2 flex items-center gap-2">
+              <span class="text-base">🍀</span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold" style="color: var(--text-muted);">ラッキーアイテム</p>
+                <p id="fortune-item" class="text-xs font-bold truncate" style="color: var(--text-main);">--</p>
+              </div>
+            </div>
+          </div>
+
+          <p id="fortune-msg" class="t-sub rounded-xl p-3 text-xs font-medium leading-relaxed" style="color: var(--text-sub);">
+            読み込み中...
+          </p>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 2. ニュースタブ                             -->
+      <!-- ========================================== -->
+      <section id="tab-news" class="tab-pane space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-lg font-extrabold" style="color: var(--text-main);">最新ニュース</h1>
+            <p id="news-updated-at" class="text-xs font-semibold mt-0.5" style="color: var(--text-sub);">NHKニュースを取得中...</p>
+          </div>
+          <button id="news-refresh-btn" class="t-btn-secondary w-10 h-10 rounded-xl flex items-center justify-center active:scale-95 transition" title="ニュースを更新">
+            <i id="news-refresh-icon" class="ph-bold ph-arrows-clockwise text-lg"></i>
+          </button>
+        </div>
+
+        <!-- カテゴリタブ -->
+        <div id="news-categories" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button data-cat="cat0" class="news-cat-btn t-btn-primary px-3.5 py-1.5 rounded-xl text-xs shrink-0 transition">主要</button>
+          <button data-cat="cat1" class="news-cat-btn t-btn-secondary px-3.5 py-1.5 rounded-xl text-xs shrink-0 transition">社会</button>
+          <button data-cat="cat3" class="news-cat-btn t-btn-secondary px-3.5 py-1.5 rounded-xl text-xs shrink-0 transition">科学・文化</button>
+          <button data-cat="cat4" class="news-cat-btn t-btn-secondary px-3.5 py-1.5 rounded-xl text-xs shrink-0 transition">政治</button>
+          <button data-cat="cat5" class="news-cat-btn t-btn-secondary px-3.5 py-1.5 rounded-xl text-xs shrink-0 transition">経済</button>
+          <button data-cat="cat6" class="news-cat-btn t-btn-secondary px-3.5 py-1.5 rounded-xl text-xs shrink-0 transition">国際</button>
+          <button data-cat="cat7" class="news-cat-btn t-btn-secondary px-3.5 py-1.5 rounded-xl text-xs shrink-0 transition">スポーツ</button>
+          <button data-cat="saved" class="news-cat-btn t-btn-secondary px-3.5 py-1.5 rounded-xl text-xs shrink-0 transition flex items-center gap-1">
+            <i class="ph-fill ph-bookmark-simple" style="color: var(--warning);"></i> お気に入り
+          </button>
+        </div>
+
+        <!-- ニュースリスト -->
+        <div id="news-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 3. 記録タブ（体重 → 水分 → 食事 → 筋トレ）   -->
+      <!-- ========================================== -->
+      <section id="tab-log" class="tab-pane space-y-4">
+        <!-- 日付切替バー -->
+        <div class="t-card rounded-2xl p-2 flex items-center justify-between">
+          <button id="log-prev-day" class="t-btn-secondary w-10 h-10 rounded-xl flex items-center justify-center active:scale-95 transition">
+            <i class="ph-bold ph-caret-left text-lg"></i>
+          </button>
+          <div class="text-center">
+            <p id="log-date-label" class="text-base font-extrabold" style="color: var(--text-main);">今日</p>
+            <p id="log-date-sub" class="text-xs font-bold" style="color: var(--text-sub);">----/--/--</p>
+          </div>
+          <button id="log-next-day" class="t-btn-secondary w-10 h-10 rounded-xl flex items-center justify-center active:scale-95 transition">
+            <i class="ph-bold ph-caret-right text-lg"></i>
+          </button>
+        </div>
+
+        <!-- 1. 体重（インディゴ） -->
+        <div class="t-card card-accent rounded-2xl p-4 space-y-3" style="border-color: var(--c-indigo);">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold flex items-center gap-1.5" style="color: var(--text-main);">
+              <i class="ph-fill ph-scales text-base" style="color: var(--c-indigo);"></i> 体重
+            </h2>
+            <span id="weight-diff-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-md border" style="background-color: var(--bg-sub); border-color: var(--border-strong); color: var(--text-sub);">前回比 --</span>
+          </div>
+
+          <div class="flex gap-2">
+            <div class="relative flex-1">
+              <input id="weight-input" type="number" step="0.1" min="20" max="250" placeholder="例: 62.5" class="t-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold pr-10" />
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold" style="color: var(--text-sub);">kg</span>
+            </div>
+            <button id="save-weight-btn" class="t-btn-primary px-5 py-2.5 rounded-xl text-xs active:scale-95 transition shrink-0">保存</button>
+          </div>
+
+          <div class="t-sub rounded-xl p-3">
+            <p class="text-[11px] font-bold mb-2" style="color: var(--text-sub);">直近14件の体重推移</p>
+            <div id="weight-chart-container" class="w-full h-36 flex items-center justify-center"></div>
+          </div>
+        </div>
+
+        <!-- 2. 水分（シアン） -->
+        <div class="t-card card-accent rounded-2xl p-4 space-y-3" style="border-color: var(--c-cyan);">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold flex items-center gap-1.5" style="color: var(--text-main);">
+              <i class="ph-fill ph-drop text-base" style="color: var(--c-cyan);"></i> 水分
+            </h2>
+            <span class="text-xs font-bold" style="color: var(--text-sub);">目標 <span id="water-goal-text">2000</span> ml</span>
+          </div>
+
+          <div class="t-sub rounded-xl p-3.5 space-y-2">
+            <div class="flex items-baseline justify-between">
+              <div>
+                <span id="water-current" class="text-2xl font-extrabold" style="color: var(--text-main);">0</span>
+                <span class="text-xs font-bold ml-1" style="color: var(--text-sub);">ml</span>
+              </div>
+              <span id="water-percent" class="text-xs font-extrabold px-2.5 py-0.5 rounded-md border" style="background-color: var(--c-cyan-soft); color: var(--c-cyan); border-color: var(--c-cyan);">0%</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full overflow-hidden border" style="background-color: var(--bg-card); border-color: var(--border-strong);">
+              <div id="water-bar-fill" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--c-cyan);"></div>
+            </div>
+            <p id="water-status-msg" class="text-xs font-semibold" style="color: var(--text-sub);">こまめに水分補給しましょう</p>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="addWater(200)" class="t-btn-secondary py-2 rounded-xl text-xs active:scale-95 transition">+200ml</button>
+            <button type="button" onclick="addWater(350)" class="t-btn-secondary py-2 rounded-xl text-xs active:scale-95 transition">+350ml</button>
+            <button type="button" onclick="addWater(500)" class="t-btn-secondary py-2 rounded-xl text-xs active:scale-95 transition">+500ml</button>
+            <button type="button" onclick="resetWater()" class="t-btn-danger py-2 rounded-xl text-xs active:scale-95 transition">リセット</button>
+          </div>
+        </div>
+
+        <!-- 3. 食事（オレンジ） -->
+        <div class="t-card card-accent rounded-2xl p-4 space-y-3" style="border-color: var(--c-orange);">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold flex items-center gap-1.5" style="color: var(--text-main);">
+              <i class="ph-fill ph-fork-knife text-base" style="color: var(--c-orange);"></i> 食事
+            </h2>
+            <span id="meal-total-kcal" class="text-xs font-bold px-2.5 py-0.5 rounded-md border" style="background-color: var(--c-orange-soft); color: var(--c-orange); border-color: var(--c-orange);">合計 0 kcal</span>
+          </div>
+
+          <div class="t-sub rounded-xl p-3 space-y-2.5">
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" data-meal-type="朝食" class="meal-type-btn t-btn-primary py-1.5 rounded-lg text-xs transition">朝食</button>
+              <button type="button" data-meal-type="昼食" class="meal-type-btn t-btn-secondary py-1.5 rounded-lg text-xs transition">昼食</button>
+              <button type="button" data-meal-type="夕食" class="meal-type-btn t-btn-secondary py-1.5 rounded-lg text-xs transition">夕食</button>
+              <button type="button" data-meal-type="間食" class="meal-type-btn t-btn-secondary py-1.5 rounded-lg text-xs transition">間食</button>
+            </div>
+            <input id="meal-name-input" type="text" placeholder="食べたもの（例：鮭おにぎり、味噌汁）" class="t-input w-full rounded-xl px-3 py-2.5 text-xs font-medium" />
+            <div class="flex gap-2">
+              <input id="meal-kcal-input" type="number" min="0" placeholder="kcal (任意)" class="t-input w-28 rounded-xl px-3 py-2.5 text-xs font-bold" />
+              <button id="add-meal-btn" class="t-btn-primary flex-1 rounded-xl py-2.5 text-xs active:scale-95 transition">＋ 食事を追加</button>
+            </div>
+          </div>
+
+          <div id="meal-list" class="space-y-2"></div>
+        </div>
+
+        <!-- 4. 筋トレ（ローズ） -->
+        <div class="t-card card-accent rounded-2xl p-4 space-y-3" style="border-color: var(--c-rose);">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold flex items-center gap-1.5" style="color: var(--text-main);">
+              <i class="ph-fill ph-barbell text-base" style="color: var(--c-rose);"></i> 筋トレ
+            </h2>
+            <span id="workout-progress-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-md border" style="background-color: var(--c-rose-soft); color: var(--c-rose); border-color: var(--c-rose);">0 / 0 完了</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="open-workout-consult-btn" class="t-btn-primary py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <i class="ph-bold ph-chats-circle text-base"></i> メニューを相談
+            </button>
+            <button id="open-workout-catalog-btn" class="t-btn-secondary py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <i class="ph-bold ph-book-open-text text-base"></i> 種目ガイド(18)
+            </button>
+          </div>
+
+          <div id="workout-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 4. リストタブ（読書・映画・ドラマ・買い物）   -->
+      <!-- ========================================== -->
+      <section id="tab-lists" class="tab-pane space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h1 class="text-lg font-extrabold" style="color: var(--text-main);">マイリスト</h1>
+          <button id="open-list-add-btn" class="t-btn-primary px-3.5 py-2 rounded-xl text-xs active:scale-95 transition">＋ 追加</button>
+        </div>
+
+        <!-- カテゴリ切替（4種） -->
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-list-cat="books" class="list-cat-btn py-2 rounded-xl text-xs font-bold border transition">📚 読書</button>
+          <button type="button" data-list-cat="movies" class="list-cat-btn py-2 rounded-xl text-xs font-bold border transition">🎬 映画</button>
+          <button type="button" data-list-cat="dramas" class="list-cat-btn py-2 rounded-xl text-xs font-bold border transition">📺 ドラマ</button>
+          <button type="button" data-list-cat="shopping" class="list-cat-btn py-2 rounded-xl text-xs font-bold border transition">🛒 買い物</button>
+        </div>
+
+        <!-- 買い物専用コントロール -->
+        <div id="shopping-controls" class="hidden t-card card-accent rounded-2xl p-3.5 space-y-2.5" style="border-color: var(--c-amber);">
+          <div class="flex gap-2">
+            <input id="shop-quick-name" type="text" placeholder="買うものを入力..." class="t-input flex-1 rounded-xl px-3 py-2 text-xs font-bold" />
+            <select id="shop-quick-cat" class="t-input rounded-xl px-2 py-2 text-xs font-bold">
+              <option value="食品">食品</option>
+              <option value="日用品">日用品</option>
+              <option value="ネット・その他">その他</option>
+            </select>
+            <button id="shop-quick-add-btn" class="t-btn-primary px-3.5 py-2 rounded-xl text-xs shrink-0 active:scale-95 transition">追加</button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              <button type="button" data-shop-filter="all" class="shop-filter-btn t-btn-primary px-2.5 py-1 rounded-lg text-[11px] shrink-0">すべて</button>
+              <button type="button" data-shop-filter="食品" class="shop-filter-btn t-btn-secondary px-2.5 py-1 rounded-lg text-[11px] shrink-0">食品</button>
+              <button type="button" data-shop-filter="日用品" class="shop-filter-btn t-btn-secondary px-2.5 py-1 rounded-lg text-[11px] shrink-0">日用品</button>
+              <button type="button" data-shop-filter="ネット・その他" class="shop-filter-btn t-btn-secondary px-2.5 py-1 rounded-lg text-[11px] shrink-0">その他</button>
+            </div>
+            <button id="shop-clear-done-btn" class="t-btn-danger px-2.5 py-1 rounded-lg text-[11px] shrink-0">購入済を削除</button>
+          </div>
+        </div>
+
+        <!-- アイテム一覧 -->
+        <div id="list-items-container" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 5. 日記タブ（コーラルピンク）                -->
+      <!-- ========================================== -->
+      <section id="tab-diary" class="tab-pane space-y-4">
+        <div class="t-card card-accent rounded-2xl p-4 space-y-3" style="border-color: var(--c-pink);">
+          <div class="flex items-center justify-between">
+            <span id="diary-editor-mode" class="text-xs font-bold px-2.5 py-1 rounded-md border" style="background-color: var(--c-pink-soft); color: var(--c-pink); border-color: var(--c-pink);">新しい日記を書く</span>
+            <button id="diary-cancel-edit" class="hidden text-xs font-bold underline" style="color: var(--text-sub);">編集キャンセル</button>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold mb-1.5" style="color: var(--text-sub);">今日の気分</p>
+            <div class="grid grid-cols-5 gap-2" id="mood-selector">
+              <button type="button" data-mood="😄" class="mood-btn py-2 rounded-xl text-2xl transition active:scale-95">😄</button>
+              <button type="button" data-mood="🙂" class="mood-btn py-2 rounded-xl text-2xl transition active:scale-95">🙂</button>
+              <button type="button" data-mood="😐" class="mood-btn py-2 rounded-xl text-2xl transition active:scale-95">😐</button>
+              <button type="button" data-mood="😔" class="mood-btn py-2 rounded-xl text-2xl transition active:scale-95">😔</button>
+              <button type="button" data-mood="😫" class="mood-btn py-2 rounded-xl text-2xl transition active:scale-95">😫</button>
+            </div>
+          </div>
+
+          <input id="diary-title-input" type="text" placeholder="タイトル（任意）" class="t-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+          <textarea id="diary-body-input" rows="4" placeholder="今日の出来事や気持ちを自由に記録しましょう..." class="t-input w-full rounded-xl px-3.5 py-2.5 text-xs leading-relaxed resize-none"></textarea>
+          <button id="save-diary-btn" class="t-btn-primary w-full py-3 rounded-xl text-sm active:scale-[0.98] transition">日記を保存する</button>
+        </div>
+
+        <div class="space-y-2.5">
+          <h2 class="text-sm font-extrabold flex items-center gap-1.5" style="color: var(--text-main);">
+            <i class="ph-fill ph-notebook text-base" style="color: var(--c-pink);"></i> これまでの日記
+          </h2>
+          <div id="diary-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- ボトムナビゲーション（5タブ・高視認性）       -->
+    <!-- ========================================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] border-t-[1.5px] px-2 pt-2 nav-safe-bottom z-30 md:absolute" style="background-color: var(--nav-bg); border-color: var(--border); backdrop-filter: blur(10px);">
+      <div class="grid grid-cols-5 gap-1">
+        <button onclick="switchTab('home')" data-tab="home" class="nav-btn active flex flex-col items-center justify-center py-1 rounded-xl transition">
+          <i class="ph-fill ph-house text-xl"></i>
+          <span class="text-[10px] font-extrabold mt-0.5">ホーム</span>
+        </button>
+        <button onclick="switchTab('news')" data-tab="news" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl transition">
+          <i class="ph ph-newspaper text-xl"></i>
+          <span class="text-[10px] font-bold mt-0.5">ニュース</span>
+        </button>
+        <button onclick="switchTab('log')" data-tab="log" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl transition">
+          <i class="ph ph-heartbeat text-xl"></i>
+          <span class="text-[10px] font-bold mt-0.5">記録</span>
+        </button>
+        <button onclick="switchTab('lists')" data-tab="lists" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl transition">
+          <i class="ph ph-list-checks text-xl"></i>
+          <span class="text-[10px] font-bold mt-0.5">リスト</span>
+        </button>
+        <button onclick="switchTab('diary')" data-tab="diary" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl transition">
+          <i class="ph ph-notebook text-xl"></i>
+          <span class="text-[10px] font-bold mt-0.5">日記</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- モーダル1：設定＆バックアップ                -->
+    <!-- ========================================== -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="t-card w-full max-w-[430px] max-h-[88dvh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col">
+        <div class="flex items-center justify-between px-4 py-3.5 border-b-[1.5px]" style="border-color: var(--border);">
+          <h3 class="text-base font-extrabold" style="color: var(--text-main);">設定・データ管理</h3>
+          <button onclick="closeModal('settings-modal')" class="t-btn-secondary w-9 h-9 rounded-xl flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
+        </div>
+        <div class="p-4 overflow-y-auto space-y-4">
+          <!-- 基本設定（地域・星座・水分目標・テーマ） -->
+          <div class="t-sub rounded-xl p-3.5 space-y-3">
+            <p class="text-xs font-extrabold" style="color: var(--text-main);">基本設定</p>
+
+            <div>
+              <label class="block text-xs font-bold mb-1" style="color: var(--text-sub);">天気予報の取得地（デフォルト地域）</label>
+              <select id="setting-city" class="t-input w-full rounded-xl px-3 py-2 text-xs font-bold">
+                <option value="kanazawa">金沢</option>
+                <option value="tokyo">東京</option>
+                <option value="yokohama">横浜</option>
+                <option value="osaka">大阪</option>
+                <option value="kyoto">京都</option>
+                <option value="kobe">神戸</option>
+                <option value="nagoya">名古屋</option>
+                <option value="sapporo">札幌</option>
+                <option value="sendai">仙台</option>
+                <option value="niigata">新潟</option>
+                <option value="nagano">長野</option>
+                <option value="shizuoka">静岡</option>
+                <option value="hiroshima">広島</option>
+                <option value="okayama">岡山</option>
+                <option value="takamatsu">高松</option>
+                <option value="fukuoka">福岡</option>
+                <option value="kagoshima">鹿児島</option>
+                <option value="naha">那覇</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1" style="color: var(--text-sub);">マイ星座（12星座）</label>
+              <select id="setting-zodiac" class="t-input w-full rounded-xl px-3 py-2 text-xs font-bold">
+                <option value="0">♈ おひつじ座</option>
+                <option value="1">♉ おうし座</option>
+                <option value="2">♊ ふたご座</option>
+                <option value="3">♋ かに座</option>
+                <option value="4">♌ しし座</option>
+                <option value="5">♍ おとめ座</option>
+                <option value="6">♎ てんびん座</option>
+                <option value="7">♏ さそり座</option>
+                <option value="8">♐ いて座</option>
+                <option value="9">♑ やぎ座</option>
+                <option value="10">♒ みずがめ座</option>
+                <option value="11">♓ うお座</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1" style="color: var(--text-sub);">1日の目標水分量 (ml)</label>
+              <input id="setting-water-goal" type="number" step="100" min="500" max="5000" class="t-input w-full rounded-xl px-3 py-2 text-sm font-bold mb-1.5" />
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" onclick="document.getElementById('setting-water-goal').value=1500" class="t-btn-secondary py-1.5 rounded-lg text-[11px]">1500ml</button>
+                <button type="button" onclick="document.getElementById('setting-water-goal').value=2000" class="t-btn-secondary py-1.5 rounded-lg text-[11px]">2000ml</button>
+                <button type="button" onclick="document.getElementById('setting-water-goal').value=2500" class="t-btn-secondary py-1.5 rounded-lg text-[11px]">2500ml</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1" style="color: var(--text-sub);">表示テーマ</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="setting-theme-dark" class="py-2 rounded-xl text-xs font-bold border transition">🌙 ダーク</button>
+                <button type="button" id="setting-theme-light" class="py-2 rounded-xl text-xs font-bold border transition">☀️ ライト</button>
+              </div>
+            </div>
+
+            <button id="save-basic-settings-btn" class="t-btn-primary w-full py-2.5 rounded-xl text-xs active:scale-95 transition">設定を保存する</button>
+          </div>
+
+          <div class="t-sub rounded-xl p-3.5 space-y-2.5">
+            <p class="text-xs font-extrabold" style="color: var(--text-main);">セーブデータのバックアップ・復元</p>
+            <p class="text-[11px] font-medium leading-relaxed" style="color: var(--text-sub);">すべての記録はスマホ内に自動保存されます。機種変更や万が一に備えてJSONファイルで書き出し・復元ができます。</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="export-json-btn" class="t-btn-primary py-2.5 rounded-xl text-xs flex items-center justify-center gap-1">
+                <i class="ph-bold ph-download-simple"></i> 書き出し
+              </button>
+              <label class="t-btn-secondary py-2.5 rounded-xl text-xs flex items-center justify-center gap-1 cursor-pointer">
+                <i class="ph-bold ph-upload-simple"></i> 読み込み
+                <input id="import-json-input" type="file" accept="application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <button id="reset-all-data-btn" class="t-btn-danger w-full py-2.5 rounded-xl text-xs">すべてのデータを初期化する</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- モーダル2：ニュース詳細                      -->
+    <!-- ========================================== -->
+    <div id="news-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="t-card w-full max-w-[430px] max-h-[85dvh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col">
+        <div class="flex items-center justify-between px-4 py-3.5 border-b-[1.5px]" style="border-color: var(--border);">
+          <span id="modal-news-cat" class="t-badge-accent text-xs font-bold px-2.5 py-0.5 rounded-md">カテゴリ</span>
+          <div class="flex items-center gap-2">
+            <button id="modal-news-bookmark" class="t-btn-secondary w-9 h-9 rounded-xl flex items-center justify-center"><i class="ph ph-bookmark-simple text-lg"></i></button>
+            <button onclick="closeModal('news-modal')" class="t-btn-secondary w-9 h-9 rounded-xl flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
+          </div>
+        </div>
+        <div class="p-4 overflow-y-auto space-y-3">
+          <p id="modal-news-meta" class="text-xs font-semibold" style="color: var(--text-sub);"></p>
+          <h3 id="modal-news-title" class="text-base font-extrabold leading-snug" style="color: var(--text-main);"></h3>
+          <p id="modal-news-body" class="text-sm font-medium leading-relaxed whitespace-pre-line" style="color: var(--text-sub);"></p>
+          <div class="pt-2">
+            <a id="modal-news-link" href="#" target="_blank" rel="noopener noreferrer" class="t-btn-primary w-full py-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+              <span>元記事を読む（NHKニュース）</span>
+              <i class="ph-bold ph-arrow-square-out text-sm"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- モーダル3：筋トレメニュー相談                 -->
+    <!-- ========================================== -->
+    <div id="workout-consult-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="t-card w-full max-w-[430px] max-h-[88dvh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col">
+        <div class="flex items-center justify-between px-4 py-3.5 border-b-[1.5px]" style="border-color: var(--border);">
+          <h3 class="text-base font-extrabold" style="color: var(--text-main);">筋トレメニューを相談</h3>
+          <button onclick="closeModal('workout-consult-modal')" class="t-btn-secondary w-9 h-9 rounded-xl flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
+        </div>
+        <div class="p-4 overflow-y-auto space-y-3.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold mb-1" style="color: var(--text-sub);">今日の体調</label>
+              <select id="consult-condition" class="t-input w-full rounded-xl px-2.5 py-2 text-xs font-bold">
+                <option value="light">軽め・疲れ気味</option>
+                <option value="normal" selected>ふつう</option>
+                <option value="hard">元気・しっかり</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" style="color: var(--text-sub);">鍛えたい部位</label>
+              <select id="consult-part" class="t-input w-full rounded-xl px-2.5 py-2 text-xs font-bold">
+                <option value="full">全身バランス</option>
+                <option value="upper">上半身（胸・腕・背中）</option>
+                <option value="lower">下半身（脚・お尻）</option>
+                <option value="core">体幹・お腹</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" style="color: var(--text-sub);">所要時間</label>
+              <select id="consult-time" class="t-input w-full rounded-xl px-2.5 py-2 text-xs font-bold">
+                <option value="5">約5分（2種目）</option>
+                <option value="15" selected>約15分（3種目）</option>
+                <option value="25">約25分（4種目）</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" style="color: var(--text-sub);">器具の有無</label>
+              <select id="consult-equip" class="t-input w-full rounded-xl px-2.5 py-2 text-xs font-bold">
+                <option value="none">自重のみ</option>
+                <option value="dumbbell">ダンベルあり</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="generate-workout-btn" class="t-btn-primary w-full py-2.5 rounded-xl text-xs active:scale-95 transition">おすすめメニューを提案する</button>
+
+          <div id="consult-result-area" class="hidden space-y-2.5 pt-2 border-t-[1.5px]" style="border-color: var(--border);">
+            <p class="text-xs font-extrabold" style="color: var(--accent);">提案メニュー（「やり方」で図解を確認できます）</p>
+            <div id="consult-result-list" class="space-y-2"></div>
+            <button id="apply-consult-btn" class="t-btn-primary w-full py-3 rounded-xl text-xs active:scale-95 transition">このメニューを今日に追加する</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- モーダル4：種目ガイド一覧（18種目）           -->
+    <!-- ========================================== -->
+    <div id="workout-catalog-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="t-card w-full max-w-[430px] max-h-[88dvh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col">
+        <div class="flex items-center justify-between px-4 py-3.5 border-b-[1.5px]" style="border-color: var(--border);">
+          <h3 class="text-base font-extrabold" style="color: var(--text-main);">種目ガイドから選ぶ（18種目）</h3>
+          <button onclick="closeModal('workout-catalog-modal')" class="t-btn-secondary w-9 h-9 rounded-xl flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
+        </div>
+        <div id="workout-catalog-list" class="p-4 overflow-y-auto space-y-2.5"></div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- モーダル5：筋トレやり方＆SVG図解ガイド        -->
+    <!-- ========================================== -->
+    <div id="exercise-guide-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="t-card w-full max-w-[430px] max-h-[88dvh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col">
+        <div class="flex items-center justify-between px-4 py-3.5 border-b-[1.5px]" style="border-color: var(--border);">
+          <div>
+            <h3 id="guide-title" class="text-base font-extrabold" style="color: var(--text-main);">種目名</h3>
+            <p id="guide-subtitle" class="text-xs font-semibold" style="color: var(--text-sub);"></p>
+          </div>
+          <button onclick="closeModal('exercise-guide-modal')" class="t-btn-secondary w-9 h-9 rounded-xl flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
+        </div>
+        <div class="p-4 overflow-y-auto space-y-3.5">
+          <div class="flex gap-2">
+            <span id="guide-part" class="t-badge-accent text-xs font-bold px-2.5 py-0.5 rounded-md"></span>
+            <span id="guide-level" class="t-badge-warning text-xs font-bold px-2.5 py-0.5 rounded-md"></span>
+          </div>
+          <!-- オリジナルSVG図解 -->
+          <div id="guide-svg-box" class="t-sub rounded-2xl p-4 flex items-center justify-center"></div>
+          <!-- ステップ手順 -->
+          <div class="t-sub rounded-xl p-3.5 space-y-1.5">
+            <p class="text-xs font-extrabold" style="color: var(--accent);">やり方（手順）</p>
+            <ol id="guide-steps" class="list-decimal list-inside text-xs font-medium space-y-1.5 leading-relaxed" style="color: var(--text-main);"></ol>
+          </div>
+          <!-- ポイント -->
+          <div class="t-sub rounded-xl p-3.5 space-y-1">
+            <p class="text-xs font-extrabold" style="color: var(--success);">フォームのポイント</p>
+            <p id="guide-tip" class="text-xs font-medium leading-relaxed" style="color: var(--text-sub);"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- モーダル6：リスト追加・編集（読書/映画/ドラマ） -->
+    <!-- ========================================== -->
+    <div id="list-edit-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="t-card w-full max-w-[430px] max-h-[88dvh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col">
+        <div class="flex items-center justify-between px-4 py-3.5 border-b-[1.5px]" style="border-color: var(--border);">
+          <h3 id="list-modal-title" class="text-base font-extrabold" style="color: var(--text-main);">アイテムを追加</h3>
+          <button onclick="closeModal('list-edit-modal')" class="t-btn-secondary w-9 h-9 rounded-xl flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
+        </div>
+        <div class="p-4 overflow-y-auto space-y-3">
+          <div>
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-sub);">タイトル</label>
+            <input id="list-input-title" type="text" placeholder="作品名・書名" class="t-input w-full rounded-xl px-3 py-2.5 text-sm font-bold" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold mb-1" style="color: var(--text-sub);">ステータス</label>
+              <select id="list-input-status" class="t-input w-full rounded-xl px-2.5 py-2 text-xs font-bold"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" style="color: var(--text-sub);">評価（★1〜5）</label>
+              <select id="list-input-rating" class="t-input w-full rounded-xl px-2.5 py-2 text-xs font-bold">
+                <option value="0">未評価</option>
+                <option value="5">★★★★★ (5)</option>
+                <option value="4">★★★★☆ (4)</option>
+                <option value="3">★★★☆☆ (3)</option>
+                <option value="2">★★☆☆☆ (2)</option>
+                <option value="1">★☆☆☆☆ (1)</option>
+              </select>
+            </div>
+          </div>
+          <div id="list-drama-progress-wrap" class="hidden">
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-sub);">話数・進捗メモ</label>
+            <input id="list-input-progress" type="text" placeholder="例：S1 第4話まで" class="t-input w-full rounded-xl px-3 py-2 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-sub);">メモ・配信サービス・感想</label>
+            <textarea id="list-input-memo" rows="3" placeholder="ひとことメモや視聴サービスなど" class="t-input w-full rounded-xl px-3 py-2 text-xs resize-none"></textarea>
+          </div>
+          <button id="save-list-item-btn" class="t-btn-primary w-full py-3 rounded-xl text-sm active:scale-95 transition">保存する</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- モーダル7：確認ダイアログ（alert/confirm代替） -->
+    <!-- ========================================== -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+      <div class="t-card w-full max-w-[320px] rounded-2xl p-5 space-y-4 text-center">
+        <p id="confirm-message" class="text-sm font-extrabold" style="color: var(--text-main);">よろしいですか？</p>
+        <div class="flex gap-2">
+          <button id="confirm-cancel" class="t-btn-secondary flex-1 py-2.5 rounded-xl text-xs">キャンセル</button>
+          <button id="confirm-ok" class="t-btn-danger flex-1 py-2.5 rounded-xl text-xs">実行する</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="hide fixed bottom-24 left-1/2 px-4 py-2.5 rounded-xl text-xs font-extrabold shadow-xl z-50 whitespace-nowrap border" style="background-color: var(--accent); color: var(--accent-text); border-color: var(--accent);">
+      保存しました
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- アプリケーションロジック（完全localStorage保存）-->
+  <!-- ========================================== -->
+  <script>
+    // =========================================================
+    // 1. ストレージ＆基本ユーティリティ
+    // =========================================================
+    const LS_KEY = 'hiyori_app_data_v3';
+
+    function getTodayStr() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    // 全国18都市マスター
+    const CITIES = {
+      kanazawa:  { name: '金沢',   lat: 36.5613, lon: 136.6562 },
+      tokyo:     { name: '東京',   lat: 35.6895, lon: 139.6917 },
+      yokohama:  { name: '横浜',   lat: 35.4437, lon: 139.6380 },
+      osaka:     { name: '大阪',   lat: 34.6937, lon: 135.5023 },
+      kyoto:     { name: '京都',   lat: 35.0116, lon: 135.7681 },
+      kobe:      { name: '神戸',   lat: 34.6901, lon: 135.1955 },
+      nagoya:    { name: '名古屋', lat: 35.1815, lon: 136.9066 },
+      sapporo:   { name: '札幌',   lat: 43.0618, lon: 141.3545 },
+      sendai:    { name: '仙台',   lat: 38.2682, lon: 140.8694 },
+      niigata:   { name: '新潟',   lat: 37.9162, lon: 139.0364 },
+      nagano:    { name: '長野',   lat: 36.6485, lon: 138.1942 },
+      shizuoka:  { name: '静岡',   lat: 34.9756, lon: 138.3828 },
+      hiroshima: { name: '広島',   lat: 34.3853, lon: 132.4553 },
+      okayama:   { name: '岡山',   lat: 34.6551, lon: 133.9195 },
+      takamatsu: { name: '高松',   lat: 34.3428, lon: 134.0466 },
+      fukuoka:   { name: '福岡',   lat: 33.5902, lon: 130.4017 },
+      kagoshima: { name: '鹿児島', lat: 31.5966, lon: 130.5571 },
+      naha:      { name: '那覇',   lat: 26.2124, lon: 127.6809 }
+    };
+
+    const LIST_CAT_COLORS = {
+      books: 'var(--c-teal)',
+      movies: 'var(--c-rose)',
+      dramas: 'var(--c-violet)',
+      shopping: 'var(--c-amber)'
+    };
+
+    const state = {
+      activeTab: 'home',
+      selectedDate: getTodayStr(),
+      selectedMealType: '朝食',
+      selectedMood: '😄',
+      editingDiaryId: null,
+      newsCategory: 'cat0',
+      newsArticles: [],
+      newsLoading: false,
+      newsError: null,
+      newsUpdatedAt: null,
+      activeNewsItem: null,
+      listCategory: 'books',
+      shopFilter: 'all',
+      editingListId: null,
+      consultSuggestions: [],
+      weather: null,
+      settings: {
+        theme: 'dark',
+        city: 'kanazawa',
+        zodiac: 0,
+        waterGoal: 2000,
+        savedNews: []
+      },
+      dailyLogs: {}, // { "YYYY-MM-DD": { weight, water, meals: [], workouts: [] } }
+      lists: {
+        books: [],
+        movies: [],
+        dramas: [],
+        shopping: []
+      },
+      diaries: []
+    };
+
+    function saveAll() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify({
+          settings: state.settings,
+          dailyLogs: state.dailyLogs,
+          lists: state.lists,
+          diaries: state.diaries
+        }));
+      } catch (e) {
+        console.warn('localStorage save error:', e);
+      }
+    }
+
+    function loadAll() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.settings) state.settings = { ...state.settings, ...data.settings };
+        if (data.dailyLogs) state.dailyLogs = data.dailyLogs;
+        if (data.lists) state.lists = { books: [], movies: [], dramas: [], shopping: [], ...data.lists };
+        if (data.diaries) state.diaries = data.diaries;
+      } catch (e) {
+        console.warn('localStorage load error:', e);
+      }
+    }
+
+    function getLog(dateStr) {
+      if (!state.dailyLogs[dateStr]) {
+        state.dailyLogs[dateStr] = { weight: null, water: 0, meals: [], workouts: [] };
+      }
+      const log = state.dailyLogs[dateStr];
+      if (!Array.isArray(log.meals)) log.meals = [];
+      if (!Array.isArray(log.workouts)) log.workouts = [];
+      return log;
+    }
+
+    // =========================================================
+    // 2. PWA風アプリアイコン自動生成
+    // =========================================================
+    function generatePwaIcon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // 背景（ディープスレート）
+        ctx.fillStyle = '#0F141B';
+        ctx.fillRect(0, 0, 180, 180);
+
+        // 太陽モチーフ
+        ctx.beginPath();
+        ctx.arc(90, 82, 42, 0, Math.PI * 2);
+        ctx.fillStyle = '#38BDF8';
+        ctx.fill();
+
+        // 内側のアクセント円
+        ctx.beginPath();
+        ctx.arc(90, 82, 24, 0, Math.PI * 2);
+        ctx.fillStyle = '#FBBF24';
+        ctx.fill();
+
+        // 下部テキスト
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = 'bold 24px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Hiyori', 90, 156);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+        if (!appleIcon) {
+          appleIcon = document.createElement('link');
+          appleIcon.rel = 'apple-touch-icon';
+          document.head.appendChild(appleIcon);
+        }
+        appleIcon.href = dataUrl;
+
+        let favIcon = document.querySelector('link[rel="icon"]');
+        if (!favIcon) {
+          favIcon = document.createElement('link');
+          favIcon.rel = 'icon';
+          document.head.appendChild(favIcon);
+        }
+        favIcon.href = dataUrl;
+      } catch (e) {
+        console.warn('Icon generation skipped:', e);
+      }
+    }
+
+    // =========================================================
+    // 3. テーマ切替（ダーク／ライト）
+    // =========================================================
+    function applyTheme(theme) {
+      const next = theme === 'light' ? 'light' : 'dark';
+      state.settings.theme = next;
+      document.documentElement.setAttribute('data-theme', next);
+
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', next === 'light' ? '#DDDAD2' : '#0F141B');
+      }
+
+      const toggleBtn = document.getElementById('theme-toggle-btn');
+      if (toggleBtn) {
+        toggleBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+        toggleBtn.title = next === 'dark' ? 'ライトモードに切替' : 'ダークモードに切替';
+      }
+
+      saveAll();
+    }
+
+    // =========================================================
+    // 4. マスターデータ（占い・ニュース・筋トレ18種目）
+    // =========================================================
+    const LUCKY_COLORS = [
+      { name: 'スカイブルー', hex: '#38BDF8' },
+      { name: 'エメラルド', hex: '#34D399' },
+      { name: 'アンバー', hex: '#FBBF24' },
+      { name: 'コーラル', hex: '#F87171' },
+      { name: 'インディゴ', hex: '#6366F1' },
+      { name: 'オリーブ', hex: '#84CC16' },
+      { name: 'ラベンダー', hex: '#A78BFA' },
+      { name: 'テラコッタ', hex: '#EA580C' }
+    ];
+
+    const LUCKY_ITEMS = [
+      '温かいお茶', 'お気に入りのマグ', 'ハンドクリーム', '小さめのメモ帳',
+      'イヤホン', 'ストール', '柑橘系の香り', '観葉植物', '文庫本', 'スニーカー'
+    ];
+
+    const FORTUNE_MSGS = [
+      '直感が冴える一日。迷っていたことに一歩踏み出すと良い流れが生まれます。',
+      '丁寧な生活リズムが運気を底上げします。水分補給や軽いストレッチを大切に。',
+      '何気ない会話の中に嬉しいヒントがあります。笑顔で挨拶を心がけてみて。',
+      '集中力が高まりやすい日。大事な用事を早めに片付けると後が楽になります。',
+      '自分を労わる時間を作りましょう。好きな音楽や映画が心を整えてくれます。',
+      '新しい発見がありそうな予感。普段と少し違う選択をしてみると吉。'
+    ];
+
+    const NEWS_CATEGORIES = {
+      cat0: { label: '主要', url: 'https://www3.nhk.or.jp/rss/news/cat0.xml' },
+      cat1: { label: '社会', url: 'https://www3.nhk.or.jp/rss/news/cat1.xml' },
+      cat3: { label: '科学・文化', url: 'https://www3.nhk.or.jp/rss/news/cat3.xml' },
+      cat4: { label: '政治', url: 'https://www3.nhk.or.jp/rss/news/cat4.xml' },
+      cat5: { label: '経済', url: 'https://www3.nhk.or.jp/rss/news/cat5.xml' },
+      cat6: { label: '国際', url: 'https://www3.nhk.or.jp/rss/news/cat6.xml' },
+      cat7: { label: 'スポーツ', url: 'https://www3.nhk.or.jp/rss/news/cat7.xml' }
+    };
+
+    // 内蔵18種目の筋トレマスター（SVG図解タイプ付き）
+    const EXERCISES = [
+      { id: 'pushup', name: '腕立て伏せ', sub: '胸と二の腕の基本トレーニング', part: 'upper', partLabel: '上半身（胸・腕）', level: '初級〜中級', equip: 'none', reps: '10回 × 3セット', svg: 'pushup', steps: ['肩幅より少し広めに手をつき、頭からかかとまで一直線にする', '息を吸いながら胸が床に近づくまでゆっくり下ろす', '息を吐きながら床を押して元の姿勢に戻る'], tip: '腰が反ったりお尻が上がったりしないよう、お腹に軽く力を入れましょう。' },
+      { id: 'knee_pushup', name: '膝つき腕立て伏せ', sub: '初心者向けのやさしい腕立て', part: 'upper', partLabel: '上半身（胸・腕）', level: '入門', equip: 'none', reps: '12回 × 3セット', svg: 'pushup', steps: ['四つん這いから手を肩幅より広めに前に置く', '膝をついたまま、頭から膝まで一直線にする', '胸を床に近づけるように肘を曲げて押し戻す'], tip: '無理なく胸に効かせられます。肘は外に開きすぎず斜め後ろへ。' },
+      { id: 'tricep_dip', name: 'リバースプッシュアップ', sub: '椅子や床で二の腕を引き締める', part: 'upper', partLabel: '上半身（二の腕）', level: '初級', equip: 'none', reps: '12回 × 2セット', svg: 'dip', steps: ['椅子やソファの縁に後ろ向きで手をつく', 'お尻を少し前に出し、肘を曲げて体をゆっくり下ろす', '二の腕の力で元の位置まで押し上げる'], tip: '肩がすくまないように胸を張って行うと効果的です。' },
+      { id: 'superman', name: 'バックエクステンション', sub: 'うつ伏せで背中と姿勢を整える', part: 'upper', partLabel: '上半身（背中）', level: '入門', equip: 'none', reps: '12回 × 3セット', svg: 'superman', steps: ['床にうつ伏せになり、両手・両足を軽く伸ばす', '息を吐きながら胸と太ももを床からゆっくり浮かせる', '1秒キープしてゆっくり下ろす'], tip: '反動を使わず、背中の筋肉を意識してゆっくり持ち上げましょう。' },
+      { id: 'db_curl', name: 'ダンベルカール', sub: '力こぶを鍛える定番種目', part: 'upper', partLabel: '上半身（腕）', level: '初級', equip: 'dumbbell', reps: '12回 × 3セット', svg: 'stand_arm', steps: ['両手にダンベルを持ち、肘を体の横に固定する', '息を吐きながら肘を曲げてダンベルを肩に近づける', '息を吸いながらゆっくり下ろす'], tip: '体を前後に揺らさず、肘の位置を動かさないのがコツです。' },
+      { id: 'db_press', name: 'ダンベルショルダープレス', sub: '肩周りをすっきり強くする', part: 'upper', partLabel: '上半身（肩）', level: '中級', equip: 'dumbbell', reps: '10回 × 3セット', svg: 'stand_arm', steps: ['ダンベルを耳の横あたりで構える', '息を吐きながら真上へまっすぐ押し上げる', 'ゆっくり耳の横まで下ろす'], tip: '腰を反らしすぎないよう、お腹を引き締めて行います。' },
+      { id: 'squat', name: 'スクワット', sub: '下半身全体を鍛える王道種目', part: 'lower', partLabel: '下半身（太もも・お尻）', level: '初級', equip: 'none', reps: '15回 × 3セット', svg: 'squat', steps: ['足を肩幅に開き、つま先を少し外に向ける', '椅子に座るようにお尻を後ろへ引きながら腰を下ろす', '太ももが床と平行になったら、かかとで押して立ち上がる'], tip: '膝がつま先より前に出すぎないよう、お尻を後ろに引く意識が大切です。' },
+      { id: 'lunge', name: 'フロントランジ', sub: '片脚ずつお尻と太ももを強化', part: 'lower', partLabel: '下半身（脚・お尻）', level: '中級', equip: 'none', reps: '左右10回 × 2セット', svg: 'lunge', steps: ['まっすぐ立ち、片足を大きく一歩前に踏み出す', '両膝が90度になるくらいまで真下に腰を落とす', '前足で床を蹴って元の位置に戻る'], tip: '上半身が前に倒れないよう、背筋をまっすぐ保ちましょう。' },
+      { id: 'glute_bridge', name: 'ヒップリフト', sub: '仰向けでお尻と腰回りを鍛える', part: 'lower', partLabel: '下半身（お尻・裏もも）', level: '入門', equip: 'none', reps: '15回 × 3セット', svg: 'bridge', steps: ['仰向けで両膝を90度に立て、足を腰幅に開く', '息を吐きながらお尻をゆっくり持ち上げ、肩から膝まで一直線にする', 'お尻を締めて1秒キープし、ゆっくり下ろす'], tip: '腰を反らしすぎず、お尻の筋肉に力が入っている感覚を意識しましょう。' },
+      { id: 'calf_raise', name: 'カーフレイズ', sub: 'ふくらはぎを引き締めるかかとの上下', part: 'lower', partLabel: '下半身（ふくらはぎ）', level: '入門', equip: 'none', reps: '20回 × 2セット', svg: 'squat', steps: ['足を肩幅に開いてまっすぐ立つ（壁に手を添えてもOK）', '息を吐きながらかかとをできるだけ高く持ち上げる', 'ゆっくりかかとを下ろす'], tip: '一番上で1秒止めるとふくらはぎにしっかり効きます。' },
+      { id: 'db_squat', name: 'ゴブレットスクワット', sub: 'ダンベルを抱えて行う負荷アップスクワット', part: 'lower', partLabel: '下半身（全体）', level: '中級', equip: 'dumbbell', reps: '12回 × 3セット', svg: 'squat', steps: ['胸の前でダンベルを両手で縦に抱える', '背筋を伸ばしたままお尻を後ろに引いてしゃがむ', 'かかとで床を押して立ち上がる'], tip: '胸が下がらないように正面を見ながら行いましょう。' },
+      { id: 'plank', name: 'プランク', sub: '体幹全体を安定させる基本ポーズ', part: 'core', partLabel: '体幹・お腹', level: '初級', equip: 'none', reps: '30秒 × 3セット', svg: 'plank', steps: ['両肘を肩の真下につき、つま先を立てて体を浮かせる', '頭・背中・お尻・かかとが一直線になるようにキープする', '呼吸を止めずに一定時間保つ'], tip: 'お尻が落ちたり上がったりしないよう、おへそを背中に引き寄せる意識で。' },
+      { id: 'crunch', name: 'クランチ（腹筋）', sub: 'お腹の正面を無理なく鍛える', part: 'core', partLabel: 'お腹（正面）', level: '入門', equip: 'none', reps: '15回 × 3セット', svg: 'crunch', steps: ['仰向けで膝を立て、両手は胸の前か頭の後ろに軽く添える', '息を吐きながらおへそを覗き込むように肩甲骨を床から浮かせる', '息を吸いながらゆっくり戻す'], tip: '首を引っ張らず、お腹を丸めるイメージで小さく動かします。' },
+      { id: 'leg_raise', name: 'レッグレイズ', sub: '下っ腹に効く脚の上げ下げ', part: 'core', partLabel: 'お腹（下部）', level: '中級', equip: 'none', reps: '10回 × 3セット', svg: 'crunch', steps: ['仰向けになり、両手を腰の下に敷いてサポートする', '両足を揃えて伸ばし、床から少し浮かせた状態から垂直まで上げる', '床につかないギリギリまでゆっくり下ろす'], tip: '腰が床から浮いて痛い場合は、膝を少し曲げて行いましょう。' },
+      { id: 'bicycle', name: 'バイシクルクランチ', sub: 'ひねり動作でくびれ・脇腹に効かせる', part: 'core', partLabel: 'お腹（脇腹）', level: '中級', equip: 'none', reps: '左右10回 × 2セット', svg: 'crunch', steps: ['仰向けで両足を浮かせ、自転車をこぐように交互に動かす', '右肘と左膝、左肘と右膝を近づけるように上体をひねる', 'リズミカルに左右交互に繰り返す'], tip: '速さよりも大きくゆっくりひねる方が脇腹に効きます。' },
+      { id: 'bird_dog', name: 'バードドッグ', sub: '四つん這いで体幹とバランスを整える', part: 'core', partLabel: '体幹・背中', level: '入門', equip: 'none', reps: '左右10回 × 2セット', svg: 'plank', steps: ['四つん這いになり、手は肩の真下・膝は腰の真下に置く', '右手と左足を同時にまっすぐ伸ばして2秒キープ', 'ゆっくり戻し、反対側も同様に行う'], tip: '体が左右にグラつかないよう、お腹に力を入れて安定させます。' },
+      { id: 'jumping_jack', name: 'ジャンピングジャック', sub: '全身を温める軽い有酸素運動', part: 'full', partLabel: '全身・有酸素', level: '入門', equip: 'none', reps: '30秒 × 2セット', svg: 'stand_arm', steps: ['足を閉じて立ち、腕は体の横に下ろす', '軽くジャンプして足を開き、同時に両手を頭の上で合わせる', '再びジャンプして元の姿勢に戻る'], tip: 'マンションなどで音が気になる場合は、ジャンプせず片足ずつ開くステップでもOKです。' },
+      { id: 'mountain_climber', name: 'マウンテンクライマー', sub: '体幹＋有酸素で脂肪燃焼', part: 'full', partLabel: '全身・体幹', level: '中級', equip: 'none', reps: '20回 × 2セット', svg: 'plank', steps: ['腕立て伏せの姿勢（プランク姿勢）をとる', '片膝を胸に向かって引き寄せ、素早く元の位置に戻す', '左右の足を交互にテンポよく繰り返す'], tip: 'お尻が高く上がりすぎないよう、肩の真下に手をキープします。' }
+    ];
+
+    function getExerciseSvg(type) {
+      const cMain = 'var(--text-main)';
+      const cAcc = 'var(--accent)';
+      const cLine = 'var(--border-strong)';
+      const floor = `<line x1="16" y1="98" x2="184" y2="98" stroke="${cLine}" stroke-width="3" stroke-linecap="round"/>`;
+      const shapes = {
+        pushup: `<svg viewBox="0 0 200 112" class="w-48 h-28">${floor}<circle cx="152" cy="54" r="10" fill="${cAcc}"/><line x1="142" y1="60" x2="54" y2="82" stroke="${cMain}" stroke-width="6" stroke-linecap="round"/><line x1="132" y1="64" x2="132" y2="96" stroke="${cAcc}" stroke-width="5" stroke-linecap="round"/><line x1="54" y1="82" x2="36" y2="96" stroke="${cMain}" stroke-width="5" stroke-linecap="round"/></svg>`,
+        plank: `<svg viewBox="0 0 200 112" class="w-48 h-28">${floor}<circle cx="156" cy="64" r="10" fill="${cAcc}"/><line x1="144" y1="68" x2="46" y2="76" stroke="${cMain}" stroke-width="6" stroke-linecap="round"/><polyline points="136,70 132,94 148,94" fill="none" stroke="${cAcc}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><line x1="46" y1="76" x2="38" y2="96" stroke="${cMain}" stroke-width="5" stroke-linecap="round"/></svg>`,
+        squat: `<svg viewBox="0 0 200 112" class="w-48 h-28">${floor}<circle cx="108" cy="28" r="10" fill="${cAcc}"/><polyline points="104,40 84,64 114,68 110,96" fill="none" stroke="${cMain}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><line x1="98" y1="48" x2="136" y2="48" stroke="${cAcc}" stroke-width="5" stroke-linecap="round"/></svg>`,
+        lunge: `<svg viewBox="0 0 200 112" class="w-48 h-28">${floor}<circle cx="100" cy="24" r="10" fill="${cAcc}"/><line x1="100" y1="36" x2="100" y2="66" stroke="${cMain}" stroke-width="6" stroke-linecap="round"/><polyline points="100,66 134,68 134,96" fill="none" stroke="${cAcc}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,66 68,84 52,96" fill="none" stroke="${cMain}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        bridge: `<svg viewBox="0 0 200 112" class="w-48 h-28">${floor}<circle cx="44" cy="86" r="9" fill="${cAcc}"/><polyline points="56,90 110,58 148,66 148,96" fill="none" stroke="${cMain}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><line x1="68" y1="88" x2="104" y2="96" stroke="${cAcc}" stroke-width="4" stroke-linecap="round"/></svg>`,
+        crunch: `<svg viewBox="0 0 200 112" class="w-48 h-28">${floor}<circle cx="62" cy="60" r="10" fill="${cAcc}"/><polyline points="70,70 104,92 134,64 156,96" fill="none" stroke="${cMain}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><line x1="76" y1="74" x2="108" y2="66" stroke="${cAcc}" stroke-width="5" stroke-linecap="round"/></svg>`,
+        superman: `<svg viewBox="0 0 200 112" class="w-48 h-28">${floor}<circle cx="148" cy="66" r="9" fill="${cAcc}"/><path d="M 38 72 Q 96 102 142 74" fill="none" stroke="${cMain}" stroke-width="6" stroke-linecap="round"/><line x1="142" y1="74" x2="174" y2="62" stroke="${cAcc}" stroke-width="5" stroke-linecap="round"/></svg>`,
+        dip: `<svg viewBox="0 0 200 112" class="w-48 h-28">${floor}<rect x="34" y="64" width="34" height="34" rx="4" fill="none" stroke="${cLine}" stroke-width="3"/><circle cx="96" cy="40" r="9" fill="${cAcc}"/><polyline points="68,64 82,78 96,52 104,80 154,96" fill="none" stroke="${cMain}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        stand_arm: `<svg viewBox="0 0 200 112" class="w-48 h-28">${floor}<circle cx="100" cy="24" r="10" fill="${cAcc}"/><line x1="100" y1="36" x2="100" y2="70" stroke="${cMain}" stroke-width="6" stroke-linecap="round"/><line x1="100" y1="70" x2="84" y2="96" stroke="${cMain}" stroke-width="5" stroke-linecap="round"/><line x1="100" y1="70" x2="116" y2="96" stroke="${cMain}" stroke-width="5" stroke-linecap="round"/><polyline points="100,44 74,50 70,30" fill="none" stroke="${cAcc}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,44 126,50 130,30" fill="none" stroke="${cAcc}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      };
+      return shapes[type] || shapes.plank;
+    }
+
+    // =========================================================
+    // 5. UIユーティリティ
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hide');
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+        el.classList.add('hide');
+      }, 2200);
+    }
+
+    function showConfirm(message, onOk) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+      const okBtn = document.getElementById('confirm-ok');
+      const cancelBtn = document.getElementById('confirm-cancel');
+      const close = () => { modal.classList.add('hidden'); okBtn.onclick = null; cancelBtn.onclick = null; };
+      okBtn.onclick = () => { close(); onOk(); };
+      cancelBtn.onclick = close;
+    }
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.add('hidden');
+    };
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    window.switchTab = function(tabName) {
+      state.activeTab = tabName;
+      document.getElementById('app-shell').setAttribute('data-active-tab', tabName);
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        const icon = btn.querySelector('i');
+        const label = btn.querySelector('span');
+        btn.classList.toggle('active', active);
+        if (active) {
+          icon.classList.remove('ph');
+          icon.classList.add('ph-fill');
+          label.classList.add('font-extrabold');
+        } else {
+          icon.classList.remove('ph-fill');
+          icon.classList.add('ph');
+          label.classList.remove('font-extrabold');
+        }
+      });
+
+      document.getElementById('main-scroll').scrollTop = 0;
+      if (tabName === 'home') renderHomeSummary();
+      if (tabName === 'log') renderLogTab();
+      if (tabName === 'lists') renderListsTab();
+      if (tabName === 'diary') renderDiaryList();
+    };
+
+    // =========================================================
+    // 6. ヘッダー・天気・コーデ・占い
+    // =========================================================
+    function renderHeader() {
+      const now = new Date();
+      const dows = ['日', '月', '火', '水', '木', '金', '土'];
+      const dowIdx = now.getDay();
+      document.getElementById('header-date-main').textContent = `${now.getMonth() + 1}/${now.getDate()}`;
+      document.getElementById('header-date-year').textContent = `${now.getFullYear()}年`;
+      const dowEl = document.getElementById('header-date-dow');
+      dowEl.textContent = dows[dowIdx];
+      dowEl.style.color = dowIdx === 0 ? 'var(--sun)' : dowIdx === 6 ? 'var(--sat)' : 'var(--text-main)';
+      dowEl.style.borderColor = dowIdx === 0 ? 'var(--sun)' : dowIdx === 6 ? 'var(--sat)' : 'var(--border-strong)';
+
+      const h = now.getHours();
+      const greet = h >= 5 && h < 11 ? 'おはようございます ☀️' : h >= 11 && h < 18 ? 'こんにちは 🌤️' : 'お疲れさまです 🌙';
+      document.getElementById('header-greeting').textContent = greet;
+    }
+
+    function interpretWeatherCode(code) {
+      if (code === 0) return { desc: '快晴', icon: '☀️' };
+      if (code <= 3) return { desc: '晴れ時々くもり', icon: '⛅' };
+      if (code <= 48) return { desc: 'くもり・霧', icon: '☁️' };
+      if (code <= 67) return { desc: '雨', icon: '🌧️' };
+      if (code <= 77) return { desc: '雪', icon: '❄️' };
+      if (code <= 82) return { desc: 'にわか雨', icon: '🌦️' };
+      return { desc: '雷雨', icon: '⛈️' };
+    }
+
+    async function fetchWeather() {
+      const city = CITIES[state.settings.city] || CITIES.kanazawa;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=2`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        state.weather = {
+          temp: Math.round(data.current.temperature_2m),
+          apparent: Math.round(data.current.apparent_temperature),
+          ...interpretWeatherCode(data.current.weather_code),
+          today: {
+            max: Math.round(data.daily.temperature_2m_max[0]),
+            min: Math.round(data.daily.temperature_2m_min[0]),
+            rain: data.daily.precipitation_probability_max[0] ?? 0,
+            ...interpretWeatherCode(data.daily.weather_code[0])
+          },
+          tomorrow: {
+            max: Math.round(data.daily.temperature_2m_max[1]),
+            min: Math.round(data.daily.temperature_2m_min[1]),
+            rain: data.daily.precipitation_probability_max[1] ?? 0,
+            ...interpretWeatherCode(data.daily.weather_code[1])
+          }
+        };
+      } catch {
+        state.weather = {
+          temp: 11, apparent: 9, desc: 'くもり時々晴れ', icon: '⛅',
+          today: { max: 14, min: 7, rain: 30, desc: 'くもり時々晴れ', icon: '⛅' },
+          tomorrow: { max: 13, min: 6, rain: 40, desc: 'くもり', icon: '☁️' }
+        };
+      }
+      renderWeatherAndOutfit();
+    }
+
+    function renderWeatherAndOutfit() {
+      const w = state.weather;
+      if (!w) return;
+      document.getElementById('weather-temp').textContent = w.temp;
+      document.getElementById('weather-desc').textContent = w.desc;
+      document.getElementById('weather-apparent').textContent = `体感 ${w.apparent}°C`;
+      document.getElementById('weather-icon-wrap').textContent = w.icon;
+
+      document.getElementById('weather-today-icon').textContent = w.today.icon;
+      document.getElementById('weather-today-desc').textContent = w.today.desc;
+      document.getElementById('weather-today-max').textContent = `${w.today.max}°`;
+      document.getElementById('weather-today-min').textContent = `${w.today.min}°`;
+      document.getElementById('weather-today-rain').textContent = `${w.today.rain}%`;
+
+      document.getElementById('weather-tomorrow-icon').textContent = w.tomorrow.icon;
+      document.getElementById('weather-tomorrow-desc').textContent = w.tomorrow.desc;
+      document.getElementById('weather-tomorrow-max').textContent = `${w.tomorrow.max}°`;
+      document.getElementById('weather-tomorrow-min').textContent = `${w.tomorrow.min}°`;
+      document.getElementById('weather-tomorrow-rain').textContent = `${w.tomorrow.rain}%`;
+
+      const t = w.temp, rain = w.today.rain;
+      let o;
+      if (t <= 8) {
+        o = { tag: 'しっかり防寒', outer: 'ダウン・ウールコート', oi: '🧥', tops: '厚手ニット＋インナー', ti: '🧶', bottoms: '裏起毛パンツ', bi: '👖', acc: rain >= 50 ? 'マフラー・傘・防水靴' : 'マフラー・手袋', ai: rain >= 50 ? '☂️' : '🧣', advice: '冷え込みが強い日です。首元と足元をしっかり温めましょう。' };
+      } else if (t <= 15) {
+        o = { tag: '重ね着おすすめ', outer: 'トレンチ・ブルゾン', oi: '🧥', tops: 'ニット・スウェット', ti: '👕', bottoms: 'デニム・ワイドパンツ', bi: '👖', acc: rain >= 50 ? '折りたたみ傘・撥水靴' : 'ストール・スニーカー', ai: rain >= 50 ? '☂️' : '👟', advice: '朝晩と日中の寒暖差に注意。脱ぎ着しやすい羽織りが便利です。' };
+      } else if (t <= 22) {
+        o = { tag: '過ごしやすい陽気', outer: 'カーディガン・シャツ', oi: '🦺', tops: '長袖カットソー', ti: '👚', bottoms: 'チノパン・スラックス', bi: '👖', acc: rain >= 50 ? '折りたたみ傘' : 'スニーカー・トート', ai: rain >= 50 ? '☂️' : '👜', advice: '軽やかなコーデが最適。日中はトップス1枚でも快適です。' };
+      } else {
+        o = { tag: '涼やかコーデ', outer: 'なし（冷房対策に薄手）', oi: '🌬️', tops: '半袖T・リネンシャツ', ti: '👕', bottoms: '通気性の良いパンツ', bi: '🩳', acc: rain >= 50 ? '晴雨兼用傘' : '日傘・サングラス', ai: '🕶️', advice: '暑くなりそうです。風通しの良い服と水分補給を忘れずに。' };
+      }
+      document.getElementById('outfit-tag').textContent = o.tag;
+      document.getElementById('outfit-outer').textContent = o.outer;
+      document.getElementById('outfit-outer-icon').textContent = o.oi;
+      document.getElementById('outfit-tops').textContent = o.tops;
+      document.getElementById('outfit-tops-icon').textContent = o.ti;
+      document.getElementById('outfit-bottoms').textContent = o.bottoms;
+      document.getElementById('outfit-bottoms-icon').textContent = o.bi;
+      document.getElementById('outfit-acc').textContent = o.acc;
+      document.getElementById('outfit-acc-icon').textContent = o.ai;
+      document.getElementById('outfit-advice').textContent = o.advice;
+    }
+
+    function renderFortune() {
+      const z = Number(state.settings.zodiac) || 0;
+      const seed = (Number(getTodayStr().replace(/-/g, '')) * 31 + z * 17) % 10000;
+      const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+      document.getElementById('fortune-total').textContent = stars((seed % 3) + 3);
+      document.getElementById('fortune-love').textContent = stars(((seed >> 2) % 4) + 2);
+      document.getElementById('fortune-work').textContent = stars(((seed >> 4) % 4) + 2);
+      const col = LUCKY_COLORS[seed % LUCKY_COLORS.length];
+      document.getElementById('fortune-color').textContent = col.name;
+      document.getElementById('fortune-color-dot').style.backgroundColor = col.hex;
+      document.getElementById('fortune-item').textContent = LUCKY_ITEMS[(seed >> 3) % LUCKY_ITEMS.length];
+      document.getElementById('fortune-msg').textContent = FORTUNE_MSGS[(seed >> 1) % FORTUNE_MSGS.length];
+    }
+
+    function renderHomeSummary() {
+      const log = getLog(getTodayStr());
+      const goal = state.settings.waterGoal || 2000;
+      const pct = Math.min(100, Math.round((log.water / goal) * 100));
+      document.getElementById('summary-water').textContent = `${pct}%`;
+      document.getElementById('summary-water-ml').textContent = `${log.water} ml`;
+
+      const wDates = Object.keys(state.dailyLogs).filter(d => state.dailyLogs[d].weight != null).sort();
+      const latestW = wDates.length ? state.dailyLogs[wDates[wDates.length - 1]].weight : null;
+      document.getElementById('summary-weight').textContent = latestW != null ? `${latestW} kg` : '-- kg';
+
+      const totalKcal = log.meals.reduce((s, m) => s + (Number(m.kcal) || 0), 0);
+      document.getElementById('summary-meals').textContent = `${log.meals.length}件`;
+      document.getElementById('summary-kcal').textContent = `${totalKcal} kcal`;
+
+      const doneW = log.workouts.filter(w => w.done).length;
+      document.getElementById('summary-workout').textContent = `${doneW} / ${log.workouts.length}`;
+    }
+
+    // =========================================================
+    // 7. ニュース（NHK RSS 複数プロキシフォールバック）
+    // =========================================================
+    function formatNewsDate(str) {
+      const d = new Date(str);
+      if (isNaN(d.getTime())) return str || '';
+      return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function stripHtml(html) {
+      const div = document.createElement('div');
+      div.innerHTML = html || '';
+      return (div.textContent || '').trim();
+    }
+
+    async function fetchNews(catKey = state.newsCategory) {
+      if (catKey === 'saved') { renderNews(); return; }
+      const cat = NEWS_CATEGORIES[catKey] || NEWS_CATEGORIES.cat0;
+      state.newsLoading = true;
+      state.newsError = null;
+      document.getElementById('news-refresh-icon').classList.add('animate-spin');
+      renderNews();
+
+      let items = [];
+      try {
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(cat.url)}`);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        if (data.status !== 'ok' || !Array.isArray(data.items)) throw new Error();
+        items = data.items.map((it, i) => ({
+          id: it.guid || it.link || `${catKey}_${i}`,
+          catLabel: cat.label,
+          title: it.title || '無題',
+          description: stripHtml(it.description || it.content || ''),
+          link: it.link || '#',
+          pubDate: formatNewsDate(it.pubDate),
+          source: 'NHKニュース'
+        }));
+      } catch {
+        const proxies = [
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(cat.url)}`,
+          `https://corsproxy.io/?${encodeURIComponent(cat.url)}`
+        ];
+        let fetched = false;
+        for (const pUrl of proxies) {
+          try {
+            const res = await fetch(pUrl);
+            if (!res.ok) continue;
+            const xml = new DOMParser().parseFromString(await res.text(), 'text/xml');
+            const nodes = Array.from(xml.querySelectorAll('item'));
+            if (!nodes.length) continue;
+            items = nodes.map((n, i) => ({
+              id: n.querySelector('link')?.textContent?.trim() || `${catKey}_${i}`,
+              catLabel: cat.label,
+              title: n.querySelector('title')?.textContent?.trim() || '無題',
+              description: stripHtml(n.querySelector('description')?.textContent || ''),
+              link: n.querySelector('link')?.textContent?.trim() || '#',
+              pubDate: formatNewsDate(n.querySelector('pubDate')?.textContent || ''),
+              source: 'NHKニュース'
+            }));
+            fetched = true;
+            break;
+          } catch {}
+        }
+        if (!fetched) state.newsError = 'ニュースの取得に失敗しました。再読み込みをお試しください。';
+      }
+
+      state.newsArticles = items;
+      state.newsLoading = false;
+      const now = new Date();
+      state.newsUpdatedAt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} 更新`;
+      document.getElementById('news-refresh-icon').classList.remove('animate-spin');
+      renderNews();
+    }
+
+    function renderNews() {
+      const listEl = document.getElementById('news-list');
+      const updEl = document.getElementById('news-updated-at');
+      const saved = state.settings.savedNews || [];
+      const savedIds = new Set(saved.map(n => n.id));
+
+      if (state.newsCategory === 'saved') updEl.textContent = `お気に入り記事 (${saved.length}件)`;
+      else if (state.newsLoading) updEl.textContent = 'NHKニュースを取得中...';
+      else if (state.newsUpdatedAt) updEl.textContent = `NHKニュース • ${state.newsUpdatedAt}`;
+
+      if (state.newsLoading && state.newsCategory !== 'saved') {
+        listEl.innerHTML = Array(4).fill(0).map(() => `<div class="t-card rounded-2xl p-4 animate-pulse space-y-2"><div class="h-3 w-16 rounded" style="background:var(--border);"></div><div class="h-4 w-full rounded" style="background:var(--border);"></div></div>`).join('');
+        return;
+      }
+      if (state.newsError && state.newsCategory !== 'saved') {
+        listEl.innerHTML = `<div class="t-card rounded-2xl p-6 text-center space-y-3"><p class="text-xs font-bold" style="color:var(--danger);">${state.newsError}</p><button onclick="fetchNews(state.newsCategory)" class="t-btn-primary px-4 py-2 rounded-xl text-xs">再読み込み</button></div>`;
+        return;
+      }
+
+      const items = state.newsCategory === 'saved' ? saved : state.newsArticles;
+      if (!items.length) {
+        listEl.innerHTML = `<div class="t-card rounded-2xl p-6 text-center text-xs font-bold" style="color:var(--text-sub);">${state.newsCategory === 'saved' ? 'お気に入り記事はありません' : 'ニュースがありません'}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((n, idx) => `
+        <article onclick="openNewsModal(${idx})" class="t-card card-accent rounded-2xl p-4 cursor-pointer active:scale-[0.99] transition space-y-1.5" style="border-color: var(--c-amber);">
+          <div class="flex items-center justify-between gap-2">
+            <span class="t-badge-accent text-[10px] font-bold px-2 py-0.5 rounded-md">${escapeHtml(n.catLabel)}</span>
+            <span class="text-[11px] font-semibold" style="color:var(--text-muted);">${escapeHtml(n.pubDate)}</span>
+          </div>
+          <h3 class="text-sm font-extrabold leading-snug" style="color:var(--text-main);">${escapeHtml(n.title)}</h3>
+          ${n.description ? `<p class="text-xs font-medium line-clamp-2 leading-relaxed" style="color:var(--text-sub);">${escapeHtml(n.description)}</p>` : ''}
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[10px] font-bold" style="color:var(--text-muted);">${escapeHtml(n.source)}</span>
+            <i class="${savedIds.has(n.id) ? 'ph-fill' : 'ph'} ph-bookmark-simple text-base" style="color:${savedIds.has(n.id) ? 'var(--warning)' : 'var(--text-muted)'};"></i>
+          </div>
+        </article>`).join('');
+    }
+
+    window.openNewsModal = function(idx) {
+      const items = state.newsCategory === 'saved' ? (state.settings.savedNews || []) : state.newsArticles;
+      const item = items[idx];
+      if (!item) return;
+      state.activeNewsItem = item;
+      document.getElementById('modal-news-cat').textContent = item.catLabel;
+      document.getElementById('modal-news-meta').textContent = `${item.pubDate} • ${item.source}`;
+      document.getElementById('modal-news-title').textContent = item.title;
+      document.getElementById('modal-news-body').textContent = item.description || '詳細は元記事ページでご確認ください。';
+      document.getElementById('modal-news-link').href = item.link || '#';
+      updateNewsBookmarkBtn();
+      document.getElementById('news-modal').classList.remove('hidden');
+    };
+
+    function updateNewsBookmarkBtn() {
+      const item = state.activeNewsItem;
+      const isSaved = item && (state.settings.savedNews || []).some(n => n.id === item.id);
+      document.getElementById('modal-news-bookmark').innerHTML = isSaved
+        ? '<i class="ph-fill ph-bookmark-simple text-lg" style="color:var(--warning);"></i>'
+        : '<i class="ph ph-bookmark-simple text-lg" style="color:var(--text-sub);"></i>';
+    }
+
+    // =========================================================
+    // 8. 記録タブ（体重・水分・食事・筋トレ）
+    // =========================================================
+    function shiftDate(dateStr, delta) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function renderLogTab() {
+      const ds = state.selectedDate;
+      const today = getTodayStr();
+      const log = getLog(ds);
+
+      let label = ds;
+      if (ds === today) label = '今日';
+      else if (ds === shiftDate(today, -1)) label = '昨日';
+      else if (ds === shiftDate(today, 1)) label = '明日';
+      document.getElementById('log-date-label').textContent = label;
+      document.getElementById('log-date-sub').textContent = ds.replace(/-/g, '/');
+
+      // 体重
+      document.getElementById('weight-input').value = log.weight != null ? log.weight : '';
+      renderWeightChart();
+
+      // 水分
+      const goal = state.settings.waterGoal || 2000;
+      const pct = Math.min(100, Math.round((log.water / goal) * 100));
+      document.getElementById('water-goal-text').textContent = goal;
+      document.getElementById('water-current').textContent = log.water;
+      document.getElementById('water-percent').textContent = `${pct}%`;
+      document.getElementById('water-bar-fill').style.width = `${pct}%`;
+      document.getElementById('water-status-msg').textContent = pct >= 100 ? '目標達成！すばらしいです 🎉' : `あと ${Math.max(0, goal - log.water)} ml で目標達成`;
+
+      // 食事
+      renderMealsList(log.meals);
+
+      // 筋トレ
+      renderWorkoutList(log.workouts);
+    }
+
+    function renderWeightChart() {
+      const container = document.getElementById('weight-chart-container');
+      const badge = document.getElementById('weight-diff-badge');
+      const entries = Object.keys(state.dailyLogs)
+        .filter(d => state.dailyLogs[d].weight != null)
+        .sort()
+        .slice(-14)
+        .map(d => ({ date: d, val: Number(state.dailyLogs[d].weight) }));
+
+      if (entries.length >= 2) {
+        const diff = (entries[entries.length - 1].val - entries[entries.length - 2].val).toFixed(1);
+        badge.textContent = `前回比 ${diff > 0 ? '+' : ''}${diff} kg`;
+        badge.style.color = diff < 0 ? 'var(--success)' : diff > 0 ? 'var(--danger)' : 'var(--text-sub)';
+        badge.style.borderColor = diff < 0 ? 'var(--success)' : diff > 0 ? 'var(--danger)' : 'var(--border-strong)';
+      } else {
+        badge.textContent = '前回比 --';
+        badge.style.color = 'var(--text-sub)';
+        badge.style.borderColor = 'var(--border-strong)';
+      }
+
+      if (entries.length < 2) {
+        container.innerHTML = `<p class="text-xs font-bold" style="color:var(--text-muted);">2日以上記録するとグラフが表示されます</p>`;
+        return;
+      }
+
+      const w = 320, h = 128, padX = 24, padY = 22;
+      const vals = entries.map(e => e.val);
+      const minV = Math.min(...vals) - 0.5;
+      const maxV = Math.max(...vals) + 0.5;
+      const range = maxV - minV || 1;
+
+      const pts = entries.map((e, i) => ({
+        x: padX + (i / (entries.length - 1)) * (w - padX * 2),
+        y: h - padY - ((e.val - minV) / range) * (h - padY * 2),
+        ...e
+      }));
+
+      const gridLines = [0.25, 0.5, 0.75].map(r => {
+        const gy = padY + r * (h - padY * 2);
+        return `<line x1="${padX}" y1="${gy}" x2="${w - padX}" y2="${gy}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>`;
+      }).join('');
+
+      const poly = pts.map(p => `${p.x},${p.y}`).join(' ');
+      const showStep = entries.length > 7 ? 2 : 1;
+      const dots = pts.map((p, i) => `
+        <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="var(--c-indigo)" stroke="var(--bg-card)" stroke-width="2" />
+        ${(i % showStep === 0 || i === pts.length - 1) ? `<text x="${p.x}" y="${p.y - 9}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--text-main)">${p.val}</text>` : ''}
+        ${(i % showStep === 0 || i === pts.length - 1) ? `<text x="${p.x}" y="${h - 3}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-sub)">${p.date.slice(5).replace('-', '/')}</text>` : ''}
+      `).join('');
+
+      container.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">${gridLines}<polyline fill="none" stroke="var(--c-indigo)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>${dots}</svg>`;
+    }
+
+    window.addWater = function(amount) {
+      const log = getLog(state.selectedDate);
+      log.water = (log.water || 0) + amount;
+      saveAll();
+      renderLogTab();
+      renderHomeSummary();
+      showToast(`水分 +${amount}ml 記録しました`);
+    };
+
+    window.resetWater = function() {
+      showConfirm('この日の水分記録を0mlに戻しますか？', () => {
+        getLog(state.selectedDate).water = 0;
+        saveAll();
+        renderLogTab();
+        renderHomeSummary();
+        showToast('水分をリセットしました');
+      });
+    };
+
+    function renderMealsList(meals) {
+      const listEl = document.getElementById('meal-list');
+      const total = meals.reduce((s, m) => s + (Number(m.kcal) || 0), 0);
+      document.getElementById('meal-total-kcal').textContent = `合計 ${total} kcal`;
+      if (!meals.length) {
+        listEl.innerHTML = `<p class="text-xs font-semibold text-center py-3" style="color:var(--text-muted);">まだ食事の記録がありません</p>`;
+        return;
+      }
+      listEl.innerHTML = meals.map((m, idx) => `
+        <div class="t-sub rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="t-badge-warning text-[10px] font-bold px-2 py-0.5 rounded-md shrink-0">${escapeHtml(m.type)}</span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold truncate" style="color:var(--text-main);">${escapeHtml(m.name)}</p>
+              ${m.kcal ? `<p class="text-[11px] font-semibold" style="color:var(--text-sub);">${m.kcal} kcal</p>` : ''}
+            </div>
+          </div>
+          <button onclick="deleteMeal(${idx})" class="t-btn-danger w-8 h-8 rounded-lg flex items-center justify-center shrink-0"><i class="ph-bold ph-trash text-sm"></i></button>
+        </div>`).join('');
+    }
+
+    window.deleteMeal = function(idx) {
+      getLog(state.selectedDate).meals.splice(idx, 1);
+      saveAll();
+      renderLogTab();
+      renderHomeSummary();
+      showToast('食事を削除しました');
+    };
+
+    // 筋トレリスト描画
+    function renderWorkoutList(workouts) {
+      const listEl = document.getElementById('workout-list');
+      const doneCount = workouts.filter(w => w.done).length;
+      document.getElementById('workout-progress-badge').textContent = `${doneCount} / ${workouts.length} 完了`;
+
+      if (!workouts.length) {
+        listEl.innerHTML = `<p class="text-xs font-semibold text-center py-3" style="color:var(--text-muted);">「メニューを相談」または「種目ガイド」から追加できます</p>`;
+        return;
+      }
+      listEl.innerHTML = workouts.map((w, idx) => `
+        <div class="t-sub rounded-xl p-3 flex items-center justify-between gap-2">
+          <button onclick="toggleWorkoutDone(${idx})" class="flex items-center gap-2.5 min-w-0 flex-1 text-left">
+            <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition" style="border-color:${w.done ? 'var(--success)' : 'var(--border-strong)'}; background-color:${w.done ? 'var(--success)' : 'transparent'}; color:${w.done ? 'var(--accent-text)' : 'transparent'};">
+              <i class="ph-bold ph-check text-xs"></i>
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold truncate ${w.done ? 'line-through opacity-70' : ''}" style="color:var(--text-main);">${escapeHtml(w.name)}</p>
+              <p class="text-[11px] font-semibold" style="color:var(--text-sub);">${escapeHtml(w.reps)}</p>
+            </div>
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openExerciseGuide('${w.exId}')" class="t-btn-secondary px-2.5 py-1.5 rounded-lg text-[11px]">やり方</button>
+            <button onclick="deleteWorkout(${idx})" class="t-btn-danger w-8 h-8 rounded-lg flex items-center justify-center"><i class="ph-bold ph-trash text-sm"></i></button>
+          </div>
+        </div>`).join('');
+    }
+
+    window.toggleWorkoutDone = function(idx) {
+      const w = getLog(state.selectedDate).workouts[idx];
+      if (!w) return;
+      w.done = !w.done;
+      saveAll();
+      renderLogTab();
+      renderHomeSummary();
+    };
+
+    window.deleteWorkout = function(idx) {
+      getLog(state.selectedDate).workouts.splice(idx, 1);
+      saveAll();
+      renderLogTab();
+      renderHomeSummary();
+      showToast('筋トレメニューを削除しました');
+    };
+
+    window.openExerciseGuide = function(exId) {
+      const ex = EXERCISES.find(e => e.id === exId);
+      if (!ex) return;
+      document.getElementById('guide-title').textContent = ex.name;
+      document.getElementById('guide-subtitle').textContent = ex.sub;
+      document.getElementById('guide-part').textContent = ex.partLabel;
+      document.getElementById('guide-level').textContent = `難易度：${ex.level}`;
+      document.getElementById('guide-svg-box').innerHTML = getExerciseSvg(ex.svg);
+      document.getElementById('guide-steps').innerHTML = ex.steps.map(s => `<li>${escapeHtml(s)}</li>`).join('');
+      document.getElementById('guide-tip').textContent = ex.tip;
+      document.getElementById('exercise-guide-modal').classList.remove('hidden');
+    };
+
+    window.addExerciseToToday = function(exId) {
+      const ex = EXERCISES.find(e => e.id === exId);
+      if (!ex) return;
+      getLog(state.selectedDate).workouts.push({ exId: ex.id, name: ex.name, reps: ex.reps, done: false });
+      saveAll();
+      renderLogTab();
+      renderHomeSummary();
+      showToast(`「${ex.name}」を追加しました`);
+    };
+
+    function renderWorkoutCatalog() {
+      document.getElementById('workout-catalog-list').innerHTML = EXERCISES.map(ex => `
+        <div class="t-sub rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="t-badge-accent text-[10px] font-bold px-1.5 py-0.5 rounded">${ex.partLabel}</span>
+              <span class="text-[10px] font-bold" style="color:var(--text-muted);">${ex.equip === 'dumbbell' ? 'ダンベル' : '自重'}</span>
+            </div>
+            <p class="text-xs font-extrabold truncate" style="color:var(--text-main);">${ex.name}</p>
+            <p class="text-[11px] font-medium truncate" style="color:var(--text-sub);">${ex.sub}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openExerciseGuide('${ex.id}')" class="t-btn-secondary px-2.5 py-1.5 rounded-lg text-[11px]">やり方</button>
+            <button onclick="addExerciseToToday('${ex.id}')" class="t-btn-primary px-2.5 py-1.5 rounded-lg text-[11px]">＋追加</button>
+          </div>
+        </div>`).join('');
+    }
+
+    // =========================================================
+    // 9. リストタブ（読書・映画・ドラマ・買い物）
+    // =========================================================
+    const LIST_STATUS_OPTIONS = {
+      books: ['読みたい', '読書中', '読了'],
+      movies: ['観たい', '観た'],
+      dramas: ['観たい', '視聴中', '観た']
+    };
+
+    function renderListsTab() {
+      const cat = state.listCategory;
+      const isShop = cat === 'shopping';
+      document.getElementById('shopping-controls').classList.toggle('hidden', !isShop);
+      document.getElementById('open-list-add-btn').classList.toggle('hidden', isShop);
+
+      // サブタブごとのテーマカラー反映
+      document.querySelectorAll('.list-cat-btn').forEach(btn => {
+        const active = btn.dataset.listCat === cat;
+        const col = LIST_CAT_COLORS[btn.dataset.listCat] || 'var(--c-violet)';
+        if (active) {
+          btn.style.backgroundColor = col;
+          btn.style.color = 'var(--btn-dark-text)';
+          btn.style.borderColor = col;
+        } else {
+          btn.style.backgroundColor = 'var(--bg-sub)';
+          btn.style.color = 'var(--text-main)';
+          btn.style.borderColor = 'var(--border-strong)';
+        }
+      });
+
+      const container = document.getElementById('list-items-container');
+      if (isShop) {
+        let items = [...(state.lists.shopping || [])];
+        if (state.shopFilter !== 'all') items = items.filter(i => i.category === state.shopFilter);
+        // 未購入を上に、購入済みを下に
+        items.sort((a, b) => Number(a.done) - Number(b.done));
+
+        if (!items.length) {
+          container.innerHTML = `<div class="t-card rounded-2xl p-6 text-center text-xs font-bold" style="color:var(--text-sub);">買い物リストは空です</div>`;
+          return;
+        }
+        container.innerHTML = items.map(item => `
+          <div class="t-card card-accent rounded-xl px-3.5 py-3 flex items-center justify-between gap-2 ${item.done ? 'opacity-65' : ''}" style="border-color: var(--c-amber);">
+            <button onclick="toggleShopItem('${item.id}')" class="flex items-center gap-3 flex-1 min-w-0 text-left">
+              <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0" style="border-color:${item.done ? 'var(--success)' : 'var(--border-strong)'}; background-color:${item.done ? 'var(--success)' : 'transparent'}; color:${item.done ? 'var(--accent-text)' : 'transparent'};">
+                <i class="ph-bold ph-check text-xs"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="text-sm font-bold truncate ${item.done ? 'line-through' : ''}" style="color:var(--text-main);">${escapeHtml(item.name)}</p>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border" style="background:var(--bg-sub); border-color:var(--border); color:var(--text-sub);">${escapeHtml(item.category)}</span>
+              </div>
+            </button>
+            <button onclick="deleteShopItem('${item.id}')" class="t-btn-danger w-8 h-8 rounded-lg flex items-center justify-center shrink-0"><i class="ph-bold ph-trash text-sm"></i></button>
+          </div>`).join('');
+        return;
+      }
+
+      const items = state.lists[cat] || [];
+      if (!items.length) {
+        container.innerHTML = `<div class="t-card rounded-2xl p-6 text-center text-xs font-bold" style="color:var(--text-sub);">まだ登録がありません。右上の「＋追加」から登録できます。</div>`;
+        return;
+      }
+      container.innerHTML = items.map(item => {
+        const stars = item.rating > 0 ? '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating) : '未評価';
+        const isDone = item.status === '読了' || item.status === '観た';
+        const borderCol = LIST_CAT_COLORS[cat] || 'var(--c-violet)';
+        return `
+          <div class="t-card card-accent rounded-2xl p-4 space-y-2" style="border-color: ${borderCol};">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap mb-1">
+                  <span class="${isDone ? 't-badge-success' : 't-badge-accent'} text-[10px] font-bold px-2 py-0.5 rounded-md">${escapeHtml(item.status)}</span>
+                  <span class="text-xs font-bold" style="color:var(--warning);">${stars}</span>
+                </div>
+                <h3 class="text-sm font-extrabold" style="color:var(--text-main);">${escapeHtml(item.title)}</h3>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="openListModal('${item.id}')" class="t-btn-secondary px-2.5 py-1 rounded-lg text-[11px]">編集</button>
+                <button onclick="deleteListItem('${item.id}')" class="t-btn-danger px-2.5 py-1 rounded-lg text-[11px]">削除</button>
+              </div>
+            </div>
+            ${cat === 'dramas' && item.progress ? `<p class="text-xs font-bold" style="color:var(--accent);">進捗：${escapeHtml(item.progress)}</p>` : ''}
+            ${item.memo ? `<p class="t-sub rounded-xl p-2.5 text-xs font-medium leading-relaxed whitespace-pre-line" style="color:var(--text-sub);">${escapeHtml(item.memo)}</p>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    window.toggleShopItem = function(id) {
+      const it = state.lists.shopping.find(i => i.id === id);
+      if (it) { it.done = !it.done; saveAll(); renderListsTab(); }
+    };
+    window.deleteShopItem = function(id) {
+      state.lists.shopping = state.lists.shopping.filter(i => i.id !== id);
+      saveAll();
+      renderListsTab();
+    };
+
+    window.openListModal = function(editId = null) {
+      const cat = state.listCategory;
+      state.editingListId = editId;
+      const statusSel = document.getElementById('list-input-status');
+      statusSel.innerHTML = (LIST_STATUS_OPTIONS[cat] || []).map(s => `<option value="${s}">${s}</option>`).join('');
+      document.getElementById('list-drama-progress-wrap').classList.toggle('hidden', cat !== 'dramas');
+
+      const existing = editId ? (state.lists[cat] || []).find(i => i.id === editId) : null;
+      document.getElementById('list-modal-title').textContent = existing ? 'アイテムを編集' : 'アイテムを追加';
+      document.getElementById('list-input-title').value = existing ? existing.title : '';
+      statusSel.value = existing ? existing.status : LIST_STATUS_OPTIONS[cat][0];
+      document.getElementById('list-input-rating').value = existing ? String(existing.rating || 0) : '0';
+      document.getElementById('list-input-progress').value = existing ? (existing.progress || '') : '';
+      document.getElementById('list-input-memo').value = existing ? (existing.memo || '') : '';
+      document.getElementById('list-edit-modal').classList.remove('hidden');
+    };
+
+    window.deleteListItem = function(id) {
+      showConfirm('このアイテムを削除しますか？', () => {
+        state.lists[state.listCategory] = state.lists[state.listCategory].filter(i => i.id !== id);
+        saveAll();
+        renderListsTab();
+        showToast('削除しました');
+      });
+    };
+
+    // =========================================================
+    // 10. 日記タブ
+    // =========================================================
+    function updateMoodUI() {
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        const active = btn.dataset.mood === state.selectedMood;
+        btn.style.backgroundColor = active ? 'var(--accent-soft)' : 'var(--bg-sub)';
+        btn.style.border = active ? '2px solid var(--accent)' : '1.5px solid var(--border)';
+      });
+    }
+
+    function renderDiaryList() {
+      const listEl = document.getElementById('diary-list');
+      if (!state.diaries.length) {
+        listEl.innerHTML = `<div class="t-card rounded-2xl p-6 text-center text-xs font-bold" style="color:var(--text-sub);">まだ日記がありません</div>`;
+        return;
+      }
+      listEl.innerHTML = state.diaries.map(d => `
+        <div class="t-card card-accent rounded-2xl p-4 space-y-2" style="border-color: var(--c-pink);">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">${d.mood || '🙂'}</span>
+              <span class="text-xs font-bold" style="color:var(--text-sub);">${escapeHtml(d.date)}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="editDiary('${d.id}')" class="t-btn-secondary px-2.5 py-1 rounded-lg text-[11px]">編集</button>
+              <button onclick="deleteDiary('${d.id}')" class="t-btn-danger px-2.5 py-1 rounded-lg text-[11px]">削除</button>
+            </div>
+          </div>
+          <h3 class="text-sm font-extrabold" style="color:var(--text-main);">${escapeHtml(d.title || '今日の日記')}</h3>
+          <p class="text-xs font-medium leading-relaxed whitespace-pre-line" style="color:var(--text-sub);">${escapeHtml(d.body)}</p>
+        </div>`).join('');
+    }
+
+    window.editDiary = function(id) {
+      const d = state.diaries.find(x => x.id === id);
+      if (!d) return;
+      state.editingDiaryId = id;
+      state.selectedMood = d.mood || '😄';
+      updateMoodUI();
+      document.getElementById('diary-title-input').value = d.title || '';
+      document.getElementById('diary-body-input').value = d.body || '';
+      document.getElementById('diary-editor-mode').textContent = '日記を編集中';
+      document.getElementById('diary-cancel-edit').classList.remove('hidden');
+      document.getElementById('save-diary-btn').textContent = '変更を保存する';
+      document.getElementById('main-scroll').scrollTop = 0;
+    };
+
+    window.deleteDiary = function(id) {
+      showConfirm('この日記を削除しますか？', () => {
+        state.diaries = state.diaries.filter(x => x.id !== id);
+        saveAll();
+        renderDiaryList();
+        showToast('日記を削除しました');
+      });
+    };
+
+    function resetDiaryEditor() {
+      state.editingDiaryId = null;
+      state.selectedMood = '😄';
+      updateMoodUI();
+      document.getElementById('diary-title-input').value = '';
+      document.getElementById('diary-body-input').value = '';
+      document.getElementById('diary-editor-mode').textContent = '新しい日記を書く';
+      document.getElementById('diary-cancel-edit').classList.add('hidden');
+      document.getElementById('save-diary-btn').textContent = '日記を保存する';
+    }
+
+    // =========================================================
+    // 11. イベントバインド＆初期化
+    // =========================================================
+    function bindEvents() {
+      // テーマ切替
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        applyTheme(state.settings.theme === 'dark' ? 'light' : 'dark');
+        showToast(state.settings.theme === 'dark' ? 'ダークモードに切替ました' : 'ライトモードに切替ました');
+      });
+
+      // 設定モーダル
+      let modalThemeSelection = state.settings.theme;
+      function updateSettingsThemeButtons() {
+        const dBtn = document.getElementById('setting-theme-dark');
+        const lBtn = document.getElementById('setting-theme-light');
+        const setStyle = (btn, active) => {
+          btn.style.backgroundColor = active ? 'var(--tab-accent, var(--accent))' : 'var(--bg-card)';
+          btn.style.color = active ? 'var(--btn-dark-text)' : 'var(--text-main)';
+          btn.style.borderColor = active ? 'var(--tab-accent, var(--accent))' : 'var(--border-strong)';
+        };
+        setStyle(dBtn, modalThemeSelection === 'dark');
+        setStyle(lBtn, modalThemeSelection === 'light');
+      }
+
+      document.getElementById('open-settings-btn').addEventListener('click', () => {
+        document.getElementById('setting-city').value = state.settings.city || 'kanazawa';
+        document.getElementById('setting-zodiac').value = String(state.settings.zodiac || 0);
+        document.getElementById('setting-water-goal').value = state.settings.waterGoal || 2000;
+        modalThemeSelection = state.settings.theme || 'dark';
+        updateSettingsThemeButtons();
+        document.getElementById('settings-modal').classList.remove('hidden');
+      });
+
+      document.getElementById('setting-theme-dark').addEventListener('click', () => {
+        modalThemeSelection = 'dark';
+        updateSettingsThemeButtons();
+      });
+      document.getElementById('setting-theme-light').addEventListener('click', () => {
+        modalThemeSelection = 'light';
+        updateSettingsThemeButtons();
+      });
+
+      document.getElementById('save-basic-settings-btn').addEventListener('click', () => {
+        const val = Number(document.getElementById('setting-water-goal').value);
+        if (isNaN(val) || val < 500 || val > 5000) {
+          showToast('水分目標は500〜5000mlで入力してください');
+          return;
+        }
+        const newCity = document.getElementById('setting-city').value;
+        const newZodiac = Number(document.getElementById('setting-zodiac').value);
+        const cityChanged = newCity !== state.settings.city;
+
+        state.settings.city = newCity;
+        state.settings.zodiac = newZodiac;
+        state.settings.waterGoal = val;
+        applyTheme(modalThemeSelection);
+
+        document.getElementById('city-select').value = newCity;
+        document.getElementById('zodiac-select').value = String(newZodiac);
+
+        saveAll();
+        renderFortune();
+        renderLogTab();
+        renderHomeSummary();
+        if (cityChanged) fetchWeather();
+        closeModal('settings-modal');
+        showToast('基本設定を保存しました');
+      });
+
+      // JSON書き出し・読み込み・初期化
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ settings: state.settings, dailyLogs: state.dailyLogs, lists: state.lists, diaries: state.diaries }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `hiyori_backup_${getTodayStr()}.json`;
+        a.click();
+        showToast('バックアップを書き出しました');
+      });
+      document.getElementById('import-json-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
+            if (parsed.dailyLogs) state.dailyLogs = parsed.dailyLogs;
+            if (parsed.lists) state.lists = { books: [], movies: [], dramas: [], shopping: [], ...parsed.lists };
+            if (parsed.diaries) state.diaries = parsed.diaries;
+            saveAll();
+            applyTheme(state.settings.theme);
+            document.getElementById('city-select').value = state.settings.city;
+            document.getElementById('zodiac-select').value = String(state.settings.zodiac);
+            renderAll();
+            fetchWeather();
+            closeModal('settings-modal');
+            showToast('データを復元しました');
+          } catch {
+            showToast('ファイルの読み込みに失敗しました');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+      document.getElementById('reset-all-data-btn').addEventListener('click', () => {
+        showConfirm('すべての記録・リスト・日記を初期化しますか？', () => {
+          localStorage.removeItem(LS_KEY);
+          location.reload();
+        });
+      });
+
+      // 都市・天気・星座
+      document.getElementById('city-select').addEventListener('change', (e) => {
+        state.settings.city = e.target.value;
+        saveAll();
+        fetchWeather();
+      });
+      document.getElementById('refresh-weather-btn').addEventListener('click', () => {
+        fetchWeather();
+        showToast('天気を更新しました');
+      });
+      document.getElementById('zodiac-select').addEventListener('change', (e) => {
+        state.settings.zodiac = Number(e.target.value);
+        saveAll();
+        renderFortune();
+      });
+
+      // ニュース
+      document.querySelectorAll('.news-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.newsCategory = btn.dataset.cat;
+          document.querySelectorAll('.news-cat-btn').forEach(b => {
+            b.classList.remove('t-btn-primary');
+            b.classList.add('t-btn-secondary');
+          });
+          btn.classList.remove('t-btn-secondary');
+          btn.classList.add('t-btn-primary');
+          if (state.newsCategory === 'saved') renderNews();
+          else fetchNews(state.newsCategory);
+        });
+      });
+      document.getElementById('news-refresh-btn').addEventListener('click', () => {
+        if (state.newsCategory === 'saved') renderNews();
+        else fetchNews(state.newsCategory);
+      });
+      document.getElementById('modal-news-bookmark').addEventListener('click', () => {
+        const it = state.activeNewsItem;
+        if (!it) return;
+        const saved = state.settings.savedNews || [];
+        const idx = saved.findIndex(n => n.id === it.id);
+        if (idx >= 0) { saved.splice(idx, 1); showToast('お気に入りを解除しました'); }
+        else { saved.unshift(it); showToast('お気に入りに保存しました'); }
+        state.settings.savedNews = saved;
+        saveAll();
+        updateNewsBookmarkBtn();
+        renderNews();
+      });
+
+      // 記録タブ日付
+      document.getElementById('log-prev-day').addEventListener('click', () => { state.selectedDate = shiftDate(state.selectedDate, -1); renderLogTab(); });
+      document.getElementById('log-next-day').addEventListener('click', () => { state.selectedDate = shiftDate(state.selectedDate, 1); renderLogTab(); });
+
+      // 体重保存
+      document.getElementById('save-weight-btn').addEventListener('click', () => {
+        const val = parseFloat(document.getElementById('weight-input').value);
+        if (isNaN(val) || val < 20 || val > 250) { showToast('正しい体重を入力してください'); return; }
+        getLog(state.selectedDate).weight = Number(val.toFixed(1));
+        saveAll();
+        renderLogTab();
+        renderHomeSummary();
+        showToast('体重を保存しました');
+      });
+
+      // 食事
+      document.querySelectorAll('.meal-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedMealType = btn.dataset.mealType;
+          document.querySelectorAll('.meal-type-btn').forEach(b => { b.classList.remove('t-btn-primary'); b.classList.add('t-btn-secondary'); });
+          btn.classList.remove('t-btn-secondary'); btn.classList.add('t-btn-primary');
+        });
+      });
+      document.getElementById('add-meal-btn').addEventListener('click', () => {
+        const nameEl = document.getElementById('meal-name-input');
+        const kcalEl = document.getElementById('meal-kcal-input');
+        const name = nameEl.value.trim();
+        if (!name) { showToast('食べたものを入力してください'); return; }
+        getLog(state.selectedDate).meals.push({ type: state.selectedMealType, name, kcal: kcalEl.value ? Number(kcalEl.value) : null });
+        saveAll();
+        nameEl.value = ''; kcalEl.value = '';
+        renderLogTab();
+        renderHomeSummary();
+        showToast('食事を記録しました');
+      });
+
+      // 筋トレ相談＆ガイド
+      document.getElementById('open-workout-consult-btn').addEventListener('click', () => {
+        document.getElementById('consult-result-area').classList.add('hidden');
+        document.getElementById('workout-consult-modal').classList.remove('hidden');
+      });
+      document.getElementById('open-workout-catalog-btn').addEventListener('click', () => {
+        renderWorkoutCatalog();
+        document.getElementById('workout-catalog-modal').classList.remove('hidden');
+      });
+      document.getElementById('generate-workout-btn').addEventListener('click', () => {
+        const cond = document.getElementById('consult-condition').value;
+        const part = document.getElementById('consult-part').value;
+        const time = Number(document.getElementById('consult-time').value);
+        const equip = document.getElementById('consult-equip').value;
+        const count = time <= 5 ? 2 : time <= 15 ? 3 : 4;
+
+        let pool = EXERCISES.filter(e => equip === 'dumbbell' ? true : e.equip === 'none');
+        if (part !== 'full') pool = pool.filter(e => e.part === part);
+        if (cond === 'light') pool = pool.filter(e => e.level !== '中級');
+        if (pool.length < count) pool = EXERCISES.filter(e => equip === 'dumbbell' ? true : e.equip === 'none');
+
+        const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, count);
+        state.consultSuggestions = shuffled;
+        document.getElementById('consult-result-list').innerHTML = shuffled.map(ex => `
+          <div class="t-sub rounded-xl p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold truncate" style="color:var(--text-main);">${ex.name}</p>
+              <p class="text-[11px] font-semibold" style="color:var(--text-sub);">${ex.reps}</p>
+            </div>
+            <button onclick="openExerciseGuide('${ex.id}')" class="t-btn-secondary px-2.5 py-1.5 rounded-lg text-[11px] shrink-0">やり方</button>
+          </div>`).join('');
+        document.getElementById('consult-result-area').classList.remove('hidden');
+      });
+      document.getElementById('apply-consult-btn').addEventListener('click', () => {
+        const log = getLog(state.selectedDate);
+        state.consultSuggestions.forEach(ex => log.workouts.push({ exId: ex.id, name: ex.name, reps: ex.reps, done: false }));
+        saveAll();
+        renderLogTab();
+        renderHomeSummary();
+        closeModal('workout-consult-modal');
+        showToast(`${state.consultSuggestions.length}種目を今日に追加しました`);
+      });
+
+      // リストタブ
+      document.querySelectorAll('.list-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.listCategory = btn.dataset.listCat;
+          document.querySelectorAll('.list-cat-btn').forEach(b => { b.classList.remove('t-btn-primary'); b.classList.add('t-btn-secondary'); });
+          btn.classList.remove('t-btn-secondary'); btn.classList.add('t-btn-primary');
+          renderListsTab();
+        });
+      });
+      document.getElementById('open-list-add-btn').addEventListener('click', () => openListModal(null));
+      document.getElementById('save-list-item-btn').addEventListener('click', () => {
+        const title = document.getElementById('list-input-title').value.trim();
+        if (!title) { showToast('タイトルを入力してください'); return; }
+        const cat = state.listCategory;
+        const obj = {
+          id: state.editingListId || `li_${Date.now()}`,
+          title,
+          status: document.getElementById('list-input-status').value,
+          rating: Number(document.getElementById('list-input-rating').value),
+          progress: document.getElementById('list-input-progress').value.trim(),
+          memo: document.getElementById('list-input-memo').value.trim()
+        };
+        const arr = state.lists[cat] || [];
+        const idx = arr.findIndex(i => i.id === obj.id);
+        if (idx >= 0) arr[idx] = obj; else arr.unshift(obj);
+        state.lists[cat] = arr;
+        saveAll();
+        closeModal('list-edit-modal');
+        renderListsTab();
+        showToast('リストに保存しました');
+      });
+
+      // 買い物
+      document.getElementById('shop-quick-add-btn').addEventListener('click', () => {
+        const inp = document.getElementById('shop-quick-name');
+        const name = inp.value.trim();
+        if (!name) { showToast('買うものを入力してください'); return; }
+        state.lists.shopping.unshift({ id: `sp_${Date.now()}`, name, category: document.getElementById('shop-quick-cat').value, done: false });
+        inp.value = '';
+        saveAll();
+        renderListsTab();
+        showToast('買い物リストに追加しました');
+      });
+      document.querySelectorAll('.shop-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.shopFilter = btn.dataset.shopFilter;
+          document.querySelectorAll('.shop-filter-btn').forEach(b => { b.classList.remove('t-btn-primary'); b.classList.add('t-btn-secondary'); });
+          btn.classList.remove('t-btn-secondary'); btn.classList.add('t-btn-primary');
+          renderListsTab();
+        });
+      });
+      document.getElementById('shop-clear-done-btn').addEventListener('click', () => {
+        const before = state.lists.shopping.length;
+        state.lists.shopping = state.lists.shopping.filter(i => !i.done);
+        if (state.lists.shopping.length < before) {
+          saveAll();
+          renderListsTab();
+          showToast('購入済みアイテムを削除しました');
+        } else {
+          showToast('購入済みのアイテムはありません');
+        }
+      });
+
+      // 日記
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.addEventListener('click', () => { state.selectedMood = btn.dataset.mood; updateMoodUI(); });
+      });
+      document.getElementById('save-diary-btn').addEventListener('click', () => {
+        const title = document.getElementById('diary-title-input').value.trim();
+        const body = document.getElementById('diary-body-input').value.trim();
+        if (!title && !body) { showToast('タイトルまたは本文を入力してください'); return; }
+        const now = new Date();
+        const dObj = {
+          id: state.editingDiaryId || `d_${Date.now()}`,
+          date: `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`,
+          mood: state.selectedMood,
+          title: title || '今日の日記',
+          body
+        };
+        const idx = state.diaries.findIndex(d => d.id === dObj.id);
+        if (idx >= 0) state.diaries[idx] = dObj; else state.diaries.unshift(dObj);
+        saveAll();
+        resetDiaryEditor();
+        renderDiaryList();
+        showToast('日記を保存しました');
+      });
+      document.getElementById('diary-cancel-edit').addEventListener('click', resetDiaryEditor);
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderFortune();
+      renderHomeSummary();
+      renderNews();
+      renderLogTab();
+      renderListsTab();
+      renderDiaryList();
+      updateMoodUI();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAll();
+      generatePwaIcon();
+      applyTheme(state.settings.theme);
+      document.getElementById('city-select').value = state.settings.city || 'kanazawa';
+      document.getElementById('zodiac-select').value = String(state.settings.zodiac || 0);
+      bindEvents();
+      renderAll();
+      fetchWeather();
+      fetchNews('cat0');
+    });
+  </script>
+</body>
+</html>
