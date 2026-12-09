@@ -12,10 +12,10 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: M PLUS Rounded 1c（丸ゴシック体） -->
+  <!-- Google Fonts: LINE Seed JP -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================
@@ -36,8 +36,10 @@
       --chart-grid: rgba(148, 163, 184, 0.22);
 
       /* タブ別テーマカラー */
-      --tab-accent: #38BDF8;
-      --tab-accent-text: #082F49;
+      --tab-accent: var(--c-orange);
+      --tab-accent-text: #1A0E04;
+      --log-accent: var(--c-magenta);
+      --log-accent-text: #FFFFFF;
 
       /* コンテンツ別枠線＆アクセントカラー */
       --c-sky: #38BDF8;
@@ -51,6 +53,7 @@
       --c-teal: #2DD4BF;
       --c-violet: #A78BFA;
       --c-pink: #F472B6;
+      --c-magenta: #EC4899;
     }
 
     [data-theme="light"] {
@@ -67,8 +70,10 @@
       --modal-backdrop: rgba(20, 20, 18, 0.65);
       --chart-grid: rgba(82, 80, 74, 0.22);
 
-      --tab-accent: #0284C7;
-      --tab-accent-text: #F8FAFC;
+      --tab-accent: var(--c-orange);
+      --tab-accent-text: #1A0E04;
+      --log-accent: var(--c-magenta);
+      --log-accent-text: #FFFFFF;
 
       --c-sky: #0284C7;
       --c-emerald: #059669;
@@ -81,14 +86,15 @@
       --c-teal: #0D9488;
       --c-violet: #7C3AED;
       --c-pink: #DB2777;
+      --c-magenta: #DB2777;
     }
 
     /* タブごとのアクセント連動 */
-    [data-tab="home"]  { --tab-accent: var(--c-sky); }
-    [data-tab="news"]  { --tab-accent: var(--c-amber); }
-    [data-tab="log"]   { --tab-accent: var(--c-emerald); }
-    [data-tab="lists"] { --tab-accent: var(--c-violet); }
-    [data-tab="diary"] { --tab-accent: var(--c-pink); }
+    [data-tab="home"]  { --tab-accent: var(--c-orange); --tab-accent-text: #1A0E04; }
+    [data-tab="news"]  { --tab-accent: var(--c-amber); --tab-accent-text: #1A1203; }
+    [data-tab="log"]   { --tab-accent: var(--c-magenta); --tab-accent-text: #FFFFFF; }
+    [data-tab="lists"] { --tab-accent: var(--c-emerald); --tab-accent-text: #062117; }
+    [data-tab="diary"] { --tab-accent: var(--c-sky); --tab-accent-text: #071A29; }
 
     * {
       box-sizing: border-box;
@@ -96,15 +102,16 @@
     }
 
     html {
-      font-size: 16px;
+      font-size: 16.5px;
     }
 
     body {
       margin: 0;
-      font-family: 'M PLUS Rounded 1c', -apple-system, BlinkMacSystemFont, 'Hiragino Maru Gothic ProN', sans-serif;
+      font-family: 'LINE Seed JP', -apple-system, BlinkMacSystemFont, 'Hiragino Maru Gothic ProN', sans-serif;
       background-color: var(--bg-app);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
       min-height: 100vh;
       overflow-x: hidden;
       padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
@@ -153,16 +160,22 @@
     .card-teal    { border-color: var(--c-teal); }
     .card-violet  { border-color: var(--c-violet); }
     .card-pink    { border-color: var(--c-pink); }
+    .card-magenta { border-color: var(--c-magenta); }
 
     /* ボタン */
     .t-btn-primary {
       background-color: var(--tab-accent);
       color: var(--tab-accent-text);
-      font-weight: 800;
+      font-weight: 700;
       border: 1.5px solid transparent;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
     .t-btn-primary:active { transform: scale(0.97); }
+
+    /* Extra Bold(800)を抑え、見やすいBold(700)に統一 */
+    .font-extrabold {
+      font-weight: 700 !important;
+    }
 
     .t-btn-secondary {
       background-color: var(--bg-sub);
@@ -269,7 +282,7 @@
     <!-- ==================== 1. ホームタブ ==================== -->
     <section id="tab-home" class="tab-panel space-y-5">
       <!-- 天気予報（今日・明日） -->
-      <div class="t-card card-sky p-4 space-y-4">
+      <div class="t-card card-orange p-4 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="text-xl">🌤️</span>
@@ -316,13 +329,13 @@
       </div>
 
       <!-- 今日のおすすめコーデ -->
-      <div class="t-card card-sky p-4 space-y-3">
+      <div class="t-card card-orange p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="text-xl">👕</span>
             <h2 class="text-lg font-extrabold">今日のおすすめコーデ</h2>
           </div>
-          <span id="outfit-tag" class="px-2.5 py-1 rounded-lg text-xs font-extrabold" style="background:rgba(56,189,248,0.18); color:var(--c-sky);">確認中</span>
+          <span id="outfit-tag" class="px-2.5 py-1 rounded-lg text-xs font-extrabold" style="background:rgba(251,146,60,0.18); color:var(--c-orange);">確認中</span>
         </div>
         <div id="outfit-items" class="grid grid-cols-2 gap-2.5"></div>
         <div class="t-sub rounded-xl p-3 flex items-start gap-2.5">
@@ -332,7 +345,7 @@
       </div>
 
       <!-- 今日の占い（12星座） -->
-      <div class="t-card card-purple p-4 space-y-3.5">
+      <div class="t-card card-orange p-4 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="text-xl">🌙</span>
@@ -379,21 +392,21 @@
       </div>
 
       <!-- 今日の記録サマリー -->
-      <div class="t-card card-emerald p-4 space-y-3">
+      <div class="t-card card-orange p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-xl">📊</span>
             <h2 class="text-lg font-extrabold">今日の記録サマリー</h2>
           </div>
-          <button type="button" onclick="switchTab('log')" class="text-sm font-extrabold px-3 py-1 rounded-lg" style="background:rgba(52,211,153,0.18); color:var(--c-emerald);">記録する →</button>
+          <button type="button" onclick="switchTab('log')" class="text-sm font-extrabold px-3 py-1 rounded-lg" style="background:rgba(251,146,60,0.18); color:var(--c-orange);">記録する →</button>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="switchTab('log')" class="t-sub rounded-xl p-3 text-left">
-            <p class="text-xs font-bold" style="color:var(--c-indigo);">⚖️ 体重</p>
+            <p class="text-xs font-bold" style="color:var(--c-orange);">⚖️ 体重</p>
             <p id="sum-weight" class="text-xl font-extrabold mt-0.5">-- kg</p>
           </button>
           <button type="button" onclick="switchTab('log')" class="t-sub rounded-xl p-3 text-left">
-            <p class="text-xs font-bold" style="color:var(--c-cyan);">💧 水分</p>
+            <p class="text-xs font-bold" style="color:var(--c-orange);">💧 水分</p>
             <p id="sum-water" class="text-xl font-extrabold mt-0.5">0 ml</p>
           </button>
           <button type="button" onclick="switchTab('log')" class="t-sub rounded-xl p-3 text-left">
@@ -401,7 +414,7 @@
             <p id="sum-meals" class="text-xl font-extrabold mt-0.5">0 件</p>
           </button>
           <button type="button" onclick="switchTab('log')" class="t-sub rounded-xl p-3 text-left">
-            <p class="text-xs font-bold" style="color:var(--c-rose);">💪 筋トレ</p>
+            <p class="text-xs font-bold" style="color:var(--c-orange);">💪 筋トレ</p>
             <p id="sum-workout" class="text-xl font-extrabold mt-0.5">0 / 0</p>
           </button>
         </div>
@@ -413,7 +426,7 @@
       <div class="flex items-center justify-between gap-2">
         <div>
           <h2 class="text-xl font-extrabold">最新ニュース</h2>
-          <p id="news-updated-at" class="text-sm font-bold mt-0.5" style="color:var(--text-sub);">Yahoo!ニュース</p>
+          <p id="news-updated-at" class="text-sm font-bold mt-0.5" style="color:var(--text-sub);">NHKニュース</p>
         </div>
         <button id="news-refresh-btn" type="button" class="t-btn-secondary w-11 h-11 rounded-xl flex items-center justify-center" aria-label="ニュースを更新">
           <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -443,23 +456,23 @@
     <!-- ==================== 3. 記録タブ（体重→水分→食事→筋トレ） ==================== -->
     <section id="tab-log" class="tab-panel hidden space-y-5">
       <!-- 日付切り替えバー -->
-      <div class="t-card card-emerald p-3 flex items-center justify-between gap-2">
+      <div class="t-card card-magenta p-3 flex items-center justify-between gap-2">
         <button id="log-prev-day" type="button" class="t-btn-secondary w-11 h-11 rounded-xl flex items-center justify-center text-lg">◀</button>
         <div class="text-center">
           <p id="log-date-label" class="text-lg font-extrabold">12月9日 (水)</p>
-          <p id="log-date-badge" class="text-xs font-extrabold" style="color:var(--c-emerald);">今日</p>
+          <p id="log-date-badge" class="text-xs font-extrabold" style="color:var(--c-magenta);">今日</p>
         </div>
         <button id="log-next-day" type="button" class="t-btn-secondary w-11 h-11 rounded-xl flex items-center justify-center text-lg">▶</button>
       </div>
 
       <!-- ① 体重カード -->
-      <div class="t-card card-indigo p-4 space-y-4">
+      <div class="t-card card-magenta p-4 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-xl">⚖️</span>
             <h2 class="text-lg font-extrabold">体重</h2>
           </div>
-          <span id="weight-diff-badge" class="text-sm font-extrabold" style="color:var(--text-sub);">前回比 --</span>
+          <span id="weight-diff-badge" class="text-sm font-extrabold" style="color:var(--c-magenta);">前回比 --</span>
         </div>
 
         <div class="flex items-stretch gap-2">
@@ -478,18 +491,18 @@
       </div>
 
       <!-- ② 水分カード -->
-      <div class="t-card card-cyan p-4 space-y-4">
+      <div class="t-card card-magenta p-4 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-xl">💧</span>
             <h2 class="text-lg font-extrabold">水分</h2>
           </div>
-          <p id="water-progress-text" class="text-base font-extrabold" style="color:var(--c-cyan);">0 / 2000 ml</p>
+          <p id="water-progress-text" class="text-base font-extrabold" style="color:var(--c-magenta);">0 / 2000 ml</p>
         </div>
 
         <!-- プログレスバー -->
         <div class="w-full h-4 rounded-full overflow-hidden t-sub">
-          <div id="water-bar" class="h-full rounded-full transition-all duration-300" style="width:0%; background-color:var(--c-cyan);"></div>
+          <div id="water-bar" class="h-full rounded-full transition-all duration-300" style="width:0%; background-color:var(--c-magenta);"></div>
         </div>
 
         <!-- ワンタップ追加ボタン -->
@@ -507,13 +520,13 @@
       </div>
 
       <!-- ③ 食事カード -->
-      <div class="t-card card-orange p-4 space-y-3.5">
+      <div class="t-card card-magenta p-4 space-y-3.5">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-xl">🍽️</span>
             <h2 class="text-lg font-extrabold">食事</h2>
           </div>
-          <span id="meal-total-kcal" class="text-sm font-extrabold" style="color:var(--c-orange);">合計 0 kcal</span>
+          <span id="meal-total-kcal" class="text-sm font-extrabold" style="color:var(--c-magenta);">合計 0 kcal</span>
         </div>
 
         <!-- 区分ボタン -->
@@ -537,13 +550,13 @@
       </div>
 
       <!-- ④ 筋トレカード -->
-      <div class="t-card card-rose p-4 space-y-3.5">
+      <div class="t-card card-magenta p-4 space-y-3.5">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="text-xl">💪</span>
             <h2 class="text-lg font-extrabold">筋トレ</h2>
           </div>
-          <span id="workout-progress-badge" class="text-sm font-extrabold" style="color:var(--c-rose);">0 / 0 完了</span>
+          <span id="workout-progress-badge" class="text-sm font-extrabold" style="color:var(--c-magenta);">0 / 0 完了</span>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
@@ -572,7 +585,7 @@
 
       <!-- 買い物専用クイック追加＆フィルタ -->
       <div id="shopping-controls" class="hidden space-y-3">
-        <div class="t-card card-amber p-3.5 space-y-2.5">
+        <div class="t-card card-emerald p-3.5 space-y-2.5">
           <input id="shop-quick-name" type="text" placeholder="買うものを入力（例: 牛乳、洗剤）" class="t-input w-full rounded-xl px-3.5 py-2.5" />
           <div class="flex items-stretch gap-2">
             <select id="shop-quick-cat" class="t-input flex-1 min-w-0 rounded-xl px-3 py-2.5">
@@ -601,7 +614,7 @@
 
     <!-- ==================== 5. 日記タブ ==================== -->
     <section id="tab-diary" class="tab-panel hidden space-y-5">
-      <div class="t-card card-pink p-4 space-y-3.5">
+      <div class="t-card card-sky p-4 space-y-3.5">
         <div class="flex items-center justify-between">
           <h2 id="diary-form-title" class="text-lg font-extrabold">今日の日記を書く</h2>
           <button id="diary-cancel-edit" type="button" class="hidden text-sm font-bold px-3 py-1 rounded-lg t-btn-secondary">キャンセル</button>
@@ -760,7 +773,7 @@
 
   <!-- 3. 筋トレメニュー相談モーダル -->
   <div id="workout-consult-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-3">
-    <div class="t-card card-rose w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-4">
+    <div class="t-card card-magenta w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold">🤖 筋トレメニューを相談</h3>
         <button type="button" onclick="closeModal('workout-consult-modal')" class="t-btn-secondary w-9 h-9 rounded-xl">✕</button>
@@ -804,7 +817,7 @@
       <button id="generate-workout-btn" type="button" class="t-btn-primary w-full py-3 rounded-xl text-base">おすすめメニューを提案してもらう</button>
 
       <div id="consult-result-area" class="hidden space-y-3 pt-2 border-t" style="border-color:var(--border-main);">
-        <p class="text-sm font-extrabold" style="color:var(--c-rose);">提案メニュー（「やり方」で図解を確認できます）</p>
+        <p class="text-sm font-extrabold" style="color:var(--c-magenta);">提案メニュー（「やり方」で図解を確認できます）</p>
         <div id="consult-result-list" class="space-y-2"></div>
         <button id="apply-consult-btn" type="button" class="t-btn-primary w-full py-3 rounded-xl text-base">このメニューを今日に追加する</button>
       </div>
@@ -813,7 +826,7 @@
 
   <!-- 4. 筋トレ種目ガイド一覧モーダル -->
   <div id="workout-catalog-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-3">
-    <div class="t-card card-rose w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-4">
+    <div class="t-card card-magenta w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold">📖 種目ガイド（全18種目）</h3>
         <button type="button" onclick="closeModal('workout-catalog-modal')" class="t-btn-secondary w-9 h-9 rounded-xl">✕</button>
@@ -824,10 +837,10 @@
 
   <!-- 5. 筋トレ種目「やり方＆SVG図解」モーダル -->
   <div id="exercise-guide-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-3">
-    <div class="t-card card-rose w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-4">
+    <div class="t-card card-magenta w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-4">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <span id="guide-meta" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold" style="background:rgba(251,113,133,0.18); color:var(--c-rose);">部位 • 難易度</span>
+          <span id="guide-meta" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold" style="background:rgba(236,72,153,0.18); color:var(--c-magenta);">部位 • 難易度</span>
           <h3 id="guide-title" class="text-xl font-extrabold mt-1">種目名</h3>
           <p id="guide-sub" class="text-sm font-bold" style="color:var(--text-sub);"></p>
         </div>
@@ -855,7 +868,7 @@
 
   <!-- 6. リスト追加・編集モーダル（読書・映画・ドラマ） -->
   <div id="list-edit-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-3">
-    <div class="t-card card-violet w-full max-w-md p-5 space-y-4">
+    <div class="t-card card-emerald w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="list-modal-title" class="text-lg font-extrabold">リストに追加</h3>
         <button type="button" onclick="closeModal('list-edit-modal')" class="t-btn-secondary w-9 h-9 rounded-xl">✕</button>
@@ -923,62 +936,35 @@
     // =========================================================
     const LS_KEY = 'hiyori_app_data_v1';
 
-    // 全国18都市（天気予報用）
+    // 全国主要18都市（Open-Meteo座標＋気象庁公式API地域コード）
     const CITIES = {
-      sapporo:   { name: '札幌', lat: 43.0618, lon: 141.3545 },
-      sendai:    { name: '仙台', lat: 38.2682, lon: 140.8694 },
-      niigata:   { name: '新潟', lat: 37.9162, lon: 139.0364 },
-      kanazawa:  { name: '金沢', lat: 36.5613, lon: 136.6562 },
-      toyama:    { name: '富山', lat: 36.6953, lon: 137.2113 },
-      fukui:     { name: '福井', lat: 36.0652, lon: 136.2216 },
-      nagano:    { name: '長野', lat: 36.6485, lon: 138.1942 },
-      tokyo:     { name: '東京', lat: 35.6762, lon: 139.6503 },
-      yokohama:  { name: '横浜', lat: 35.4437, lon: 139.6380 },
-      nagoya:    { name: '名古屋', lat: 35.1815, lon: 136.9066 },
-      kyoto:     { name: '京都', lat: 35.0116, lon: 135.7681 },
-      osaka:     { name: '大阪', lat: 34.6937, lon: 135.5023 },
-      kobe:      { name: '神戸', lat: 34.6901, lon: 135.1955 },
-      hiroshima: { name: '広島', lat: 34.3853, lon: 132.4553 },
-      takamatsu: { name: '高松', lat: 34.3428, lon: 134.0466 },
-      fukuoka:   { name: '福岡', lat: 33.5902, lon: 130.4017 },
-      kagoshima: { name: '鹿児島', lat: 31.5966, lon: 130.5571 },
-      naha:      { name: '那覇', lat: 26.2124, lon: 127.6809 }
+      sapporo:    { name: '札幌',   lat: 43.0618, lon: 141.3545, jma: '016000' },
+      sendai:     { name: '仙台',   lat: 38.2682, lon: 140.8694, jma: '040000' },
+      niigata:    { name: '新潟',   lat: 37.9161, lon: 139.0364, jma: '150000' },
+      kanazawa:   { name: '金沢',   lat: 36.5613, lon: 136.6562, jma: '170000' },
+      toyama:     { name: '富山',   lat: 36.6953, lon: 137.2113, jma: '160000' },
+      fukui:      { name: '福井',   lat: 36.0641, lon: 136.2195, jma: '180000' },
+      nagano:     { name: '長野',   lat: 36.6485, lon: 138.1942, jma: '200000' },
+      tokyo:      { name: '東京',   lat: 35.6762, lon: 139.6503, jma: '130000' },
+      yokohama:   { name: '横浜',   lat: 35.4437, lon: 139.6380, jma: '140000' },
+      shizuoka:   { name: '静岡',   lat: 34.9756, lon: 138.3828, jma: '220000' },
+      nagoya:     { name: '名古屋', lat: 35.1815, lon: 136.9066, jma: '230000' },
+      kyoto:      { name: '京都',   lat: 35.0116, lon: 135.7681, jma: '260000' },
+      osaka:      { name: '大阪',   lat: 34.6937, lon: 135.5023, jma: '270000' },
+      kobe:       { name: '神戸',   lat: 34.6901, lon: 135.1955, jma: '280000' },
+      hiroshima:  { name: '広島',   lat: 34.3853, lon: 132.4553, jma: '340000' },
+      takamatsu:  { name: '高松',   lat: 34.3428, lon: 134.0466, jma: '370000' },
+      fukuoka:    { name: '福岡',   lat: 33.5902, lon: 130.4017, jma: '400000' },
+      naha:       { name: '那覇',   lat: 26.2124, lon: 127.6809, jma: '471000' }
     };
 
-    // 12星座
     const ZODIACS = [
-      '♈ おひつじ座', '♉ おうし座', '♊ ふたご座', '♋ かに座',
-      '♌ しし座', '♍ おとめ座', '♎ てんびん座', '♏ さそり座',
-      '♐ いて座', '♑ やぎ座', '♒ みずがめ座', '♓ うお座'
+      '牡羊座 (3/21〜4/19)', '牡牛座 (4/20〜5/20)', '双子座 (5/21〜6/21)',
+      '蟹座 (6/22〜7/22)',   '獅子座 (7/23〜8/22)', '乙女座 (8/23〜9/22)',
+      '天秤座 (9/23〜10/23)','蠍座 (10/24〜11/22)','射手座 (11/23〜12/21)',
+      '山羊座 (12/22〜1/19)','水瓶座 (1/20〜2/18)','魚座 (2/19〜3/20)'
     ];
 
-    const LUCKY_COLORS = [
-      { name: 'スカイブルー', hex: '#38BDF8' },
-      { name: 'テラコッタ', hex: '#EA580C' },
-      { name: 'セージグリーン', hex: '#34D399' },
-      { name: 'ラベンダー', hex: '#A78BFA' },
-      { name: 'マスタード', hex: '#FBBF24' },
-      { name: 'コーラルピンク', hex: '#F472B6' },
-      { name: 'ネイビー', hex: '#3B82F6' },
-      { name: 'ミント', hex: '#2DD4BF' }
-    ];
-
-    const LUCKY_ITEMS = [
-      'イヤホン', 'お気に入りのマグカップ', 'ハンドクリーム', 'メモ帳',
-      'マイボトル', 'スニーカー', 'リップクリーム', 'トートバッグ',
-      '折りたたみ傘', '腕時計', '読書用のしおり', '温かいお茶'
-    ];
-
-    const FORTUNE_MSGS = [
-      '丁寧な生活リズムが運気を底上げします。水分補給や軽いストレッチを大切に。',
-      '新しいアイデアが浮かびやすい日。思いついたことはすぐにメモに残しておくと吉。',
-      '身近な人との会話に嬉しいヒントがありそう。笑顔であいさつを心がけて。',
-      '焦らず自分のペースを守ることで、やりたかったことがスムーズに進みます。',
-      '少しだけ普段と違うルートを歩くと、気分転換になり良い流れを呼び込めます。',
-      '小さな達成感を積み重ねる日。今日の記録を1つでもつけると運気アップ！'
-    ];
-
-    // Yahoo!ニュース公式RSSフィード
     const NEWS_FEEDS = {
       top:           { label: '主要',     url: 'https://news.yahoo.co.jp/rss/topics/top-picks.xml' },
       domestic:      { label: '国内',     url: 'https://news.yahoo.co.jp/rss/topics/domestic.xml' },
@@ -990,122 +976,170 @@
       science:       { label: '科学',     url: 'https://news.yahoo.co.jp/rss/topics/science.xml' }
     };
 
-    // 筋トレ18種目（初心者向けやり方＆SVGポーズ対応）
+    // 筋トレ種目ガイド（全18種目）
     const EXERCISES = [
-      { id: 'squat', name: 'スクワット', sub: '下半身全体を鍛える王道トレーニング', part: 'lower', partLabel: '下半身', level: '入門', equip: 'none', reps: '15回 × 3セット', pose: 'squat',
-        steps: ['足を肩幅より少し広めに開き、つま先をやや外に向けます。', 'お尻を後ろに引きながら、椅子に座るようにゆっくり腰を落とします。', '太ももが床と平行くらいまで下げたら、かかとで床を押して立ち上がります。'],
-        tip: '膝がつま先より前に出すぎないよう、背筋をまっすぐ保ちましょう。' },
-      { id: 'wide_squat', name: 'ワイドスクワット', sub: '内ももとお尻を引き締める', part: 'lower', partLabel: '下半身', level: '初級', equip: 'none', reps: '15回 × 3セット', pose: 'squat',
-        steps: ['足を肩幅の1.5倍ほどに大きく開き、つま先を45度外へ向けます。', '上半身を立てたまま、真下に腰を落とします。', '内ももを意識しながらゆっくり元の姿勢に戻ります。'],
-        tip: '膝とつま先が同じ方向を向くように意識すると膝を痛めにくくなります。' },
-      { id: 'lunge', name: 'フロントランジ', sub: '脚とお尻の引き締め＆バランス力アップ', part: 'lower', partLabel: '下半身', level: '初級', equip: 'none', reps: '左右各10回 × 2セット', pose: 'lunge',
-        steps: ['背筋を伸ばして立ち、片足を大きく前に踏み出します。', '両膝が90度になるくらいまで真下に腰を落とします。', '前足のかかとで蹴って元の位置に戻り、反対の足も同様に行います。'],
-        tip: '上半身が前に倒れすぎないよう、目線はまっすぐ前を保ちましょう。' },
-      { id: 'glute_bridge', name: 'ヒップリフト', sub: '仰向けでできるお尻・裏ももトレ', part: 'lower', partLabel: '下半身', level: '入門', equip: 'none', reps: '15回 × 3セット', pose: 'bridge',
-        steps: ['仰向けに寝て両膝を90度に立て、足は腰幅に開きます。', 'お尻をキュッと締めながら、肩から膝まで一直線になるまで持ち上げます。', '1秒キープしてから、お尻が床につく直前までゆっくり下ろします。'],
-        tip: '腰を反らせすぎず、お尻の筋肉で持ち上げるイメージで行いましょう。' },
-      { id: 'calf_raise', name: 'カーフレイズ', sub: 'ふくらはぎを鍛えてむくみ予防', part: 'lower', partLabel: '下半身', level: '入門', equip: 'none', reps: '20回 × 3セット', pose: 'stand',
-        steps: ['足を腰幅に開いてまっすぐ立ちます（壁に手を添えてもOK）。', 'かかとをできるだけ高く持ち上げ、つま先立ちになります。', '1秒止めてから、ゆっくりかかとを下ろします。'],
-        tip: '反動を使わず、ふくらはぎがギュッと縮む感覚を意識しましょう。' },
-      { id: 'knee_pushup', name: '膝つき腕立て伏せ', sub: '初心者でも安心な胸・二の腕トレ', part: 'upper', partLabel: '上半身', level: '入門', equip: 'none', reps: '10回 × 3セット', pose: 'pushup',
-        steps: ['四つん這いから手を肩幅より少し広めに置き、膝を後ろに引きます。', '頭から膝までを一直線にしたまま、胸を床に近づけます。', '手のひらで床を押してゆっくり元の姿勢に戻ります。'],
-        tip: 'お腹に軽く力を入れて、腰が落ちないようにキープしましょう。' },
-      { id: 'pushup', name: 'プッシュアップ（腕立て）', sub: '胸・肩・二の腕をまとめて強化', part: 'upper', partLabel: '上半身', level: '中級', equip: 'none', reps: '12回 × 3セット', pose: 'pushup',
-        steps: ['手を肩幅よりやや広く床につき、足を伸ばして体を一直線にします。', '肘を斜め後ろに曲げながら、胸が床につく手前まで下ろします。', '息を吐きながら力強く押し上げます。'],
-        tip: '目線は真下ではなく、少し前を見ると首が楽になります。' },
-      { id: 'chair_dips', name: 'リバースプッシュアップ', sub: '椅子やソファで二の腕を引き締める', part: 'upper', partLabel: '上半身', level: '初級', equip: 'none', reps: '12回 × 3セット', pose: 'dips',
-        steps: ['安定した椅子やソファの端に後ろ向きで両手をつきます。', 'お尻を前にずらし、肘を後ろに曲げて体をゆっくり下げます。', '二の腕の裏側を意識して肘を伸ばし、元の高さに戻します。'],
-        tip: '肩がすくまないよう、胸を張って行うのがポイントです。' },
-      { id: 'back_ext', name: 'バックエクステンション', sub: 'うつ伏せで背中と姿勢を整える', part: 'upper', partLabel: '上半身', level: '入門', equip: 'none', reps: '12回 × 3セット', pose: 'prone',
-        steps: ['うつ伏せに寝て、両手は耳の横または背中に添えます。', '息を吐きながら、胸を床からゆっくり浮かせて1秒キープします。', '反動をつけずにゆっくり元の位置に戻します。'],
-        tip: '腰に負担がかからないよう、無理に反らせず背中の上側を意識します。' },
-      { id: 'towel_row', name: 'うつぶせラットプル', sub: '肩甲骨を寄せてスッキリ背中へ', part: 'upper', partLabel: '上半身', level: '入門', equip: 'none', reps: '15回 × 2セット', pose: 'prone',
-        steps: ['うつ伏せになり、両腕をバンザイのように前に伸ばします。', '胸を少し浮かせながら、肘を脇腹へ引き寄せて「W」の形を作ります。', '肩甲骨をギュッと寄せてから、ゆっくり腕を前に伸ばします。'],
-        tip: '首に力を入れず、肩甲骨を背骨に寄せる動きに集中しましょう。' },
-      { id: 'plank', name: 'プランク', sub: '体幹をじんわり鍛える定番キープ', part: 'core', partLabel: 'お腹・体幹', level: '入門', equip: 'none', reps: '30秒 × 3セット', pose: 'plank',
-        steps: ['うつ伏せから両肘を肩の真下につき、つま先を立てます。', '頭からかかとまで一直線になるよう体を持ち上げます。', '呼吸を止めずに、お腹を引き締めたままキープします。'],
-        tip: 'お尻が上がったり腰が反ったりしないよう、おへそを背中に近づける意識で。' },
-      { id: 'crunch', name: 'クランチ（腹筋）', sub: 'お腹の上側を安全に引き締める', part: 'core', partLabel: 'お腹・体幹', level: '入門', equip: 'none', reps: '15回 × 3セット', pose: 'crunch',
-        steps: ['仰向けに寝て両膝を立て、手は胸の前または頭の後ろに添えます。', '息を吐きながら、おへそを覗き込むように肩甲骨を床から浮かせます。', 'ゆっくり息を吸いながら戻します（頭は床につけ切らない）。'],
-        tip: '首を引っ張らず、みぞおちを丸めるイメージで行いましょう。' },
-      { id: 'leg_raise', name: 'レッグレイズ', sub: 'ぽっこり下腹に効かせる腹筋', part: 'core', partLabel: 'お腹・体幹', level: '中級', equip: 'none', reps: '12回 × 3セット', pose: 'legraise',
-        steps: ['仰向けに寝て両手をお尻の横に置き、両足をまっすぐ伸ばします。', '腰が床から浮かない範囲で、両足を垂直近くまでゆっくり上げます。', 'かかとが床につく直前まで、コントロールしながらゆっくり下ろします。'],
-        tip: '腰が浮く場合は、膝を少し曲げると安全に下腹へ効かせられます。' },
-      { id: 'bicycle', name: 'バイシクルクランチ', sub: 'くびれ・脇腹をねじる腹筋', part: 'core', partLabel: 'お腹・体幹', level: '中級', equip: 'none', reps: '左右交互20回 × 2セット', pose: 'crunch',
-        steps: ['仰向けで両足を浮かせ、自転車をこぐ準備をします。', '右肘と左膝を近づけるように上体をねじり、右足はまっすぐ伸ばします。', '反対側（左肘と右膝）も同様に、テンポよく交互に繰り返します。'],
-        tip: '肘だけでなく、肩からしっかり体をひねると脇腹によく効きます。' },
-      { id: 'side_plank', name: 'サイドプランク', sub: '横腹と体幹の安定感をアップ', part: 'core', partLabel: 'お腹・体幹', level: '初級', equip: 'none', reps: '左右各20秒 × 2セット', pose: 'plank',
-        steps: ['横向きに寝て、下の肘を肩の真下につきます。', 'お尻を持ち上げて、頭から足まで一直線のラインを作ります。', '体が前後に傾かないようキープし、反対側も行います。'],
-        tip: 'きつい場合は、下の膝を曲げて床につくと負荷を下げられます。' },
-      { id: 'db_curl', name: 'ダンベルカール', sub: '力こぶ（上腕二頭筋）をピンポイント強化', part: 'upper', partLabel: '上半身', level: '初級', equip: 'dumbbell', reps: '12回 × 3セット', pose: 'stand',
-        steps: ['両手にダンベルを持ち、手のひらを前に向けて背筋を伸ばします。', '肘の位置を体の横に固定したまま、ダンベルを肩に向かって持ち上げます。', 'ゆっくりとブレーキをかけながら元の位置へ下ろします。'],
-        tip: '反動で体を揺らさず、肘を固定して丁寧に行いましょう。' },
-      { id: 'db_press', name: 'ダンベルショルダープレス', sub: '肩まわりをすっきり引き締める', part: 'upper', partLabel: '上半身', level: '初級', equip: 'dumbbell', reps: '12回 × 3セット', pose: 'stand',
-        steps: ['ダンベルを耳の横の高さに構え、肘を90度ほどに曲げます。', '息を吐きながら、頭上に向かってまっすぐ押し上げます。', 'ゆっくり耳の高さまで下ろします。'],
-        tip: '腰が反らないよう、お腹に軽く力を入れて立ちましょう。' },
-      { id: 'db_squat', name: 'ゴブレットスクワット', sub: 'ダンベル1つで下半身の負荷アップ', part: 'lower', partLabel: '下半身', level: '中級', equip: 'dumbbell', reps: '12回 × 3セット', pose: 'squat',
-        steps: ['ダンベルを縦にして胸の前で両手で抱えます。', '足を肩幅よりやや広く開き、背筋を伸ばしたまま深く腰を落とします。', 'お尻と太ももを意識しながら力強く立ち上がります。'],
-        tip: 'ダンベルを体に近づけて持つと、重心が安定してフォームが整います。' }
+      {
+        id: 'squat', name: 'スクワット', sub: '太もも・お尻の基本トレーニング',
+        part: 'lower', partLabel: '下半身', level: '初級', equip: 'none', reps: '15回 × 2セット', pose: 'squat',
+        steps: ['足を肩幅よりやや広く開き、つま先を少し外に向ける', '背筋を伸ばしたまま、お尻を後ろへ引くように腰を下ろす', '太ももが床と平行になるあたりで止め、かかとで押して戻る'],
+        tip: '膝がつま先より前に出すぎないよう、椅子に座るイメージで行うと効果的です。'
+      },
+      {
+        id: 'wide_squat', name: 'ワイドスクワット', sub: '内もも・お尻をすっきり引き締める',
+        part: 'lower', partLabel: '下半身', level: '初級', equip: 'none', reps: '15回 × 2セット', pose: 'squat',
+        steps: ['足を肩幅の1.5倍ほど広く開き、つま先を45度外へ向ける', '上体をまっすぐ保ったまま、真下へ腰を下ろす', '内ももに効いているのを感じながらゆっくり立ち上がる'],
+        tip: '膝が内側に倒れないように、つま先と同じ方向へ開くのがポイントです。'
+      },
+      {
+        id: 'lunge', name: 'フロントランジ', sub: '脚全体とバランス力を同時に強化',
+        part: 'lower', partLabel: '下半身', level: '中級', equip: 'none', reps: '左右各10回 × 2セット', pose: 'lunge',
+        steps: ['背筋を伸ばして立ち、片足を大きく前へ踏み出す', '前後の膝が90度になるまで真下に腰を落とす', '前足のかかとで床を蹴って元の姿勢に戻る'],
+        tip: '上半身が前傾しないよう、お腹に軽く力を入れてまっすぐ保ちましょう。'
+      },
+      {
+        id: 'hip_lift', name: 'ヒップリフト', sub: '仰向けでできるお尻・腰まわり強化',
+        part: 'lower', partLabel: '下半身', level: '入門', equip: 'none', reps: '15回 × 2セット', pose: 'bridge',
+        steps: ['仰向けに寝て膝を90度に立て、足は腰幅に開く', 'お尻をキュッと締めながら、肩から膝が一直線になるまで持ち上げる', '1秒キープしてから、ゆっくりお尻を下ろす'],
+        tip: '腰を反らせすぎず、お尻の筋肉で持ち上げる意識を持つと安全です。'
+      },
+      {
+        id: 'calf_raise', name: 'カーフレイズ', sub: 'ふくらはぎの引き締め＆むくみ対策',
+        part: 'lower', partLabel: '下半身', level: '入門', equip: 'none', reps: '20回 × 2セット', pose: 'stand',
+        steps: ['足を腰幅に開いてまっすぐ立つ（壁に手を添えてもOK）', 'つま先立ちになるように、かかとをできる限り高く上げる', '1秒止めてから、かかとが床につく直前までゆっくり下ろす'],
+        tip: '反動をつけずにゆっくり上下すると、ふくらはぎにしっかり効きます。'
+      },
+      {
+        id: 'pushup', name: 'プッシュアップ（腕立て伏せ）', sub: '胸・肩・二の腕をまとめて鍛える王道',
+        part: 'upper', partLabel: '上半身', level: '中級', equip: 'none', reps: '10回 × 2セット', pose: 'pushup',
+        steps: ['肩幅より少し広めに手をつき、頭からかかとまで一直線にする', '肘をやや後ろに引きながら、胸が床に近づくまで下ろす', '手のひらで床を強く押して元の姿勢に戻る'],
+        tip: '腰が落ちないように腹筋に力を入れ、呼吸を止めずに動作しましょう。'
+      },
+      {
+        id: 'knee_pushup', name: '膝つきプッシュアップ', sub: '初心者でも安心の胸・二の腕トレ',
+        part: 'upper', partLabel: '上半身', level: '入門', equip: 'none', reps: '12回 × 2セット', pose: 'pushup',
+        steps: ['床に膝をつき、肩幅より少し広く手をつく', '頭から膝までを一直線に保ちながら胸を床へ近づける', '胸と腕の力でゆっくり押し戻す'],
+        tip: 'お尻が後ろに残らないよう、体を斜め一直線に保つと胸に効きやすくなります。'
+      },
+      {
+        id: 'chair_dips', name: 'リバースプッシュアップ', sub: '椅子を使って二の腕の裏を引き締める',
+        part: 'upper', partLabel: '上半身', level: '初級', equip: 'none', reps: '12回 × 2セット', pose: 'dips',
+        steps: ['安定した椅子やソファの縁に後ろ向きで手をつく', 'お尻を浮かせて足を前に出し、肘を曲げて体を下ろす', '二の腕の裏側を意識して肘を伸ばし、元の高さに戻る'],
+        tip: '肩がすくまないように胸を張り、肘は真後ろに曲げるのがコツです。'
+      },
+      {
+        id: 'back_ext', name: 'バックエクステンション', sub: '背中・姿勢改善に効くうつ伏せトレ',
+        part: 'upper', partLabel: '上半身', level: '入門', equip: 'none', reps: '12回 × 2セット', pose: 'prone',
+        steps: ['うつ伏せになり、手は頭の横か体の横に添える', '息を吐きながら、胸を床からゆっくり浮かせる', '背中の収縮を感じて1秒止め、ゆっくり戻す'],
+        tip: '勢いよく反らすと腰を痛めやすいので、胸を軽く起こす程度で十分です。'
+      },
+      {
+        id: 'shoulder_tap', name: 'プランク・ショルダータップ', sub: '肩まわりと体幹を同時に安定化',
+        part: 'upper', partLabel: '上半身', level: '中級', equip: 'none', reps: '左右各10回 × 2セット', pose: 'pushup',
+        steps: ['腕立て伏せの姿勢になり、足を少し広めに開く', '体が左右に揺れないように保ちながら、右手で左肩をタッチする', '手を戻し、反対側も同様に繰り返す'],
+        tip: 'お尻が左右にブレないスピードで丁寧に行うと体幹にも強く効きます。'
+      },
+      {
+        id: 'plank', name: 'プランク', sub: '体幹全体を鍛える定番アイソメトリック',
+        part: 'core', partLabel: 'お腹・体幹', level: '初級', equip: 'none', reps: '30〜45秒 × 2セット', pose: 'plank',
+        steps: ['肩の真下に肘をつき、前腕とつま先で体を支える', '頭・背中・お尻・かかとが一直線になる姿勢を作る', '自然な呼吸を続けながら、お腹を引き締めてキープする'],
+        tip: '腰が反ったりお尻が高くなりすぎたりしないよう、おへそを背中に近づける意識で。'
+      },
+      {
+        id: 'crunch', name: 'クランチ（腹筋）', sub: 'お腹の上部を集中的に引き締める',
+        part: 'core', partLabel: 'お腹・体幹', level: '入門', equip: 'none', reps: '15回 × 2セット', pose: 'crunch',
+        steps: ['仰向けに寝て膝を立て、手は胸の前か耳の横に添える', '息を吐きながら、おへそを覗き込むように肩甲骨を床から浮かせる', 'お腹が縮まったところで1秒止め、ゆっくり戻す'],
+        tip: '首を引っ張らず、背中を丸める意識で行うと首に負担がかかりません。'
+      },
+      {
+        id: 'leg_raise', name: 'レッグレイズ', sub: 'ぽっこり下腹にアプローチする種目',
+        part: 'core', partLabel: 'お腹・体幹', level: '中級', equip: 'none', reps: '12回 × 2セット', pose: 'legraise',
+        steps: ['仰向けに寝て両手をお尻の下あたりに添える', '両脚を揃えて天井へ向かってゆっくり持ち上げる', '床につくギリギリまでゆっくり下ろし、繰り返す'],
+        tip: '腰が浮く場合は膝を軽く曲げると安全に下腹へ効かせられます。'
+      },
+      {
+        id: 'bicycle_crunch', name: 'バイシクルクランチ', sub: 'くびれ・腹斜筋に効くひねり腹筋',
+        part: 'core', partLabel: 'お腹・体幹', level: '中級', equip: 'none', reps: '左右各10回 × 2セット', pose: 'crunch',
+        steps: ['仰向けで両脚を浮かせ、手を耳の横に添える', '右肘と左膝を近づけるように上体をひねり、右脚は伸ばす', '自転車をこぐように左右交互にリズムよく繰り返す'],
+        tip: '速さよりも、脇腹をしっかりひねり切ることを意識しましょう。'
+      },
+      {
+        id: 'db_curl', name: 'ダンベルカール', sub: '力こぶ（上腕二頭筋）を引き締める',
+        part: 'upper', partLabel: '上半身', level: '初級', equip: 'dumbbell', reps: '12回 × 2セット', pose: 'stand',
+        steps: ['両手にダンベルを持ち、手のひらを前に向けて立つ', '肘を体の横に固定したまま、ダンベルを肩へ引き上げる', 'ゆっくり元の位置まで下ろす'],
+        tip: '反動で体を揺らさず、肘の位置を動かさないのがポイントです。'
+      },
+      {
+        id: 'db_shoulder', name: 'ダンベルショルダープレス', sub: 'きれいな肩のラインを作る',
+        part: 'upper', partLabel: '上半身', level: '中級', equip: 'dumbbell', reps: '12回 × 2セット', pose: 'stand',
+        steps: ['ダンベルを耳の横あたりに構え、背筋を伸ばす', '頭上へ向かってまっすぐ押し上げる', '耳の高さまでコントロールしながらゆっくり下ろす'],
+        tip: '腰が反らないようお腹に力を入れ、肘を完全にロックせずに行います。'
+      },
+      {
+        id: 'db_row', name: 'ダンベルベントオーバーロウ', sub: '背中の引き締めと姿勢改善に最適',
+        part: 'upper', partLabel: '上半身', level: '中級', equip: 'dumbbell', reps: '12回 × 2セット', pose: 'squat',
+        steps: ['足を腰幅に開き、背筋を伸ばしたまま上体を45度ほど前傾させる', '肩甲骨を寄せるように、ダンベルを腰の横へ引き上げる', 'ゆっくり腕を伸ばして戻す'],
+        tip: '腕の力だけで引かず、肘を後ろへ引く意識で背中に効かせます。'
+      },
+      {
+        id: 'db_squat', name: 'ゴブレットスクワット', sub: 'ダンベルを抱えて下半身＆体幹を強化',
+        part: 'lower', partLabel: '下半身', level: '中級', equip: 'dumbbell', reps: '12回 × 2セット', pose: 'squat',
+        steps: ['ダンベル1本を胸の前で両手で縦に抱える', '胸を張ったまま、お尻を後ろへ引いて深くしゃがむ', 'かかとで床を押して力強く立ち上がる'],
+        tip: '重りが前にあることで自然と姿勢が安定し、深いスクワットがやりやすくなります。'
+      }
     ];
 
-    // アプリ全体の状態
     const state = {
       activeTab: 'home',
-      selectedDate: '',
-      selectedMealType: '朝食',
-      newsCategory: 'top',
-      newsItems: [],
-      activeNewsItem: null,
-      newsBodyCache: {},
-      listCategory: 'books',
-      shopFilter: 'all',
-      editingListId: null,
-      selectedMood: '🙂',
-      editingDiaryId: null,
-      consultSuggestions: [],
-      activeGuideExId: null,
       settings: {
-        theme: 'dark',
         city: 'kanazawa',
         zodiac: 0,
         waterGoal: 2000,
+        theme: 'dark',
         savedNews: []
       },
       dailyLogs: {},
       lists: { books: [], movies: [], dramas: [], shopping: [] },
-      diaries: []
+      diaries: [],
+      selectedDate: '',
+      newsCategory: 'top',
+      newsItems: [],
+      activeNewsItem: null,
+      newsBodyCache: {},
+      selectedMealType: '朝食',
+      consultSuggestions: [],
+      activeGuideExId: null,
+      listCategory: 'books',
+      shopFilter: 'all',
+      editingListId: null,
+      selectedMood: '🙂',
+      editingDiaryId: null
     };
 
     let confirmCallback = null;
     let toastTimer = null;
 
     // =========================================================
-    // 2. 共通ユーティリティ＆localStorage永続化
+    // 2. 共通ユーティリティ・データ保存＆PWAアイコン生成
     // =========================================================
     function getTodayStr() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
-    state.selectedDate = getTodayStr();
+
+    function shiftDate(dateStr, delta) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
 
     function formatDateJa(dateStr) {
       const [y, m, d] = dateStr.split('-').map(Number);
       const dt = new Date(y, m - 1, d);
       const days = ['日', '月', '火', '水', '木', '金', '土'];
-      const dow = dt.getDay();
-      return { text: `${m}月${d}日 (${days[dow]})`, dayOfWeek: dow };
-    }
-
-    function shiftDate(dateStr, diffDays) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d + diffDays);
-      const ny = dt.getFullYear();
-      const nm = String(dt.getMonth() + 1).padStart(2, '0');
-      const nd = String(dt.getDate()).padStart(2, '0');
-      return `${ny}-${nm}-${nd}`;
+      return {
+        text: `${m}月${d}日 (${days[dt.getDay()]})`,
+        dayOfWeek: dt.getDay()
+      };
     }
 
     function escapeHtml(str) {
@@ -1115,6 +1149,47 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function loadAll() {
+      state.selectedDate = getTodayStr();
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
+        if (parsed.dailyLogs && typeof parsed.dailyLogs === 'object') state.dailyLogs = parsed.dailyLogs;
+        if (parsed.lists && typeof parsed.lists === 'object') {
+          state.lists = { books: [], movies: [], dramas: [], shopping: [], ...parsed.lists };
+        }
+        if (Array.isArray(parsed.diaries)) state.diaries = parsed.diaries;
+      } catch (e) {
+        // 破損データ時は初期状態のまま起動
+      }
+    }
+
+    function saveAll() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify({
+          settings: state.settings,
+          dailyLogs: state.dailyLogs,
+          lists: state.lists,
+          diaries: state.diaries
+        }));
+      } catch (e) {
+        showToast('保存容量がいっぱいです');
+      }
+    }
+
+    function getLog(dateStr) {
+      if (!state.dailyLogs[dateStr]) {
+        state.dailyLogs[dateStr] = { weight: null, water: 0, meals: [], workouts: [] };
+      }
+      const log = state.dailyLogs[dateStr];
+      if (!Array.isArray(log.meals)) log.meals = [];
+      if (!Array.isArray(log.workouts)) log.workouts = [];
+      if (typeof log.water !== 'number') log.water = 0;
+      return log;
     }
 
     function showToast(msg) {
@@ -1130,343 +1205,548 @@
       }, 2200);
     }
 
+    function showConfirm(msg, onOk) {
+      document.getElementById('confirm-message').textContent = msg;
+      confirmCallback = onOk;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
     window.closeModal = function(id) {
       const el = document.getElementById(id);
       if (el) el.classList.add('hidden');
     };
 
-    function showConfirm(message, onOk) {
-      confirmCallback = onOk;
-      document.getElementById('confirm-message').textContent = message;
-      document.getElementById('confirm-modal').classList.remove('hidden');
-    }
-
-    function getLog(dateStr) {
-      if (!state.dailyLogs[dateStr]) {
-        state.dailyLogs[dateStr] = { weight: null, water: 0, meals: [], workouts: [] };
-      }
-      const l = state.dailyLogs[dateStr];
-      if (!Array.isArray(l.meals)) l.meals = [];
-      if (!Array.isArray(l.workouts)) l.workouts = [];
-      if (typeof l.water !== 'number') l.water = 0;
-      if (l.weight === undefined) l.weight = null;
-      return l;
-    }
-
-    function loadAll() {
-      try {
-        const raw = localStorage.getItem(LS_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
-        if (parsed.dailyLogs && typeof parsed.dailyLogs === 'object') state.dailyLogs = parsed.dailyLogs;
-        if (parsed.lists && typeof parsed.lists === 'object') {
-          state.lists = { books: [], movies: [], dramas: [], shopping: [], ...parsed.lists };
-        }
-        if (Array.isArray(parsed.diaries)) state.diaries = parsed.diaries;
-      } catch (e) {
-        console.warn('Failed to load localStorage:', e);
-      }
-    }
-
-    function saveAll() {
-      try {
-        localStorage.setItem(LS_KEY, JSON.stringify({
-          settings: state.settings,
-          dailyLogs: state.dailyLogs,
-          lists: state.lists,
-          diaries: state.diaries
-        }));
-      } catch (e) {
-        console.warn('Failed to save localStorage:', e);
-      }
-    }
-
-    // =========================================================
-    // 3. PWA風アプリアイコン自動生成（B-1：オレンジ「D」キャラ）
-    // =========================================================
+    // B-1「D」キャラ（オレンジ×ダークネイビー）のホーム画面アイコン＆ファビコン生成
     function generatePwaIcon() {
       try {
-        const canvas = document.createElement('canvas');
-        canvas.width = 180;
-        canvas.height = 180;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+            <rect width="180" height="180" rx="40" fill="#0F172A"/>
+            <path d="M40 30 L86 30 C131 30 149 56 149 90 C149 124 131 150 86 150 L40 150 Z" fill="#F97316"/>
+            <circle cx="94" cy="77" r="13.5" fill="#FFFFFF"/>
+            <circle cx="97" cy="77" r="7.2" fill="#0F172A"/>
+            <circle cx="124" cy="77" r="13.5" fill="#FFFFFF"/>
+            <circle cx="127" cy="77" r="7.2" fill="#0F172A"/>
+          </svg>
+        `.trim();
+        const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 
-        // 背景（ダークネイビー）
-        ctx.fillStyle = '#0F172A';
-        ctx.fillRect(0, 0, 180, 180);
+        let fav = document.querySelector('link[rel="icon"]');
+        if (!fav) {
+          fav = document.createElement('link');
+          fav.rel = 'icon';
+          document.head.appendChild(fav);
+        }
+        fav.href = url;
 
-        ctx.save();
-        ctx.scale(1.8, 1.8);
-
-        // 「D」型ボディ（オレンジ）
-        ctx.fillStyle = '#F97316';
-        ctx.beginPath();
-        ctx.moveTo(22, 16);
-        ctx.lineTo(48, 16);
-        ctx.bezierCurveTo(73, 16, 83, 31, 83, 50);
-        ctx.bezierCurveTo(83, 69, 73, 84, 48, 84);
-        ctx.lineTo(22, 84);
-        ctx.closePath();
-        ctx.fill();
-
-        // 白目
-        ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.arc(52, 43, 7.5, 0, Math.PI * 2);
-        ctx.arc(69, 43, 7.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 黒目
-        ctx.fillStyle = '#0F172A';
-        ctx.beginPath();
-        ctx.arc(54, 43, 4, 0, Math.PI * 2);
-        ctx.arc(71, 43, 4, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.restore();
-
-        const dataUrl = canvas.toDataURL('image/png');
-        ['apple-touch-icon', 'icon'].forEach(rel => {
-          let link = document.querySelector(`link[rel="${rel}"]`);
-          if (!link) {
-            link = document.createElement('link');
-            link.rel = rel;
-            document.head.appendChild(link);
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = 180;
+          c.height = 180;
+          c.getContext('2d').drawImage(img, 0, 0, 180, 180);
+          const png = c.toDataURL('image/png');
+          let apple = document.querySelector('link[rel="apple-touch-icon"]');
+          if (!apple) {
+            apple = document.createElement('link');
+            apple.rel = 'apple-touch-icon';
+            document.head.appendChild(apple);
           }
-          link.href = dataUrl;
-        });
+          apple.href = png;
+        };
+        img.src = url;
       } catch (e) {
-        console.warn('Icon generation skipped:', e);
+        // アイコン生成に失敗しても本体動作に影響なし
       }
     }
 
     // =========================================================
-    // 4. テーマ切替・ヘッダー・タブ切替
+    // 3. テーマ・ヘッダー・タブ切替
     // =========================================================
-    const THEME_ICONS = {
-      sun: `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
-      moon: `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
-    };
-
     function applyTheme(theme) {
       const mode = theme === 'light' ? 'light' : 'dark';
       state.settings.theme = mode;
       document.documentElement.setAttribute('data-theme', mode);
-      document.getElementById('theme-toggle-btn').innerHTML = mode === 'dark' ? THEME_ICONS.sun : THEME_ICONS.moon;
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute('content', mode === 'dark' ? '#0F141B' : '#DDDAD2');
+
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', mode === 'dark' ? '#0F141B' : '#DDDAD2');
+
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.innerHTML = mode === 'dark'
+          ? `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`
+          : `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+      }
+
       saveAll();
       if (state.activeTab === 'log') drawWeightChart();
     }
 
     function renderHeader() {
-      const today = getTodayStr();
-      const info = formatDateJa(today);
+      const info = formatDateJa(getTodayStr());
       const dateEl = document.getElementById('header-date');
       dateEl.textContent = info.text;
       dateEl.style.color = info.dayOfWeek === 0 ? '#FB7185' : info.dayOfWeek === 6 ? '#38BDF8' : 'var(--text-main)';
 
       const h = new Date().getHours();
-      const greet = h < 5 ? 'おつかれさまです' : h < 11 ? 'おはようございます' : h < 17 ? 'こんにちは' : 'こんばんは';
+      const greet = h < 5 ? 'おやすみなさい' : h < 11 ? 'おはようございます' : h < 17 ? 'こんにちは' : 'こんばんは';
       document.getElementById('header-greeting').textContent = `DLOG • ${greet}`;
     }
 
-    window.switchTab = function(tabId) {
-      state.activeTab = tabId;
-      document.documentElement.setAttribute('data-tab', tabId);
+    window.switchTab = function(tab) {
+      state.activeTab = tab;
+      document.documentElement.setAttribute('data-tab', tab);
+
       document.querySelectorAll('.tab-panel').forEach(p => {
-        p.classList.toggle('hidden', p.id !== `tab-${tabId}`);
+        p.classList.toggle('hidden', p.id !== `tab-${tab}`);
       });
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (tabId === 'log') {
+
+      if (tab === 'log') {
         renderLogTab();
-        setTimeout(drawWeightChart, 40);
+      } else if (tab === 'home') {
+        renderHomeSummary();
       }
-      if (tabId === 'lists') renderListsTab();
+      window.scrollTo({ top: 0, behavior: 'instant' });
     };
 
     // =========================================================
-    // 5. 天気予報（今日・明日）＆おすすめコーデ
+    // 4. 天気予報（Open-Meteo ＋ 気象庁公式APIフォールバック）＆おすすめコーデ
     // =========================================================
-    function weatherCodeToInfo(code) {
-      if (code === 0) return { icon: '☀️', text: '快晴' };
-      if ([1, 2].includes(code)) return { icon: '🌤️', text: '晴れ時々くもり' };
-      if (code === 3) return { icon: '☁️', text: 'くもり' };
-      if ([45, 48].includes(code)) return { icon: '🌫️', text: '霧' };
-      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return { icon: '🌧️', text: '雨' };
-      if ([71, 73, 75, 77, 85, 86].includes(code)) return { icon: '❄️', text: '雪' };
-      if ([95, 96, 99].includes(code)) return { icon: '⛈️', text: '雷雨' };
-      return { icon: '⛅', text: 'くもり' };
+    function getWeatherInfo(code) {
+      if (code === 0) return { icon: '☀️', desc: '快晴' };
+      if (code <= 2) return { icon: '🌤️', desc: '晴れ・薄曇り' };
+      if (code === 3) return { icon: '☁️', desc: 'くもり' };
+      if (code >= 45 && code <= 48) return { icon: '🌫️', desc: '霧' };
+      if (code >= 51 && code <= 67) return { icon: '🌧️', desc: '雨' };
+      if (code >= 71 && code <= 77) return { icon: '❄️', desc: '雪' };
+      if (code >= 80 && code <= 82) return { icon: '🌦️', desc: 'にわか雨' };
+      if (code >= 85 && code <= 86) return { icon: '🌨️', desc: 'にわか雪' };
+      if (code >= 95) return { icon: '⛈️', desc: '雷雨' };
+      return { icon: '⛅', desc: 'くもり時々晴れ' };
+    }
+
+    function jmaTextToIcon(text) {
+      if (!text) return '⛅';
+      if (text.includes('雪')) return '❄️';
+      if (text.includes('雷')) return '⛈️';
+      if (text.includes('雨')) return '🌧️';
+      if (text.includes('晴') && text.includes('くもり')) return '🌤️';
+      if (text.includes('晴')) return '☀️';
+      return '☁️';
+    }
+
+    async function fetchWeatherFromJMA(city) {
+      const url = `https://www.jma.go.jp/bosai/forecast/data/forecast/${city.jma}.json`;
+      const res = await fetchWithTimeout(url, 8000);
+      if (!res.ok) throw new Error('JMA fetch failed');
+      const data = await res.json();
+      const ts0 = data[0]?.timeSeries || [];
+      const weathers = ts0[0]?.areas?.[0]?.weathers || [];
+      const pops = ts0[1]?.areas?.[0]?.pops || [];
+      const temps = ts0[2]?.areas?.[0]?.temps || [];
+
+      const todayDesc = (weathers[0] || 'くもり').replace(/\s+/g, ' ').trim();
+      const tomorrowDesc = (weathers[1] || todayDesc).replace(/\s+/g, ' ').trim();
+      const max0 = Number(temps[1] ?? temps[0] ?? 15);
+      const min0 = Number(temps[0] ?? max0 - 6);
+      const max1 = Number(temps[3] ?? max0);
+      const min1 = Number(temps[2] ?? min0);
+      const pop0 = Math.max(0, ...pops.slice(0, 4).map(v => Number(v) || 0));
+      const pop1 = Math.max(0, ...pops.slice(4, 8).map(v => Number(v) || 0));
+
+      return {
+        nowTemp: Math.round((max0 + min0) / 2),
+        feelTemp: Math.round((max0 + min0) / 2),
+        nowIcon: jmaTextToIcon(todayDesc),
+        nowDesc: todayDesc.split(' ')[0],
+        days: [
+          { label: '今日', icon: jmaTextToIcon(todayDesc), max: Math.round(max0), min: Math.round(min0), pop: pop0 },
+          { label: '明日', icon: jmaTextToIcon(tomorrowDesc), max: Math.round(max1), min: Math.round(min1), pop: pop1 }
+        ]
+      };
     }
 
     async function fetchWeather() {
-      const cityKey = state.settings.city || 'kanazawa';
-      const city = CITIES[cityKey] || CITIES.kanazawa;
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=2`;
+      const city = CITIES[state.settings.city] || CITIES.kanazawa;
+      document.getElementById('weather-now-desc').textContent = `${city.name}の天気を取得中...`;
 
       try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error('Weather API error');
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=2`;
+        const res = await fetchWithTimeout(url, 8000);
+        if (!res.ok) throw new Error('Open-Meteo HTTP error');
         const data = await res.json();
 
-        const cur = data.current;
-        const curInfo = weatherCodeToInfo(cur.weather_code);
-        document.getElementById('weather-now-icon').textContent = curInfo.icon;
-        document.getElementById('weather-now-desc').textContent = `${city.name} • ${curInfo.text}`;
-        document.getElementById('weather-now-temp').textContent = `${Math.round(cur.temperature_2m)}°`;
-        document.getElementById('weather-now-feel').textContent = `体感 ${Math.round(cur.apparent_temperature)}°C`;
+        const nowInfo = getWeatherInfo(data.current.weather_code);
+        const day0Info = getWeatherInfo(data.daily.weather_code[0]);
+        const day1Info = getWeatherInfo(data.daily.weather_code[1]);
 
-        const d = data.daily;
-        const labels = ['今日', '明日'];
-        document.getElementById('weather-days-grid').innerHTML = [0, 1].map(i => {
-          const w = weatherCodeToInfo(d.weather_code[i]);
-          const maxT = Math.round(d.temperature_2m_max[i]);
-          const minT = Math.round(d.temperature_2m_min[i]);
-          const rain = d.precipitation_probability_max[i] ?? 0;
-          return `
-            <div class="t-sub rounded-xl p-3 text-center space-y-1">
-              <p class="text-sm font-extrabold" style="color:var(--text-sub);">${labels[i]}</p>
-              <p class="text-3xl leading-none py-1">${w.icon}</p>
-              <p class="text-xs font-bold truncate">${w.text}</p>
-              <p class="text-sm font-extrabold">
-                <span style="color:#FB7185;">${maxT}°</span>
-                <span style="color:var(--text-muted);"> / </span>
-                <span style="color:#38BDF8;">${minT}°</span>
-              </p>
-              <p class="text-xs font-bold" style="color:var(--c-cyan);">☔ ${rain}%</p>
-            </div>
-          `;
-        }).join('');
-
-        renderOutfit(d.temperature_2m_max[0], d.temperature_2m_min[0], d.precipitation_probability_max[0] ?? 0);
+        renderWeather({
+          nowTemp: Math.round(data.current.temperature_2m),
+          feelTemp: Math.round(data.current.apparent_temperature),
+          nowIcon: nowInfo.icon,
+          nowDesc: `${city.name} • ${nowInfo.desc}`,
+          days: [
+            {
+              label: '今日',
+              icon: day0Info.icon,
+              max: Math.round(data.daily.temperature_2m_max[0]),
+              min: Math.round(data.daily.temperature_2m_min[0]),
+              pop: data.daily.precipitation_probability_max?.[0] ?? 0
+            },
+            {
+              label: '明日',
+              icon: day1Info.icon,
+              max: Math.round(data.daily.temperature_2m_max[1]),
+              min: Math.round(data.daily.temperature_2m_min[1]),
+              pop: data.daily.precipitation_probability_max?.[1] ?? 0
+            }
+          ]
+        });
       } catch (e) {
-        document.getElementById('weather-now-desc').textContent = '天気を取得できませんでした';
-        renderOutfit(15, 8, 30);
+        // Open-Meteo失敗時は気象庁公式APIへ自動フォールバック
+        try {
+          const jmaData = await fetchWeatherFromJMA(city);
+          jmaData.nowDesc = `${city.name} • ${jmaData.nowDesc}`;
+          renderWeather(jmaData);
+        } catch (e2) {
+          document.getElementById('weather-now-desc').textContent = '天気の取得に失敗しました';
+          document.getElementById('weather-now-feel').textContent = '通信環境を確認して更新してください';
+          document.getElementById('weather-now-temp').textContent = '--°';
+        }
       }
     }
 
-    function renderOutfit(maxT, minT, rainProb) {
-      let tag = '重ね着おすすめ';
+    function renderWeather(w) {
+      document.getElementById('weather-now-icon').textContent = w.nowIcon;
+      document.getElementById('weather-now-desc').textContent = w.nowDesc;
+      document.getElementById('weather-now-feel').textContent = `体感 ${w.feelTemp}°C`;
+      document.getElementById('weather-now-temp').textContent = `${w.nowTemp}°`;
+
+      document.getElementById('weather-days-grid').innerHTML = w.days.map(d => `
+        <div class="t-sub rounded-xl p-3 text-center space-y-1">
+          <p class="text-sm font-extrabold" style="color:var(--text-sub);">${d.label}</p>
+          <p class="text-3xl leading-none py-1">${d.icon}</p>
+          <p class="text-sm font-extrabold">
+            <span style="color:#FB7185;">${d.max}°</span> / <span style="color:#38BDF8;">${d.min}°</span>
+          </p>
+          <p class="text-xs font-bold" style="color:var(--text-muted);">降水 ${d.pop}%</p>
+        </div>
+      `).join('');
+
+      const today = w.days[0];
+      renderOutfit(today.max, today.min, today.pop);
+    }
+
+    function renderOutfit(maxT, minT, pop) {
+      let tag = '';
       let items = [];
       let advice = '';
 
-      if (maxT >= 26) {
-        tag = '涼しめコーデ';
+      if (maxT >= 28) {
+        tag = '真夏コーデ';
         items = [
-          { icon: '👕', label: 'トップス', val: '半袖T・リネンシャツ' },
-          { icon: '👖', label: 'ボトムス', val: '薄手パンツ・スカート' },
-          { icon: '🧢', label: '日差し対策', val: '帽子・サングラス' },
-          { icon: '👟', label: '足元・小物', val: rainProb >= 40 ? '折りたたみ傘・撥水靴' : 'スニーカー・サンダル' }
+          { icon: '👕', name: '通気性の良い半袖Tシャツ・リネンシャツ' },
+          { icon: '🩳', name: '薄手のワイドパンツ・涼しいボトムス' },
+          { icon: '🧢', name: '帽子・サングラスなどの日差し対策' },
+          { icon: '🧴', name: '日焼け止め・ハンディファン' }
         ];
-        advice = '日中は暑くなりそうです。通気性のよい素材と水分補給を意識しましょう。';
-      } else if (maxT >= 20) {
-        tag = '軽め羽織り';
+        advice = '強い日差しと暑さに注意。吸汗速乾の服と水分補給を心がけましょう。';
+      } else if (maxT >= 22) {
+        tag = '快適・初夏コーデ';
         items = [
-          { icon: '🧥', label: 'アウター', val: '薄手カーディガン・シャツ' },
-          { icon: '👕', label: 'トップス', val: 'ロンT・半袖カットソー' },
-          { icon: '👖', label: 'ボトムス', val: 'チノパン・デニム' },
-          { icon: '🌂', label: '小物・靴', val: rainProb >= 40 ? '折りたたみ傘' : 'スニーカー' }
+          { icon: '👕', name: '半袖トップスまたは薄手の長袖シャツ' },
+          { icon: '🧥', name: '朝晩用の薄手カーディガン' },
+          { icon: '👖', name: 'チノパン・軽めのデニム' },
+          { icon: '👟', name: 'スニーカー・ローファー' }
         ];
-        advice = '過ごしやすい陽気です。朝晩は少し冷えるので脱ぎ着しやすい羽織りが便利。';
-      } else if (maxT >= 13) {
-        tag = '重ね着おすすめ';
+        advice = '日中は過ごしやすい気温です。冷房や夕方対策に軽い羽織りがあると安心。';
+      } else if (maxT >= 16) {
+        tag = '春・秋コーデ';
         items = [
-          { icon: '🧥', label: 'アウター', val: 'トレンチ・ブルゾン' },
-          { icon: '🧶', label: 'トップス', val: 'ニット・スウェット' },
-          { icon: '👖', label: 'ボトムス', val: 'デニム・ワイドパンツ' },
-          { icon: '🌂', label: '小物・靴', val: rainProb >= 40 ? '折りたたみ傘・ブーツ' : 'スニーカー・ローファー' }
+          { icon: '👔', name: '長袖シャツ・カットソー・スウェット' },
+          { icon: '🧥', name: 'ライトジャケット・パーカー' },
+          { icon: '👖', name: 'フルレングスのパンツ・スカート' },
+          { icon: '👟', name: 'スニーカー・ブーツ' }
         ];
-        advice = '朝晩と日中の寒暖差に注意。重ね着で体温調節しやすい服装が安心です。';
+        advice = '重ね着で体温調節しやすい服装がベスト。朝晩の冷え込みに備えましょう。';
+      } else if (maxT >= 10) {
+        tag = '肌寒い日のコーデ';
+        items = [
+          { icon: '🧶', name: 'ニット・厚手のスウェット' },
+          { icon: '🧥', name: 'トレンチコート・中綿ジャケット' },
+          { icon: '👖', name: '厚手パンツ・タイツ合わせ' },
+          { icon: '🧣', name: 'ストール・軽めのマフラー' }
+        ];
+        advice = '風が冷たく感じる気温です。首元を暖かくすると体感温度が上がります。';
       } else {
-        tag = 'しっかり防寒';
+        tag = '真冬・防寒コーデ';
         items = [
-          { icon: '🧥', label: 'アウター', val: 'ダウン・ウールコート' },
-          { icon: '🧶', label: 'トップス', val: '厚手ニット＋インナー' },
-          { icon: '👖', label: 'ボトムス', val: '裏起毛・厚手パンツ' },
-          { icon: '🧣', label: '防寒・小物', val: rainProb >= 40 ? 'マフラー・傘・防水靴' : 'マフラー・手袋' }
+          { icon: '🧶', name: '保温インナー＋厚手ニット' },
+          { icon: '🧥', name: 'ダウンコート・ウールコート' },
+          { icon: '🧣', name: 'マフラー・手袋・ニット帽' },
+          { icon: '🥾', name: '防水ブーツ・厚手ソックス' }
         ];
-        advice = '冷え込みが強い一日です。首元・手首・足首を温めて出かけましょう。';
+        advice = '厳しい寒さです。しっかり防寒し、足元の冷えや路面状況にも気をつけて。';
+      }
+
+      if (pop >= 40) {
+        items[3] = { icon: '☂️', name: '折りたたみ傘・撥水シューズ' };
+        advice += ` 降水確率が${pop}%なので雨具を忘れずに！`;
+      } else if (maxT - minT >= 9) {
+        advice += ' 1日の寒暖差が大きいので脱ぎ着しやすい服装がおすすめです。';
       }
 
       document.getElementById('outfit-tag').textContent = tag;
       document.getElementById('outfit-items').innerHTML = items.map(it => `
-        <div class="t-sub rounded-xl p-2.5 flex items-start gap-2.5">
-          <span class="text-2xl shrink-0 leading-none mt-0.5">${it.icon}</span>
-          <div class="min-w-0 flex-1">
-            <p class="text-xs font-bold" style="color:var(--text-muted);">${it.label}</p>
-            <p class="text-sm font-extrabold leading-snug break-words mt-0.5">${it.val}</p>
-          </div>
+        <div class="t-sub rounded-xl p-3 flex items-start gap-2.5">
+          <span class="text-xl leading-none shrink-0 mt-0.5">${it.icon}</span>
+          <p class="text-sm font-extrabold leading-snug break-words">${escapeHtml(it.name)}</p>
         </div>
       `).join('');
       document.getElementById('outfit-advice').textContent = advice;
     }
 
     // =========================================================
-    // 6. 12星座占い＆ホームサマリー
+    // 5. 今日の占い（12星座・日替わり決定論）
     // =========================================================
     function renderFortune() {
       const zIdx = Number(state.settings.zodiac) || 0;
-      const today = getTodayStr();
-      let seed = zIdx * 37;
-      for (let i = 0; i < today.length; i++) seed = (seed * 31 + today.charCodeAt(i)) % 100000;
+      const today = getTodayStr().replace(/-/g, '');
+      let seed = (Number(today) * 31 + (zIdx + 1) * 97) % 233280;
+      const rand = () => {
+        seed = (seed * 9301 + 49297) % 233280;
+        return seed / 233280;
+      };
 
       const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
-      const overall = (seed % 3) + 3;
-      const love = ((seed >> 2) % 4) + 2;
-      const work = ((seed >> 4) % 3) + 3;
-      const color = LUCKY_COLORS[seed % LUCKY_COLORS.length];
-      const item = LUCKY_ITEMS[(seed >> 3) % LUCKY_ITEMS.length];
-      const msg = FORTUNE_MSGS[(seed >> 1) % FORTUNE_MSGS.length];
+      const overall = 2 + Math.floor(rand() * 4);
+      const love = 2 + Math.floor(rand() * 4);
+      const work = 2 + Math.floor(rand() * 4);
+
+      const colors = [
+        { name: 'スカイブルー', hex: '#38BDF8' },
+        { name: 'ミントグリーン', hex: '#34D399' },
+        { name: 'サンセットオレンジ', hex: '#FB923C' },
+        { name: 'ラベンダー', hex: '#A78BFA' },
+        { name: 'ローズピンク', hex: '#F472B6' },
+        { name: 'レモンイエロー', hex: '#FACC15' },
+        { name: 'アイボリーホワイト', hex: '#F8FAFC' },
+        { name: 'ネイビーブルー', hex: '#3B82F6' }
+      ];
+      const luckyItems = [
+        '温かい飲み物', 'お気に入りのペン', 'ハンドクリーム', 'イヤホン',
+        '観葉植物', 'スニーカー', '文庫本', 'メモ帳', 'ハンカチ', 'マグカップ'
+      ];
+      const messages = [
+        '小さな気づきが大きな前進につながる日。気になったことはすぐメモに残しておくと吉です。',
+        '焦らず自分のペースを守ることで運気が整います。休憩時間に深呼吸を取り入れてみて。',
+        '人との何気ない会話に良いヒントが隠れています。感謝を言葉にするとさらに好調に。',
+        '身の回りを少し片付けると頭もスッキリ。やりたかったことに着手するのに最適な1日です。',
+        '新しい工夫やアイデアが冴える日。いつもと少し違う道やメニューを選んでみると楽しい発見が。',
+        'コツコツ続けてきたことが実を結びやすいタイミング。自分を労わるご褒美タイムも大切に。'
+      ];
+
+      const col = colors[Math.floor(rand() * colors.length)];
+      const item = luckyItems[Math.floor(rand() * luckyItems.length)];
+      const msg = messages[Math.floor(rand() * messages.length)];
 
       document.getElementById('fortune-overall').textContent = stars(overall);
       document.getElementById('fortune-love').textContent = stars(love);
       document.getElementById('fortune-work').textContent = stars(work);
-      document.getElementById('fortune-color-dot').style.backgroundColor = color.hex;
-      document.getElementById('fortune-color-name').textContent = color.name;
+      document.getElementById('fortune-color-dot').style.backgroundColor = col.hex;
+      document.getElementById('fortune-color-name').textContent = col.name;
       document.getElementById('fortune-item').textContent = item;
       document.getElementById('fortune-message').textContent = msg;
     }
 
+    // =========================================================
+    // 6. ホーム画面「今日の記録サマリー」
+    // =========================================================
     function renderHomeSummary() {
       const log = getLog(getTodayStr());
       document.getElementById('sum-weight').textContent = log.weight !== null ? `${log.weight} kg` : '-- kg';
-      document.getElementById('sum-water').textContent = `${log.water} ml`;
+      document.getElementById('sum-water').textContent = `${log.water || 0} ml`;
       document.getElementById('sum-meals').textContent = `${log.meals.length} 件`;
       const doneW = log.workouts.filter(w => w.done).length;
       document.getElementById('sum-workout').textContent = `${doneW} / ${log.workouts.length}`;
     }
 
     // =========================================================
-    // 7. Yahoo!ニュース最新記事取得＆本文自動抽出
+    // 7. 最新ニュース取得（NHKニュース最優先 → Yahoo! → Google）
     // =========================================================
+    // NHKニュース公式RSS（要約文つきで即座に綺麗に表示可能）
+    const NHK_NEWS_FEEDS = {
+      top:           'https://www.nhk.or.jp/rss/news/cat0.xml',
+      domestic:      'https://www.nhk.or.jp/rss/news/cat1.xml',
+      world:         'https://www.nhk.or.jp/rss/news/cat6.xml',
+      business:      'https://www.nhk.or.jp/rss/news/cat5.xml',
+      entertainment: 'https://www.nhk.or.jp/rss/news/cat2.xml',
+      sports:        'https://www.nhk.or.jp/rss/news/cat7.xml',
+      it:            'https://www.nhk.or.jp/rss/news/cat3.xml',
+      science:       'https://www.nhk.or.jp/rss/news/cat3.xml'
+    };
+
+    // Googleニュース日本語版RSS（最終フォールバック用）
+    const GOOGLE_NEWS_FEEDS = {
+      top:           'https://news.google.com/rss?hl=ja&gl=JP&ceid=JP:ja',
+      domestic:      'https://news.google.com/rss/headlines/section/topic/NATION?hl=ja&gl=JP&ceid=JP:ja',
+      world:         'https://news.google.com/rss/headlines/section/topic/WORLD?hl=ja&gl=JP&ceid=JP:ja',
+      business:      'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ja&gl=JP&ceid=JP:ja',
+      entertainment: 'https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=ja&gl=JP&ceid=JP:ja',
+      sports:        'https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ja&gl=JP&ceid=JP:ja',
+      it:            'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ja&gl=JP&ceid=JP:ja',
+      science:       'https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=ja&gl=JP&ceid=JP:ja'
+    };
+
+    // HTMLタグ・実体参照を除去して綺麗なテキストに整える
+    function cleanNewsText(raw) {
+      if (!raw) return '';
+      const tmp = document.createElement('div');
+      tmp.innerHTML = String(raw);
+      return (tmp.textContent || tmp.innerText || '')
+        .replace(/\u00A0/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // 説明文・本文がタイトルと重複していないか判定（Googleニュース等の重複対策）
+    function isDuplicateDesc(title, desc) {
+      if (!desc) return true;
+      const norm = (s) => s
+        .replace(/\s*[-｜|]\s*[^-｜|]{1,25}$/, '')
+        .replace(/[\s　・、。,.!！?？「」『』（）()【】\[\]…\-ー_]/g, '')
+        .toLowerCase();
+      const nt = norm(title || '');
+      const nd = norm(desc || '');
+      if (!nd || nd.length < 15) return true;
+      if (!nt) return false;
+      if (nd === nt) return true;
+      if (nd.includes(nt) && (nd.length - nt.length) < 20) return true;
+      if (nt.includes(nd)) return true;
+      const headLen = Math.min(20, nt.length, nd.length);
+      if (headLen >= 12 && nt.slice(0, headLen) === nd.slice(0, headLen) && Math.abs(nd.length - nt.length) < 20) {
+        return true;
+      }
+      return false;
+    }
+
+    // タイムアウト付きシンプルfetch（CORSプリフライトを誘発しない設定）
+    async function fetchWithTimeout(url, timeoutMs = 8000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // 複数プロキシを並列実行し、最も早く有効なテキストを返したものを採用
     async function fetchTextWithProxy(targetUrl) {
-      const bust = `${targetUrl}${targetUrl.includes('?') ? '&' : '?'}_t=${Date.now()}`;
-      const proxies = [
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(bust)}`,
-        `https://corsproxy.io/?${encodeURIComponent(bust)}`,
-        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(bust)}`
+      const encoded = encodeURIComponent(targetUrl);
+      const tasks = [
+        (async () => {
+          const res = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encoded}`, 8000);
+          if (!res.ok) throw new Error('allorigins-get');
+          const json = await res.json();
+          if (json && typeof json.contents === 'string' && json.contents.length > 200) return json.contents;
+          throw new Error('allorigins-get-empty');
+        })(),
+        (async () => {
+          const res = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encoded}`, 8000);
+          if (!res.ok) throw new Error('codetabs');
+          const text = await res.text();
+          if (text && text.length > 200) return text;
+          throw new Error('codetabs-empty');
+        })(),
+        (async () => {
+          const res = await fetchWithTimeout(`https://corsproxy.io/?url=${encoded}`, 8000);
+          if (!res.ok) throw new Error('corsproxy');
+          const text = await res.text();
+          if (text && text.length > 200) return text;
+          throw new Error('corsproxy-empty');
+        })(),
+        (async () => {
+          const res = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encoded}`, 8000);
+          if (!res.ok) throw new Error('allorigins-raw');
+          const text = await res.text();
+          if (text && text.length > 200) return text;
+          throw new Error('allorigins-raw-empty');
+        })()
       ];
 
-      for (const pUrl of proxies) {
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 7000);
-          const res = await fetch(pUrl, { signal: controller.signal, cache: 'no-store' });
-          clearTimeout(timer);
-          if (res.ok) {
-            const text = await res.text();
-            if (text && text.length > 200) return text;
-          }
-        } catch (e) {
-          // 次のプロキシへフォールバック
-        }
+      return new Promise((resolve, reject) => {
+        let failedCount = 0;
+        tasks.forEach(p => {
+          p.then(resolve).catch(() => {
+            failedCount++;
+            if (failedCount === tasks.length) reject(new Error('All proxies failed'));
+          });
+        });
+      });
+    }
+
+    // rss2json（CORS完全対応のJSON API・鮮度チェック付き）
+    async function fetchViaRss2Json(rssUrl, catLabel, requireFresh = true) {
+      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+      const res = await fetchWithTimeout(apiUrl, 8000);
+      if (!res.ok) throw new Error('rss2json http error');
+      const data = await res.json();
+      if (data.status !== 'ok' || !Array.isArray(data.items) || !data.items.length) {
+        throw new Error('rss2json empty');
       }
-      throw new Error('All proxies failed');
+      const items = data.items.map(it => {
+        const pubDate = it.pubDate || '';
+        const iso = pubDate.includes('T') ? pubDate : pubDate.replace(' ', 'T') + 'Z';
+        const ts = new Date(iso).getTime() || Date.now();
+        const title = cleanNewsText(it.title || '');
+        const rawDesc = cleanNewsText(it.description || '');
+        const desc = isDuplicateDesc(title, rawDesc) ? '' : rawDesc;
+        return {
+          id: it.link || it.guid || title,
+          catLabel,
+          title,
+          link: it.link || '',
+          pubDate,
+          pubLabel: formatPubDate(ts),
+          desc,
+          ts
+        };
+      }).filter(x => x.title).sort((a, b) => b.ts - a.ts);
+
+      // 古いキャッシュ（7日以上前）が返ってきた場合はスキップ
+      if (requireFresh && items.length && (Date.now() - items[0].ts > 7 * 24 * 60 * 60 * 1000)) {
+        throw new Error('rss2json stale cache');
+      }
+      return items;
+    }
+
+    function parseRssXml(xmlText, catLabel) {
+      const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+      if (doc.querySelector('parsererror')) throw new Error('XML parse error');
+      const items = Array.from(doc.querySelectorAll('item')).map(node => {
+        const title = cleanNewsText(node.querySelector('title')?.textContent || '');
+        const link = node.querySelector('link')?.textContent?.trim() || '';
+        const pubDate = node.querySelector('pubDate')?.textContent?.trim() || '';
+        const rawDesc = cleanNewsText(node.querySelector('description')?.textContent || '');
+        const desc = isDuplicateDesc(title, rawDesc) ? '' : rawDesc;
+        const ts = new Date(pubDate).getTime() || 0;
+        return {
+          id: link || title,
+          catLabel,
+          title,
+          link,
+          pubDate,
+          pubLabel: formatPubDate(pubDate),
+          desc,
+          ts
+        };
+      }).filter(x => x.title).sort((a, b) => b.ts - a.ts);
+      if (!items.length) throw new Error('No RSS items');
+      return items;
     }
 
     function formatPubDate(str) {
@@ -1483,6 +1763,13 @@
       state.newsCategory = cat;
       const listEl = document.getElementById('news-list');
 
+      // カテゴリボタンの見た目更新
+      document.querySelectorAll('.news-cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.classList.toggle('t-btn-primary', active);
+        btn.classList.toggle('t-btn-secondary', !active);
+      });
+
       if (cat === 'saved') {
         document.getElementById('news-updated-at').textContent = `保存済み • ${(state.settings.savedNews || []).length}件`;
         renderNews();
@@ -1491,34 +1778,56 @@
 
       listEl.innerHTML = `<div class="t-card card-amber p-6 text-center text-sm font-bold" style="color:var(--text-sub);">最新ニュースを取得しています...</div>`;
       const feed = NEWS_FEEDS[cat] || NEWS_FEEDS.top;
+      const nhkUrl = NHK_NEWS_FEEDS[cat] || NHK_NEWS_FEEDS.top;
+      const gFeedUrl = GOOGLE_NEWS_FEEDS[cat] || GOOGLE_NEWS_FEEDS.top;
 
-      try {
-        const xmlText = await fetchTextWithProxy(feed.url);
-        const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-        const items = Array.from(doc.querySelectorAll('item')).map(node => {
-          const title = node.querySelector('title')?.textContent?.trim() || '';
-          const link = node.querySelector('link')?.textContent?.trim() || '';
-          const pubDate = node.querySelector('pubDate')?.textContent?.trim() || '';
-          const descRaw = node.querySelector('description')?.textContent?.trim() || '';
-          const desc = descRaw.replace(/<[^>]+>/g, '').trim();
-          const ts = new Date(pubDate).getTime() || 0;
-          return {
-            id: link || title,
-            catLabel: feed.label,
-            title,
-            link,
-            pubDate,
-            pubLabel: formatPubDate(pubDate),
-            desc,
-            ts
-          };
-        }).filter(x => x.title).sort((a, b) => b.ts - a.ts);
+      let items = null;
+      let sourceName = 'NHKニュース';
 
+      // NHKニュースを最優先（公式要約付き）、取得できない場合のみYahoo!→Googleへフォールバック
+      const attempts = [
+        async () => {
+          const xml = await fetchTextWithProxy(nhkUrl);
+          sourceName = 'NHKニュース';
+          return parseRssXml(xml, feed.label);
+        },
+        async () => {
+          sourceName = 'NHKニュース';
+          return await fetchViaRss2Json(nhkUrl, feed.label, true);
+        },
+        async () => {
+          const xml = await fetchTextWithProxy(feed.url);
+          sourceName = 'Yahoo!ニュース';
+          return parseRssXml(xml, feed.label);
+        },
+        async () => {
+          sourceName = 'Googleニュース';
+          return await fetchViaRss2Json(gFeedUrl, feed.label, true);
+        },
+        async () => {
+          sourceName = 'NHKニュース';
+          return await fetchViaRss2Json(nhkUrl, feed.label, false);
+        }
+      ];
+
+      for (const run of attempts) {
+        try {
+          const res = await run();
+          if (res && res.length) {
+            items = res;
+            break;
+          }
+        } catch (e) {
+          // 次のルートへフォールバック
+        }
+      }
+
+      if (items && items.length) {
         state.newsItems = items;
         const now = new Date();
-        document.getElementById('news-updated-at').textContent = `Yahoo!ニュース • ${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')} 更新`;
+        document.getElementById('news-updated-at').textContent = `${sourceName} • ${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')} 更新`;
         renderNews();
-      } catch (e) {
+      } else {
         listEl.innerHTML = `
           <div class="t-card card-amber p-5 text-center space-y-3">
             <p class="text-sm font-bold" style="color:var(--text-sub);">ニュースの取得に失敗しました。通信環境をご確認のうえ再試行してください。</p>
@@ -1538,16 +1847,61 @@
         return;
       }
 
-      listEl.innerHTML = items.map((item, idx) => `
+      listEl.innerHTML = items.map((item, idx) => {
+        const showDesc = item.desc && !isDuplicateDesc(item.title, item.desc);
+        return `
         <button type="button" onclick="openNewsModal(${idx})" class="t-card card-amber w-full p-4 text-left space-y-2 block active:scale-[0.99] transition">
           <div class="flex items-center justify-between gap-2">
             <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold" style="background:rgba(251,191,36,0.18); color:var(--c-amber);">${escapeHtml(item.catLabel)}</span>
             <span class="text-xs font-bold" style="color:var(--text-muted);">${savedIds.has(item.id) ? '★ ' : ''}${escapeHtml(item.pubLabel)}</span>
           </div>
           <h3 class="text-base font-extrabold leading-snug">${escapeHtml(item.title)}</h3>
-          ${item.desc ? `<p class="text-sm font-medium line-clamp-2" style="color:var(--text-sub);">${escapeHtml(item.desc)}</p>` : ''}
+          ${showDesc ? `<p class="text-sm font-medium line-clamp-2" style="color:var(--text-sub);">${escapeHtml(item.desc)}</p>` : ''}
         </button>
-      `).join('');
+      `;
+      }).join('');
+    }
+
+    // 記事HTMLからタイトルと重複しない本文段落を綺麗に抽出
+    function extractArticleParagraphs(html, title) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      doc.querySelectorAll('script, style, nav, header, footer, aside, noscript').forEach(el => el.remove());
+
+      const noiseWords = ['無断転載', 'Copyright', '©', 'クッキー', 'Cookie', 'プライバシーポリシー', 'ログイン', '会員登録', 'JavaScript', '関連記事', 'あわせて読みたい', 'Yahoo!ニュース'];
+      const selectors = [
+        '.content--detail-body p',
+        '.content--summary',
+        'article p',
+        'main p',
+        'p'
+      ];
+
+      const collected = [];
+      for (const sel of selectors) {
+        const nodes = Array.from(doc.querySelectorAll(sel));
+        for (const node of nodes) {
+          const text = cleanNewsText(node.textContent || '');
+          if (text.length < 28) continue;
+          if (noiseWords.some(w => text.includes(w))) continue;
+          if (isDuplicateDesc(title, text)) continue;
+          if (!collected.includes(text)) collected.push(text);
+          if (collected.length >= 4) break;
+        }
+        if (collected.length >= 2) break;
+      }
+
+      if (collected.length) return collected;
+
+      // 段落が取れない場合のみ、タイトルと重複しないメタ要約を確認
+      const metaDesc = cleanNewsText(
+        doc.querySelector('meta[property="og:description"]')?.getAttribute('content') ||
+        doc.querySelector('meta[name="description"]')?.getAttribute('content') ||
+        ''
+      );
+      if (metaDesc && !isDuplicateDesc(title, metaDesc)) {
+        return [metaDesc];
+      }
+      return [];
     }
 
     window.openNewsModal = async function(idx) {
@@ -1565,46 +1919,46 @@
       const bodyEl = document.getElementById('modal-news-body');
       document.getElementById('news-modal').classList.remove('hidden');
 
+      // 1. RSSにタイトルとは別の十分な公式要約文（NHKニュース等）がある場合は0秒で即表示
+      const cleanDesc = cleanNewsText(item.desc || '');
+      if (cleanDesc.length >= 20 && !isDuplicateDesc(item.title, cleanDesc)) {
+        bodyEl.innerHTML = `
+          <p class="leading-relaxed">${escapeHtml(cleanDesc)}</p>
+          <p class="text-xs pt-1" style="color:var(--text-muted);">※ 詳しい全文や写真・動画は下の「元記事を開く」からご覧いただけます。</p>
+        `;
+        return;
+      }
+
+      // 2. キャッシュがあれば即表示
       if (state.newsBodyCache[item.id]) {
         bodyEl.innerHTML = state.newsBodyCache[item.id];
         return;
       }
 
-      bodyEl.innerHTML = `<p style="color:var(--text-sub);">記事の本文を読み込んでいます...</p>`;
+      // 3. Googleニュースの中継URLはプロキシ経由で本文取得できないため即座に案内
+      if (item.link && item.link.includes('news.google.com/')) {
+        bodyEl.innerHTML = `<p style="color:var(--text-sub);">この記事はアプリ内での本文取得に対応していません。下の「元記事を開く」から全文をご覧ください。</p>`;
+        return;
+      }
 
+      // 4. 元記事ページからタイトルと重複しない本文段落を抽出
+      bodyEl.innerHTML = `<p style="color:var(--text-sub);">本文を読み込んでいます...</p>`;
       try {
         const html = await fetchTextWithProxy(item.link);
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-
-        // Yahoo!ニュースのピックアップページから本文・要約を抽出
-        let paragraphs = Array.from(doc.querySelectorAll('article p, [class*="highLightSearchTarget"], .yjDirectSLinkTarget'))
-          .map(p => p.textContent.trim())
-          .filter(t => t.length >= 25 && !t.includes('Yahoo!ニュース') && !t.includes('無断転載'));
-
-        // 重複除去
-        paragraphs = [...new Set(paragraphs)].slice(0, 6);
-
-        if (!paragraphs.length) {
-          const metaDesc = doc.querySelector('meta[property="og:description"]')?.getAttribute('content')
-            || doc.querySelector('meta[name="description"]')?.getAttribute('content')
-            || item.desc;
-          if (metaDesc) paragraphs = [metaDesc];
-        }
+        const paragraphs = extractArticleParagraphs(html, item.title);
 
         const rendered = paragraphs.length
-          ? paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')
-          : `<p style="color:var(--text-sub);">本文の自動取得に対応していない記事です。下の「元記事を開く」から全文をご覧いただけます。</p>`;
+          ? paragraphs.map(p => `<p class="leading-relaxed">${escapeHtml(p)}</p>`).join('') +
+            `<p class="text-xs pt-1" style="color:var(--text-muted);">※ 全文や画像は下の「元記事を開く」からご覧いただけます。</p>`
+          : `<p style="color:var(--text-sub);">この記事の本文は下の「元記事を開く」からご覧ください。</p>`;
 
         state.newsBodyCache[item.id] = rendered;
         if (state.activeNewsItem?.id === item.id) {
           bodyEl.innerHTML = rendered;
         }
       } catch (e) {
-        const fallback = item.desc
-          ? `<p>${escapeHtml(item.desc)}</p><p class="text-xs" style="color:var(--text-muted);">※ 全文は「元記事を開く」からご覧いただけます。</p>`
-          : `<p style="color:var(--text-sub);">本文を読み込めませんでした。「元記事を開く」から直接ご覧ください。</p>`;
         if (state.activeNewsItem?.id === item.id) {
-          bodyEl.innerHTML = fallback;
+          bodyEl.innerHTML = `<p style="color:var(--text-sub);">この記事の本文は下の「元記事を開く」から直接ご覧ください。</p>`;
         }
       }
     };
@@ -1639,10 +1993,10 @@
         const diff = Math.round((log.weight - prevW) * 10) / 10;
         const sign = diff > 0 ? '+' : '';
         diffEl.textContent = `前回比 ${sign}${diff.toFixed(1)} kg`;
-        diffEl.style.color = diff > 0 ? '#FB7185' : diff < 0 ? '#34D399' : 'var(--text-sub)';
+        diffEl.style.color = 'var(--c-magenta)';
       } else {
         diffEl.textContent = '前回比 --';
-        diffEl.style.color = 'var(--text-sub)';
+        diffEl.style.color = 'var(--c-magenta)';
       }
       drawWeightChart();
 
@@ -1662,9 +2016,9 @@
         mealEl.innerHTML = log.meals.map((m, idx) => `
           <div class="t-sub rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <span class="text-xs font-extrabold px-2 py-0.5 rounded-md mr-1.5" style="background:rgba(251,146,60,0.18); color:var(--c-orange);">${escapeHtml(m.type)}</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-md mr-1.5" style="background:rgba(236,72,153,0.18); color:var(--c-magenta);">${escapeHtml(m.type)}</span>
               <span class="text-sm font-extrabold">${escapeHtml(m.name)}</span>
-              ${m.kcal ? `<span class="text-xs font-bold ml-1.5" style="color:var(--text-sub);">${m.kcal} kcal</span>` : ''}
+              ${m.kcal ? `<span class="text-xs font-bold ml-1.5" style="color:var(--c-magenta);">${m.kcal} kcal</span>` : ''}
             </div>
             <button type="button" onclick="deleteMeal(${idx})" class="text-sm font-bold px-2 py-1" style="color:var(--text-muted);">✕</button>
           </div>
@@ -1681,10 +2035,10 @@
         wEl.innerHTML = log.workouts.map((w, idx) => `
           <div class="t-sub rounded-xl p-3 flex items-center justify-between gap-2 ${w.done ? 'opacity-65' : ''}">
             <button type="button" onclick="toggleWorkout(${idx})" class="flex items-center gap-2.5 min-w-0 flex-1 text-left">
-              <span class="w-6 h-6 rounded-lg flex items-center justify-center text-sm font-extrabold shrink-0 border-2" style="border-color:var(--c-rose); background:${w.done ? 'var(--c-rose)' : 'transparent'}; color:#fff;">${w.done ? '✓' : ''}</span>
+              <span class="w-6 h-6 rounded-lg flex items-center justify-center text-sm font-extrabold shrink-0 border-2" style="border-color:var(--c-magenta); background:${w.done ? 'var(--c-magenta)' : 'transparent'}; color:#FFFFFF;">${w.done ? '✓' : ''}</span>
               <div class="min-w-0">
                 <p class="text-sm font-extrabold truncate ${w.done ? 'line-through' : ''}">${escapeHtml(w.name)}</p>
-                <p class="text-xs font-bold" style="color:var(--text-sub);">${escapeHtml(w.reps)}</p>
+                <p class="text-xs font-bold" style="color:var(--c-magenta);">${escapeHtml(w.reps)}</p>
               </div>
             </button>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -1714,7 +2068,7 @@
       const cs = getComputedStyle(document.documentElement);
       const textColor = cs.getPropertyValue('--text-sub').trim() || '#CBD5E1';
       const gridColor = cs.getPropertyValue('--chart-grid').trim() || 'rgba(148,163,184,0.22)';
-      const lineColor = cs.getPropertyValue('--c-indigo').trim() || '#818CF8';
+      const lineColor = cs.getPropertyValue('--c-magenta').trim() || '#EC4899';
 
       const entries = Object.keys(state.dailyLogs)
         .filter(d => state.dailyLogs[d]?.weight !== null && state.dailyLogs[d]?.weight !== undefined)
@@ -1724,13 +2078,13 @@
 
       if (!entries.length) {
         ctx.fillStyle = textColor;
-        ctx.font = '700 14px "M PLUS Rounded 1c", sans-serif';
+        ctx.font = '700 14px "LINE Seed JP", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('体重を記録するとグラフが表示されます', w / 2, h / 2);
         return;
       }
 
-      const pad = { top: 26, right: 18, bottom: 28, left: 42 };
+      const pad = { top: 26, right: 18, bottom: 28, left: 44 };
       const plotW = w - pad.left - pad.right;
       const plotH = h - pad.top - pad.bottom;
       const vals = entries.map(e => e.weight);
@@ -1742,7 +2096,7 @@
       ctx.strokeStyle = gridColor;
       ctx.lineWidth = 1;
       ctx.fillStyle = textColor;
-      ctx.font = '700 12px "M PLUS Rounded 1c", sans-serif';
+      ctx.font = '700 12px "LINE Seed JP", sans-serif';
       ctx.textAlign = 'right';
       for (let i = 0; i <= 2; i++) {
         const y = pad.top + (plotH * i) / 2;
@@ -1777,141 +2131,203 @@
 
         if (i === pts.length - 1 || i === 0) {
           ctx.fillStyle = textColor;
-          ctx.font = '800 12px "M PLUS Rounded 1c", sans-serif';
+          ctx.font = '700 12px "LINE Seed JP", sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(`${p.weight}`, p.x, p.y - 10);
         }
         if (i === 0 || i === pts.length - 1 || i === Math.floor(pts.length / 2)) {
           const [, mm, dd] = p.date.split('-');
           ctx.fillStyle = textColor;
-          ctx.font = '700 11px "M PLUS Rounded 1c", sans-serif';
+          ctx.font = '700 11px "LINE Seed JP", sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(`${Number(mm)}/${Number(dd)}`, p.x, h - 8);
         }
       });
     }
 
-    window.addWater = function(ml) {
+    // 水分操作
+    window.addWater = function(amount) {
       const log = getLog(state.selectedDate);
-      log.water = Math.max(0, (log.water || 0) + ml);
+      log.water = Math.max(0, (log.water || 0) + amount);
       saveAll();
       renderLogTab();
       renderHomeSummary();
-      showToast(ml > 0 ? `水分を +${ml}ml 記録しました` : `水分を ${ml}ml 調整しました`);
+      showToast(amount >= 0 ? `水分 +${amount}ml 記録しました` : `水分 ${amount}ml 調整しました`);
     };
 
     window.resetWaterToday = function() {
       showConfirm('この日の水分記録を 0ml にリセットしますか？', () => {
-        getLog(state.selectedDate).water = 0;
+        const log = getLog(state.selectedDate);
+        log.water = 0;
         saveAll();
         renderLogTab();
         renderHomeSummary();
-        showToast('水分をリセットしました');
+        showToast('水分記録をリセットしました');
       });
     };
 
+    // 食事削除
     window.deleteMeal = function(idx) {
-      getLog(state.selectedDate).meals.splice(idx, 1);
+      const log = getLog(state.selectedDate);
+      log.meals.splice(idx, 1);
       saveAll();
       renderLogTab();
       renderHomeSummary();
     };
 
+    // 筋トレチェック切替＆削除
     window.toggleWorkout = function(idx) {
-      const w = getLog(state.selectedDate).workouts[idx];
-      if (!w) return;
-      w.done = !w.done;
+      const log = getLog(state.selectedDate);
+      if (!log.workouts[idx]) return;
+      log.workouts[idx].done = !log.workouts[idx].done;
       saveAll();
       renderLogTab();
       renderHomeSummary();
     };
 
     window.deleteWorkout = function(idx) {
-      getLog(state.selectedDate).workouts.splice(idx, 1);
+      const log = getLog(state.selectedDate);
+      log.workouts.splice(idx, 1);
       saveAll();
       renderLogTab();
       renderHomeSummary();
     };
 
     // 筋トレSVGフォーム図解
-    function getPoseSvg(pose) {
-      const stroke = 'var(--text-main)';
-      const accent = 'var(--c-rose)';
-      const floor = `<line x1="20" y1="118" x2="220" y2="118" stroke="var(--border-strong)" stroke-width="3" stroke-linecap="round"/>`;
-      const shapes = {
-        squat: `<circle cx="110" cy="34" r="11" fill="${accent}"/><path d="M110 46 L102 74 L132 82 L124 114 M102 74 L86 92 L92 114 M108 56 L142 62" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        lunge: `<circle cx="116" cy="30" r="11" fill="${accent}"/><path d="M116 42 L116 74 L148 84 L148 114 M116 74 L86 96 L64 114 M116 54 L96 68" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        bridge: `<circle cx="54" cy="104" r="10" fill="${accent}"/><path d="M64 106 L128 74 L164 114 M80 100 L118 114" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        pushup: `<circle cx="172" cy="64" r="10" fill="${accent}"/><path d="M52 112 L162 72 M150 78 L156 114" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        plank: `<circle cx="174" cy="78" r="10" fill="${accent}"/><path d="M48 112 L162 84 M152 88 L152 112 L168 112" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        crunch: `<circle cx="72" cy="74" r="10" fill="${accent}"/><path d="M80 84 L118 112 L154 82 L176 114 M88 90 L116 78" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        legraise: `<circle cx="56" cy="104" r="10" fill="${accent}"/><path d="M66 108 L128 110 L158 46 M86 110 L122 114" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        dips: `<rect x="44" y="72" width="44" height="46" rx="6" fill="var(--border-main)"/><circle cx="116" cy="48" r="10" fill="${accent}"/><path d="M112 60 L108 92 L154 92 L176 114 M110 68 L84 74" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        prone: `<circle cx="178" cy="86" r="10" fill="${accent}"/><path d="M44 112 L120 112 L168 94 M144 98 L166 78" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        stand: `<circle cx="120" cy="28" r="11" fill="${accent}"/><path d="M120 40 L120 78 L106 114 M120 78 L134 114 M120 52 L92 66 M120 52 L148 38" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+    function getExerciseSvg(pose) {
+      const stroke = 'var(--c-magenta)';
+      const head = 'var(--text-main)';
+      const floor = 'var(--border-strong)';
+      const poses = {
+        squat: `
+          <line x1="20" y1="108" x2="180" y2="108" stroke="${floor}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="96" cy="26" r="10" fill="${head}"/>
+          <path d="M96 36 L82 66 L112 72 L106 106" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 46 L124 46" fill="none" stroke="${stroke}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M138 42 L138 74 M132 66 L138 74 L144 66" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        `,
+        lunge: `
+          <line x1="20" y1="108" x2="180" y2="108" stroke="${floor}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="98" cy="24" r="10" fill="${head}"/>
+          <path d="M98 34 L98 68 L128 74 L128 106 M98 68 L70 86 L56 106" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M98 46 L114 60" fill="none" stroke="${stroke}" stroke-width="5" stroke-linecap="round"/>
+        `,
+        bridge: `
+          <line x1="20" y1="104" x2="180" y2="104" stroke="${floor}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="44" cy="92" r="9" fill="${head}"/>
+          <path d="M54 96 L108 62 L138 102" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M62 96 L96 102" fill="none" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M108 48 L108 26 M102 33 L108 26 L114 33" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        `,
+        pushup: `
+          <line x1="20" y1="104" x2="180" y2="104" stroke="${floor}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="144" cy="54" r="9" fill="${head}"/>
+          <path d="M44 100 L134 62 M130 64 L132 102" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M158 58 L158 84 M152 77 L158 84 L164 77" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        `,
+        plank: `
+          <line x1="20" y1="104" x2="180" y2="104" stroke="${floor}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="148" cy="64" r="9" fill="${head}"/>
+          <path d="M42 100 L138 72 M136 74 L132 100 L150 100" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        `,
+        crunch: `
+          <line x1="20" y1="104" x2="180" y2="104" stroke="${floor}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="56" cy="68" r="9" fill="${head}"/>
+          <path d="M64 76 Q86 102 108 98 L126 68 L148 102" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M66 56 Q80 46 92 56" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+        `,
+        legraise: `
+          <line x1="20" y1="104" x2="180" y2="104" stroke="${floor}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="42" cy="92" r="9" fill="${head}"/>
+          <path d="M52 98 L108 98 L124 38" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M138 56 Q146 38 134 26" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+        `,
+        dips: `
+          <rect x="28" y="64" width="38" height="44" rx="4" fill="none" stroke="${floor}" stroke-width="3"/>
+          <line x1="20" y1="108" x2="180" y2="108" stroke="${floor}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="96" cy="36" r="9" fill="${head}"/>
+          <path d="M96 46 L96 76 L138 76 L154 106" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M94 52 L66 64" fill="none" stroke="${stroke}" stroke-width="5" stroke-linecap="round"/>
+        `,
+        prone: `
+          <line x1="20" y1="104" x2="180" y2="104" stroke="${floor}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="144" cy="70" r="9" fill="${head}"/>
+          <path d="M40 100 L102 98 Q124 94 136 78" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round"/>
+          <path d="M134 60 L146 46" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+        `,
+        stand: `
+          <line x1="20" y1="108" x2="180" y2="108" stroke="${floor}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="24" r="10" fill="${head}"/>
+          <path d="M100 34 L100 72 M100 72 L90 106 M100 72 L110 106" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round"/>
+          <path d="M100 44 L78 58 L74 38 M100 44 L122 58 L126 38" fill="none" stroke="${stroke}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        `
       };
-      return `<svg viewBox="0 0 240 130" class="w-full max-w-[240px] h-32">${floor}${shapes[pose] || shapes.stand}</svg>`;
-    }
-
-    function renderWorkoutCatalog() {
-      document.getElementById('workout-catalog-list').innerHTML = EXERCISES.map(ex => `
-        <div class="t-sub rounded-xl p-3 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p class="text-sm font-extrabold truncate">${escapeHtml(ex.name)}</p>
-            <p class="text-xs font-bold truncate" style="color:var(--text-sub);">${ex.partLabel} • ${ex.level} • ${ex.reps}</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="openExerciseGuide('${ex.id}')" class="t-btn-secondary px-2.5 py-1.5 rounded-lg text-xs">やり方</button>
-            <button type="button" onclick="addExerciseToToday('${ex.id}')" class="t-btn-primary px-3 py-1.5 rounded-lg text-xs">追加</button>
-          </div>
-        </div>
-      `).join('');
+      return `<svg viewBox="0 0 200 120" class="w-full max-w-[240px] h-auto">${poses[pose] || poses.stand}</svg>`;
     }
 
     window.openExerciseGuide = function(exId) {
       const ex = EXERCISES.find(e => e.id === exId);
       if (!ex) return;
       state.activeGuideExId = ex.id;
-      document.getElementById('guide-meta').textContent = `${ex.partLabel} • 難易度: ${ex.level} • ${ex.reps}`;
+      document.getElementById('guide-meta').textContent = `${ex.partLabel} • ${ex.level} • ${ex.reps}`;
       document.getElementById('guide-title').textContent = ex.name;
       document.getElementById('guide-sub').textContent = ex.sub;
-      document.getElementById('guide-svg-box').innerHTML = getPoseSvg(ex.pose);
+      document.getElementById('guide-svg-box').innerHTML = getExerciseSvg(ex.pose);
       document.getElementById('guide-steps').innerHTML = ex.steps.map(s => `<li>${escapeHtml(s)}</li>`).join('');
       document.getElementById('guide-tip').textContent = ex.tip;
       document.getElementById('exercise-guide-modal').classList.remove('hidden');
     };
 
-    window.addExerciseToToday = function(exId) {
+    function addExerciseToToday(exId) {
       const ex = EXERCISES.find(e => e.id === exId);
       if (!ex) return;
-      getLog(state.selectedDate).workouts.push({ exId: ex.id, name: ex.name, reps: ex.reps, done: false });
+      const log = getLog(state.selectedDate);
+      log.workouts.push({ exId: ex.id, name: ex.name, reps: ex.reps, done: false });
       saveAll();
       renderLogTab();
       renderHomeSummary();
       showToast(`「${ex.name}」を追加しました`);
-    };
+    }
+
+    function renderWorkoutCatalog() {
+      const el = document.getElementById('workout-catalog-list');
+      el.innerHTML = EXERCISES.map(ex => `
+        <div class="t-sub rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-md" style="background:rgba(236,72,153,0.18); color:var(--c-magenta);">${ex.partLabel}</span>
+              <span class="text-xs font-bold" style="color:var(--text-muted);">${ex.level}</span>
+            </div>
+            <p class="text-sm font-extrabold mt-1">${escapeHtml(ex.name)}</p>
+            <p class="text-xs font-bold" style="color:var(--c-magenta);">${escapeHtml(ex.reps)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="openExerciseGuide('${ex.id}')" class="t-btn-secondary px-2.5 py-2 rounded-lg text-xs">やり方</button>
+            <button type="button" onclick="addExerciseToToday('${ex.id}')" class="t-btn-primary px-3 py-2 rounded-lg text-xs">追加</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    window.addExerciseToToday = addExerciseToToday;
 
     // =========================================================
     // 9. リストタブ（読書・映画・ドラマ・買い物）
     // =========================================================
     const LIST_META = {
-      books:    { label: '読書', cardClass: 'card-teal',   color: 'var(--c-teal)',   statuses: ['読みたい', '読書中', '読了'] },
-      movies:   { label: '映画', cardClass: 'card-rose',   color: 'var(--c-rose)',   statuses: ['観たい', '観た'] },
-      dramas:   { label: 'ドラマ', cardClass: 'card-violet', color: 'var(--c-violet)', statuses: ['観たい', '視聴中', '観た'] },
-      shopping: { label: '買い物', cardClass: 'card-amber',  color: 'var(--c-amber)',  statuses: [] }
+      books:    { label: '読書',   card: 'card-emerald', statuses: ['読みたい', '読書中', '読了'],     hasProgress: false },
+      movies:   { label: '映画',   card: 'card-emerald', statuses: ['観たい', '鑑賞済み'],              hasProgress: false },
+      dramas:   { label: 'ドラマ', card: 'card-emerald', statuses: ['観たい', '視聴中', '完走'],       hasProgress: true },
+      shopping: { label: '買い物', card: 'card-emerald', statuses: [],                                  hasProgress: false }
     };
 
     function renderListsTab() {
       const cat = state.listCategory;
       const meta = LIST_META[cat];
 
-      // サブタブの見た目更新
       document.querySelectorAll('.list-cat-btn').forEach(btn => {
-        const c = btn.dataset.listCat;
-        const active = c === cat;
-        btn.style.backgroundColor = active ? LIST_META[c].color : 'var(--bg-sub)';
-        btn.style.color = active ? '#0F141B' : 'var(--text-main)';
-        btn.style.border = active ? '1.5px solid transparent' : '1.5px solid var(--border-strong)';
+        const active = btn.dataset.listCat === cat;
+        btn.classList.toggle('t-btn-primary', active);
+        btn.classList.toggle('t-btn-secondary', !active);
       });
 
       const isShop = cat === 'shopping';
@@ -1919,106 +2335,93 @@
       document.getElementById('open-list-add-btn').classList.toggle('hidden', isShop);
 
       const container = document.getElementById('lists-container');
+      let items = state.lists[cat] || [];
 
       if (isShop) {
-        let items = [...(state.lists.shopping || [])];
-        if (state.shopFilter !== 'all') items = items.filter(i => i.category === state.shopFilter);
-        // 未購入を上、購入済みを下に
-        items.sort((a, b) => Number(a.done) - Number(b.done));
+        document.querySelectorAll('.shop-filter-btn').forEach(btn => {
+          const active = btn.dataset.shopFilter === state.shopFilter;
+          btn.classList.toggle('t-btn-primary', active);
+          btn.classList.toggle('t-btn-secondary', !active);
+        });
 
-        if (!items.length) {
-          container.innerHTML = `<div class="t-card card-amber p-6 text-center text-sm font-bold" style="color:var(--text-sub);">買い物リストは空です</div>`;
+        const filtered = state.shopFilter === 'all' ? items : items.filter(i => i.category === state.shopFilter);
+        if (!filtered.length) {
+          container.innerHTML = `<div class="t-card card-emerald p-6 text-center text-sm font-bold" style="color:var(--text-sub);">買い物リストは空です</div>`;
           return;
         }
-
-        container.innerHTML = items.map(item => `
-          <div class="t-card card-amber p-3.5 flex items-center justify-between gap-2 ${item.done ? 'opacity-55' : ''}">
-            <button type="button" onclick="toggleShopItem('${item.id}')" class="flex items-center gap-3 min-w-0 flex-1 text-left">
-              <span class="w-6 h-6 rounded-lg flex items-center justify-center text-sm font-extrabold shrink-0 border-2" style="border-color:var(--c-amber); background:${item.done ? 'var(--c-amber)' : 'transparent'}; color:#0F141B;">${item.done ? '✓' : ''}</span>
+        container.innerHTML = filtered.map(item => `
+          <div class="t-card card-emerald p-3.5 flex items-center justify-between gap-2 ${item.done ? 'opacity-60' : ''}">
+            <button type="button" onclick="toggleShoppingItem('${item.id}')" class="flex items-center gap-3 min-w-0 flex-1 text-left">
+              <span class="w-6 h-6 rounded-lg flex items-center justify-center text-sm font-extrabold shrink-0 border-2" style="border-color:var(--c-emerald); background:${item.done ? 'var(--c-emerald)' : 'transparent'}; color:#0F141B;">${item.done ? '✓' : ''}</span>
               <div class="min-w-0">
-                <p class="text-base font-extrabold truncate ${item.done ? 'line-through' : ''}">${escapeHtml(item.name)}</p>
+                <p class="text-base font-extrabold break-words ${item.done ? 'line-through' : ''}">${escapeHtml(item.name)}</p>
                 <span class="text-xs font-bold" style="color:var(--text-sub);">${escapeHtml(item.category || 'その他')}</span>
               </div>
             </button>
-            <button type="button" onclick="deleteShopItem('${item.id}')" class="text-sm font-bold px-2 py-1" style="color:var(--text-muted);">✕</button>
+            <button type="button" onclick="deleteListItem('shopping','${item.id}')" class="text-sm font-bold px-2 py-1" style="color:var(--text-muted);">✕</button>
           </div>
         `).join('');
         return;
       }
 
-      const items = state.lists[cat] || [];
       if (!items.length) {
-        container.innerHTML = `<div class="t-card ${meta.cardClass} p-6 text-center text-sm font-bold" style="color:var(--text-sub);">まだ${meta.label}の登録がありません。「＋ 追加する」から登録できます。</div>`;
+        container.innerHTML = `<div class="t-card ${meta.card} p-6 text-center text-sm font-bold" style="color:var(--text-sub);">まだ${meta.label}リストがありません。「＋ 追加する」から登録できます。</div>`;
         return;
       }
 
       container.innerHTML = items.map(item => `
-        <div class="t-card ${meta.cardClass} p-4 space-y-2">
+        <div class="t-card ${meta.card} p-4 space-y-2">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold" style="background:var(--bg-sub); color:${meta.color}; border:1px solid ${meta.color};">${escapeHtml(item.status)}</span>
-                ${item.rating ? `<span class="text-xs font-extrabold text-amber-400">${'★'.repeat(item.rating)}${'☆'.repeat(5 - item.rating)}</span>` : ''}
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold t-sub">${escapeHtml(item.status)}</span>
+                ${item.rating > 0 ? `<span class="text-xs font-extrabold text-amber-400">${'★'.repeat(item.rating)}${'☆'.repeat(5 - item.rating)}</span>` : ''}
               </div>
-              <h3 class="text-base font-extrabold mt-1.5">${escapeHtml(item.title)}</h3>
-              ${item.progress ? `<p class="text-xs font-extrabold mt-0.5" style="color:${meta.color};">📍 ${escapeHtml(item.progress)}</p>` : ''}
+              <h3 class="text-base font-extrabold mt-1.5 break-words">${escapeHtml(item.title)}</h3>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="openListModal('${item.id}')" class="t-btn-secondary px-2.5 py-1 rounded-lg text-xs">編集</button>
-              <button type="button" onclick="deleteListItem('${item.id}')" class="text-sm font-bold px-2 py-1" style="color:var(--text-muted);">✕</button>
+              <button type="button" onclick="openListModal('${item.id}')" class="t-btn-secondary px-2.5 py-1.5 rounded-lg text-xs">編集</button>
+              <button type="button" onclick="deleteListItem('${cat}','${item.id}')" class="text-sm font-bold px-2 py-1" style="color:var(--text-muted);">✕</button>
             </div>
           </div>
-          ${item.memo ? `<p class="text-sm font-medium leading-relaxed t-sub rounded-xl p-2.5" style="color:var(--text-sub);">${escapeHtml(item.memo)}</p>` : ''}
+          ${item.progress ? `<p class="text-xs font-extrabold" style="color:var(--c-emerald);">進捗: ${escapeHtml(item.progress)}</p>` : ''}
+          ${item.memo ? `<p class="text-sm font-medium leading-relaxed break-words" style="color:var(--text-sub);">${escapeHtml(item.memo)}</p>` : ''}
         </div>
       `).join('');
     }
 
-    window.openListModal = function(itemId) {
+    window.openListModal = function(editId = null) {
       const cat = state.listCategory;
       const meta = LIST_META[cat];
-      state.editingListId = itemId;
+      if (!meta || cat === 'shopping') return;
 
-      document.getElementById('list-modal-title').textContent = itemId ? `${meta.label}を編集` : `${meta.label}リストに追加`;
-      document.getElementById('list-input-status').innerHTML = meta.statuses.map(s => `<option value="${s}">${s}</option>`).join('');
-      document.getElementById('list-progress-wrap').classList.toggle('hidden', cat !== 'dramas');
+      state.editingListId = editId;
+      document.getElementById('list-modal-title').textContent = editId ? `${meta.label}を編集` : `${meta.label}に追加`;
 
-      if (itemId) {
-        const item = (state.lists[cat] || []).find(i => i.id === itemId);
-        if (item) {
-          document.getElementById('list-input-title').value = item.title || '';
-          document.getElementById('list-input-status').value = item.status || meta.statuses[0];
-          document.getElementById('list-input-rating').value = String(item.rating || 0);
-          document.getElementById('list-input-progress').value = item.progress || '';
-          document.getElementById('list-input-memo').value = item.memo || '';
-        }
-      } else {
-        document.getElementById('list-input-title').value = '';
-        document.getElementById('list-input-rating').value = '0';
-        document.getElementById('list-input-progress').value = '';
-        document.getElementById('list-input-memo').value = '';
-      }
+      const statusSel = document.getElementById('list-input-status');
+      statusSel.innerHTML = meta.statuses.map(s => `<option value="${s}">${s}</option>`).join('');
+      document.getElementById('list-progress-wrap').classList.toggle('hidden', !meta.hasProgress);
+
+      const existing = editId ? (state.lists[cat] || []).find(i => i.id === editId) : null;
+      document.getElementById('list-input-title').value = existing?.title || '';
+      statusSel.value = existing?.status || meta.statuses[0];
+      document.getElementById('list-input-rating').value = String(existing?.rating || 0);
+      document.getElementById('list-input-progress').value = existing?.progress || '';
+      document.getElementById('list-input-memo').value = existing?.memo || '';
+
       document.getElementById('list-edit-modal').classList.remove('hidden');
     };
 
-    window.deleteListItem = function(itemId) {
-      showConfirm('この項目をリストから削除しますか？', () => {
-        state.lists[state.listCategory] = (state.lists[state.listCategory] || []).filter(i => i.id !== itemId);
-        saveAll();
-        renderListsTab();
-        showToast('削除しました');
-      });
-    };
-
-    window.toggleShopItem = function(id) {
-      const item = state.lists.shopping.find(i => i.id === id);
+    window.toggleShoppingItem = function(id) {
+      const item = (state.lists.shopping || []).find(i => i.id === id);
       if (!item) return;
       item.done = !item.done;
       saveAll();
       renderListsTab();
     };
 
-    window.deleteShopItem = function(id) {
-      state.lists.shopping = state.lists.shopping.filter(i => i.id !== id);
+    window.deleteListItem = function(cat, id) {
+      state.lists[cat] = (state.lists[cat] || []).filter(i => i.id !== id);
       saveAll();
       renderListsTab();
     };
@@ -2026,175 +2429,162 @@
     // =========================================================
     // 10. 日記タブ
     // =========================================================
-    function updateMoodUI() {
+    function updateMoodButtons() {
       document.querySelectorAll('.mood-btn').forEach(btn => {
         const active = btn.dataset.mood === state.selectedMood;
-        btn.style.borderColor = active ? 'var(--c-pink)' : 'var(--border-main)';
-        btn.style.backgroundColor = active ? 'rgba(244,114,182,0.2)' : 'var(--bg-sub)';
+        btn.style.borderColor = active ? 'var(--c-sky)' : 'var(--border-main)';
+        btn.style.backgroundColor = active ? 'rgba(56,189,248,0.18)' : 'var(--bg-sub)';
       });
     }
 
-    function resetDiaryEditor() {
-      state.editingDiaryId = null;
-      state.selectedMood = '🙂';
-      document.getElementById('diary-form-title').textContent = '今日の日記を書く';
-      document.getElementById('diary-cancel-edit').classList.add('hidden');
-      document.getElementById('diary-title-input').value = '';
-      document.getElementById('diary-body-input').value = '';
-      updateMoodUI();
-    }
-
-    function renderDiaryList() {
+    function renderDiaryTab() {
+      updateMoodButtons();
       const el = document.getElementById('diary-list');
       if (!state.diaries.length) {
-        el.innerHTML = `<div class="t-card card-pink p-6 text-center text-sm font-bold" style="color:var(--text-sub);">まだ日記がありません。今日の出来事を残してみましょう。</div>`;
+        el.innerHTML = `<div class="t-card card-sky p-6 text-center text-sm font-bold" style="color:var(--text-sub);">まだ日記がありません。今日の出来事を残してみましょう。</div>`;
         return;
       }
-
       el.innerHTML = state.diaries.map(d => `
-        <div class="t-card card-pink p-4 space-y-2">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="text-2xl shrink-0">${d.mood || '🙂'}</span>
-              <div class="min-w-0">
-                <p class="text-xs font-bold" style="color:var(--text-muted);">${escapeHtml(d.date)}</p>
-                <h4 class="text-base font-extrabold truncate">${escapeHtml(d.title || '今日の日記')}</h4>
-              </div>
+        <div class="t-card card-sky p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-2xl leading-none">${escapeHtml(d.mood)}</span>
+              <span class="text-xs font-extrabold" style="color:var(--text-sub);">${escapeHtml(d.dateLabel)}</span>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               <button type="button" onclick="editDiary('${d.id}')" class="t-btn-secondary px-2.5 py-1 rounded-lg text-xs">編集</button>
               <button type="button" onclick="deleteDiary('${d.id}')" class="text-sm font-bold px-2 py-1" style="color:var(--text-muted);">✕</button>
             </div>
           </div>
-          <p class="text-sm font-medium whitespace-pre-wrap leading-relaxed t-sub rounded-xl p-3" style="color:var(--text-sub);">${escapeHtml(d.body)}</p>
+          ${d.title ? `<h3 class="text-base font-extrabold break-words">${escapeHtml(d.title)}</h3>` : ''}
+          <p class="text-sm font-medium leading-relaxed whitespace-pre-wrap break-words" style="color:var(--text-sub);">${escapeHtml(d.body)}</p>
         </div>
       `).join('');
     }
 
     window.editDiary = function(id) {
-      const target = state.diaries.find(d => d.id === id);
-      if (!target) return;
+      const d = state.diaries.find(x => x.id === id);
+      if (!d) return;
       state.editingDiaryId = id;
-      state.selectedMood = target.mood || '🙂';
-      document.getElementById('diary-form-title').textContent = `${target.date} の日記を編集`;
+      state.selectedMood = d.mood || '🙂';
+      document.getElementById('diary-form-title').textContent = '日記を編集';
       document.getElementById('diary-cancel-edit').classList.remove('hidden');
-      document.getElementById('diary-title-input').value = target.title || '';
-      document.getElementById('diary-body-input').value = target.body || '';
-      updateMoodUI();
+      document.getElementById('diary-title-input').value = d.title || '';
+      document.getElementById('diary-body-input').value = d.body || '';
+      document.getElementById('save-diary-btn').textContent = '変更を保存する';
+      updateMoodButtons();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     window.deleteDiary = function(id) {
       showConfirm('この日記を削除しますか？', () => {
-        state.diaries = state.diaries.filter(d => d.id !== id);
+        state.diaries = state.diaries.filter(x => x.id !== id);
         saveAll();
-        renderDiaryList();
+        renderDiaryTab();
         showToast('日記を削除しました');
       });
     };
 
-    // =========================================================
-    // 11. イベントバインド＆初期化
-    // =========================================================
-    function populateSelects() {
-      const cityHtml = Object.entries(CITIES).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
-      document.getElementById('city-select').innerHTML = cityHtml;
-      document.getElementById('setting-city').innerHTML = cityHtml;
-
-      const zodiacHtml = ZODIACS.map((z, idx) => `<option value="${idx}">${z}</option>`).join('');
-      document.getElementById('zodiac-select').innerHTML = zodiacHtml;
-      document.getElementById('setting-zodiac').innerHTML = zodiacHtml;
+    function resetDiaryForm() {
+      state.editingDiaryId = null;
+      document.getElementById('diary-form-title').textContent = '今日の日記を書く';
+      document.getElementById('diary-cancel-edit').classList.add('hidden');
+      document.getElementById('diary-title-input').value = '';
+      document.getElementById('diary-body-input').value = '';
+      document.getElementById('save-diary-btn').textContent = '日記を保存する';
     }
 
-    function updateSettingsThemeButtons() {
-      const isDark = state.settings.theme !== 'light';
-      const darkBtn = document.getElementById('setting-theme-dark');
-      const lightBtn = document.getElementById('setting-theme-light');
-      darkBtn.className = `py-2.5 rounded-xl text-sm font-bold border transition ${isDark ? 't-btn-primary' : 't-btn-secondary'}`;
-      lightBtn.className = `py-2.5 rounded-xl text-sm font-bold border transition ${!isDark ? 't-btn-primary' : 't-btn-secondary'}`;
+    // =========================================================
+    // 11. 設定・セレクト初期化・イベント登録・起動処理
+    // =========================================================
+    function populateSelects() {
+      const cityOpts = Object.entries(CITIES).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
+      const zodiacOptsWithDate = ZODIACS.map((z, i) => `<option value="${i}">${z}</option>`).join('');
+      const zodiacOptsNameOnly = ZODIACS.map((z, i) => `<option value="${i}">${z.split(' ')[0]}</option>`).join('');
+
+      ['city-select', 'setting-city'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = cityOpts;
+          el.value = state.settings.city || 'kanazawa';
+        }
+      });
+
+      const homeZodiacEl = document.getElementById('zodiac-select');
+      if (homeZodiacEl) {
+        homeZodiacEl.innerHTML = zodiacOptsNameOnly;
+        homeZodiacEl.value = String(state.settings.zodiac || 0);
+      }
+
+      const settingZodiacEl = document.getElementById('setting-zodiac');
+      if (settingZodiacEl) {
+        settingZodiacEl.innerHTML = zodiacOptsWithDate;
+        settingZodiacEl.value = String(state.settings.zodiac || 0);
+      }
+    }
+
+    function updateSettingsThemeBtns() {
+      const isDark = state.settings.theme === 'dark';
+      const dBtn = document.getElementById('setting-theme-dark');
+      const lBtn = document.getElementById('setting-theme-light');
+      dBtn.className = `py-2.5 rounded-xl text-sm font-extrabold ${isDark ? 't-btn-primary' : 't-btn-secondary'}`;
+      lBtn.className = `py-2.5 rounded-xl text-sm font-extrabold ${!isDark ? 't-btn-primary' : 't-btn-secondary'}`;
     }
 
     function bindEvents() {
-      // 確認モーダル
-      document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
-        confirmCallback = null;
-        closeModal('confirm-modal');
-      });
-      document.getElementById('confirm-ok-btn').addEventListener('click', () => {
-        const fn = confirmCallback;
-        confirmCallback = null;
-        closeModal('confirm-modal');
-        if (typeof fn === 'function') fn();
-      });
-
-      // ヘッダー：テーマ切替＆設定
+      // テーマ切替
       document.getElementById('theme-toggle-btn').addEventListener('click', () => {
         applyTheme(state.settings.theme === 'dark' ? 'light' : 'dark');
-        updateSettingsThemeButtons();
-        showToast(state.settings.theme === 'dark' ? 'ダークモードにしました' : 'ライトモードにしました');
+        updateSettingsThemeBtns();
       });
 
+      // 設定モーダル開閉
       document.getElementById('open-settings-btn').addEventListener('click', () => {
         document.getElementById('setting-city').value = state.settings.city || 'kanazawa';
-        document.getElementById('setting-zodiac').value = String(state.settings.zodiac ?? 0);
+        document.getElementById('setting-zodiac').value = String(state.settings.zodiac || 0);
         document.getElementById('setting-water-goal').value = state.settings.waterGoal || 2000;
-        updateSettingsThemeButtons();
+        updateSettingsThemeBtns();
         document.getElementById('settings-modal').classList.remove('hidden');
       });
 
       document.getElementById('setting-theme-dark').addEventListener('click', () => {
         applyTheme('dark');
-        updateSettingsThemeButtons();
+        updateSettingsThemeBtns();
       });
       document.getElementById('setting-theme-light').addEventListener('click', () => {
         applyTheme('light');
-        updateSettingsThemeButtons();
+        updateSettingsThemeBtns();
       });
 
       document.getElementById('save-basic-settings-btn').addEventListener('click', () => {
-        const city = document.getElementById('setting-city').value;
-        const zodiac = Number(document.getElementById('setting-zodiac').value) || 0;
-        const goal = Math.max(500, Math.min(5000, Number(document.getElementById('setting-water-goal').value) || 2000));
-        const cityChanged = state.settings.city !== city;
-
-        state.settings.city = city;
-        state.settings.zodiac = zodiac;
-        state.settings.waterGoal = goal;
+        state.settings.city = document.getElementById('setting-city').value;
+        state.settings.zodiac = Number(document.getElementById('setting-zodiac').value) || 0;
+        const wg = Number(document.getElementById('setting-water-goal').value);
+        state.settings.waterGoal = wg >= 500 ? wg : 2000;
+        document.getElementById('city-select').value = state.settings.city;
+        document.getElementById('zodiac-select').value = String(state.settings.zodiac);
         saveAll();
-
-        document.getElementById('city-select').value = city;
-        document.getElementById('zodiac-select').value = String(zodiac);
-        if (cityChanged) fetchWeather();
+        fetchWeather();
         renderFortune();
         renderLogTab();
-        renderHomeSummary();
         closeModal('settings-modal');
         showToast('設定を保存しました');
       });
 
-      // バックアップ書き出し＆復元＆初期化
+      // バックアップ書き出し・復元・初期化
       document.getElementById('export-json-btn').addEventListener('click', () => {
-        try {
-          const payload = JSON.stringify({
-            exportedAt: new Date().toISOString(),
-            settings: state.settings,
-            dailyLogs: state.dailyLogs,
-            lists: state.lists,
-            diaries: state.diaries
-          }, null, 2);
-          const blob = new Blob([payload], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `dlog_backup_${getTodayStr()}.json`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          showToast('バックアップを書き出しました');
-        } catch {
-          showToast('書き出しに失敗しました');
-        }
+        const blob = new Blob([JSON.stringify({
+          settings: state.settings,
+          dailyLogs: state.dailyLogs,
+          lists: state.lists,
+          diaries: state.diaries
+        }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `dlog_backup_${getTodayStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('バックアップを書き出しました');
       });
 
       document.getElementById('import-json-input').addEventListener('change', (e) => {
@@ -2203,100 +2593,76 @@
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const parsed = JSON.parse(String(reader.result || '{}'));
+            const parsed = JSON.parse(String(reader.result));
             if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
             if (parsed.dailyLogs) state.dailyLogs = parsed.dailyLogs;
             if (parsed.lists) state.lists = { books: [], movies: [], dramas: [], shopping: [], ...parsed.lists };
             if (Array.isArray(parsed.diaries)) state.diaries = parsed.diaries;
             saveAll();
-
             applyTheme(state.settings.theme);
-            document.getElementById('city-select').value = state.settings.city || 'kanazawa';
-            document.getElementById('zodiac-select').value = String(state.settings.zodiac ?? 0);
+            populateSelects();
             fetchWeather();
             renderFortune();
             renderHomeSummary();
             renderLogTab();
             renderListsTab();
-            renderDiaryList();
-            renderNews();
+            renderDiaryTab();
             closeModal('settings-modal');
             showToast('データを復元しました');
-          } catch {
+          } catch (err) {
             showToast('ファイルの読み込みに失敗しました');
-          } finally {
-            e.target.value = '';
           }
         };
         reader.readAsText(file);
+        e.target.value = '';
       });
 
       document.getElementById('reset-all-data-btn').addEventListener('click', () => {
-        showConfirm('すべての記録・リスト・日記を初期化しますか？', () => {
+        showConfirm('すべての記録・リスト・日記を完全に初期化しますか？', () => {
           localStorage.removeItem(LS_KEY);
-          state.dailyLogs = {};
-          state.lists = { books: [], movies: [], dramas: [], shopping: [] };
-          state.diaries = [];
-          state.settings.savedNews = [];
-          saveAll();
-          renderHomeSummary();
-          renderLogTab();
-          renderListsTab();
-          renderDiaryList();
-          renderNews();
-          closeModal('settings-modal');
-          showToast('データを初期化しました');
+          location.reload();
         });
       });
 
-      // ホーム：地域・天気・星座
+      // 天気・星座セレクト変更
       document.getElementById('city-select').addEventListener('change', (e) => {
         state.settings.city = e.target.value;
+        document.getElementById('setting-city').value = e.target.value;
         saveAll();
         fetchWeather();
       });
       document.getElementById('refresh-weather-btn').addEventListener('click', () => {
         fetchWeather();
-        showToast('天気を更新しました');
+        showToast('天気を更新しています');
       });
       document.getElementById('zodiac-select').addEventListener('change', (e) => {
         state.settings.zodiac = Number(e.target.value) || 0;
+        document.getElementById('setting-zodiac').value = String(state.settings.zodiac);
         saveAll();
         renderFortune();
       });
 
-      // ニュース
-      document.getElementById('news-refresh-btn').addEventListener('click', () => fetchNews(state.newsCategory));
+      // ニュースカテゴリ＆更新＆ブックマーク
       document.querySelectorAll('.news-cat-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const cat = btn.dataset.cat;
-          document.querySelectorAll('.news-cat-btn').forEach(b => {
-            const active = b.dataset.cat === cat;
-            b.classList.toggle('t-btn-primary', active);
-            b.classList.toggle('t-btn-secondary', !active);
-          });
-          fetchNews(cat);
-        });
+        btn.addEventListener('click', () => fetchNews(btn.dataset.cat));
+      });
+      document.getElementById('news-refresh-btn').addEventListener('click', () => {
+        fetchNews(state.newsCategory);
+        showToast('ニュースを更新しています');
       });
       document.getElementById('modal-news-bookmark').addEventListener('click', () => {
         const item = state.activeNewsItem;
         if (!item) return;
-        const saved = state.settings.savedNews || [];
-        const idx = saved.findIndex(n => n.id === item.id);
-        if (idx >= 0) {
-          saved.splice(idx, 1);
-          showToast('保存を解除しました');
-        } else {
-          saved.unshift(item);
-          showToast('ニュースを保存しました');
-        }
-        state.settings.savedNews = saved;
+        const list = state.settings.savedNews || [];
+        const exists = list.some(n => n.id === item.id);
+        state.settings.savedNews = exists ? list.filter(n => n.id !== item.id) : [item, ...list];
         saveAll();
         updateNewsBookmarkBtn();
         renderNews();
+        showToast(exists ? '保存を解除しました' : 'ニュースを保存しました');
       });
 
-      // 記録：日付・体重・食事・筋トレ
+      // 記録タブ：日付切替
       document.getElementById('log-prev-day').addEventListener('click', () => {
         state.selectedDate = shiftDate(state.selectedDate, -1);
         renderLogTab();
@@ -2306,19 +2672,22 @@
         renderLogTab();
       });
 
+      // 体重保存
       document.getElementById('save-weight-btn').addEventListener('click', () => {
         const val = parseFloat(document.getElementById('weight-input').value);
         if (isNaN(val) || val < 20 || val > 250) {
           showToast('正しい体重を入力してください');
           return;
         }
-        getLog(state.selectedDate).weight = Math.round(val * 10) / 10;
+        const log = getLog(state.selectedDate);
+        log.weight = Math.round(val * 10) / 10;
         saveAll();
         renderLogTab();
         renderHomeSummary();
-        showToast('体重を記録しました');
+        showToast(`体重 ${log.weight}kg を保存しました`);
       });
 
+      // 食事区分＆追加
       document.querySelectorAll('.meal-type-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.selectedMealType = btn.dataset.mealType;
@@ -2329,7 +2698,6 @@
           });
         });
       });
-
       document.getElementById('add-meal-btn').addEventListener('click', () => {
         const nameEl = document.getElementById('meal-name-input');
         const kcalEl = document.getElementById('meal-kcal-input');
@@ -2338,21 +2706,22 @@
           showToast('食べたものを入力してください');
           return;
         }
-        const kcal = kcalEl.value ? Math.max(0, parseInt(kcalEl.value, 10) || 0) : 0;
-        getLog(state.selectedDate).meals.push({ type: state.selectedMealType, name, kcal });
+        const kcal = parseInt(kcalEl.value, 10) || 0;
+        const log = getLog(state.selectedDate);
+        log.meals.push({ type: state.selectedMealType, name, kcal });
         nameEl.value = '';
         kcalEl.value = '';
         saveAll();
         renderLogTab();
         renderHomeSummary();
-        showToast('食事を追加しました');
+        showToast('食事を記録しました');
       });
 
+      // 筋トレ相談＆ガイド
       document.getElementById('open-workout-consult-btn').addEventListener('click', () => {
         document.getElementById('consult-result-area').classList.add('hidden');
         document.getElementById('workout-consult-modal').classList.remove('hidden');
       });
-
       document.getElementById('generate-workout-btn').addEventListener('click', () => {
         const cond = document.getElementById('consult-condition').value;
         const part = document.getElementById('consult-part').value;
@@ -2360,54 +2729,43 @@
         const equip = document.getElementById('consult-equip').value;
         const count = time <= 5 ? 2 : time <= 15 ? 3 : 4;
 
-        let pool = EXERCISES.filter(e => equip === 'dumbbell' ? true : e.equip === 'none');
-        if (part !== 'full') {
-          const filtered = pool.filter(e => e.part === part);
-          if (filtered.length >= 2) pool = filtered;
-        }
+        let pool = EXERCISES.filter(e => (equip === 'dumbbell' ? true : e.equip === 'none'));
+        if (part !== 'full') pool = pool.filter(e => e.part === part);
         if (cond === 'light') {
           const easy = pool.filter(e => e.level === '入門' || e.level === '初級');
           if (easy.length >= 2) pool = easy;
         }
 
-        const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, count).map(ex => {
-          let reps = ex.reps;
-          if (cond === 'light') reps = reps.replace('3セット', '2セット');
-          if (cond === 'hard') reps = reps.replace('2セット', '3セット');
-          return { exId: ex.id, name: ex.name, reps };
-        });
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        state.consultSuggestions = shuffled.slice(0, count);
 
-        state.consultSuggestions = picked;
-        document.getElementById('consult-result-list').innerHTML = picked.map(p => `
+        document.getElementById('consult-result-list').innerHTML = state.consultSuggestions.map(ex => `
           <div class="t-sub rounded-xl p-3 flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-sm font-extrabold truncate">${escapeHtml(p.name)}</p>
-              <p class="text-xs font-bold" style="color:var(--text-sub);">${escapeHtml(p.reps)}</p>
+              <p class="text-sm font-extrabold">${escapeHtml(ex.name)}</p>
+              <p class="text-xs font-bold" style="color:var(--text-sub);">${escapeHtml(ex.partLabel)} • ${escapeHtml(ex.reps)}</p>
             </div>
-            <button type="button" onclick="openExerciseGuide('${p.exId}')" class="t-btn-secondary px-2.5 py-1.5 rounded-lg text-xs shrink-0">やり方</button>
+            <button type="button" onclick="openExerciseGuide('${ex.id}')" class="t-btn-secondary px-2.5 py-1.5 rounded-lg text-xs shrink-0">やり方</button>
           </div>
         `).join('');
         document.getElementById('consult-result-area').classList.remove('hidden');
       });
-
       document.getElementById('apply-consult-btn').addEventListener('click', () => {
-        if (!state.consultSuggestions.length) return;
         const log = getLog(state.selectedDate);
-        state.consultSuggestions.forEach(p => {
-          log.workouts.push({ exId: p.exId, name: p.name, reps: p.reps, done: false });
+        state.consultSuggestions.forEach(ex => {
+          log.workouts.push({ exId: ex.id, name: ex.name, reps: ex.reps, done: false });
         });
         saveAll();
         renderLogTab();
         renderHomeSummary();
         closeModal('workout-consult-modal');
-        showToast(`${state.consultSuggestions.length}種目を今日に追加しました`);
+        showToast(`${state.consultSuggestions.length}種目を追加しました`);
       });
 
       document.getElementById('open-workout-catalog-btn').addEventListener('click', () => {
         renderWorkoutCatalog();
         document.getElementById('workout-catalog-modal').classList.remove('hidden');
       });
-
       document.getElementById('guide-add-today-btn').addEventListener('click', () => {
         if (state.activeGuideExId) {
           addExerciseToToday(state.activeGuideExId);
@@ -2415,91 +2773,80 @@
         }
       });
 
-      // リスト
+      // リストタブ
       document.querySelectorAll('.list-cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.listCategory = btn.dataset.listCat;
           renderListsTab();
         });
       });
-
       document.getElementById('open-list-add-btn').addEventListener('click', () => openListModal(null));
-
       document.getElementById('save-list-item-btn').addEventListener('click', () => {
+        const cat = state.listCategory;
         const title = document.getElementById('list-input-title').value.trim();
         if (!title) {
           showToast('タイトルを入力してください');
           return;
         }
-        const cat = state.listCategory;
-        const status = document.getElementById('list-input-status').value;
-        const rating = Number(document.getElementById('list-input-rating').value) || 0;
-        const progress = document.getElementById('list-input-progress').value.trim();
-        const memo = document.getElementById('list-input-memo').value.trim();
-
+        const entry = {
+          id: state.editingListId || String(Date.now()),
+          title,
+          status: document.getElementById('list-input-status').value,
+          rating: Number(document.getElementById('list-input-rating').value) || 0,
+          progress: document.getElementById('list-input-progress').value.trim(),
+          memo: document.getElementById('list-input-memo').value.trim()
+        };
+        const arr = state.lists[cat] || [];
         if (state.editingListId) {
-          const item = (state.lists[cat] || []).find(i => i.id === state.editingListId);
-          if (item) Object.assign(item, { title, status, rating, progress, memo });
-          showToast('更新しました');
+          const idx = arr.findIndex(i => i.id === state.editingListId);
+          if (idx >= 0) arr[idx] = entry;
         } else {
-          state.lists[cat].unshift({ id: `item_${Date.now()}`, title, status, rating, progress, memo });
-          showToast('リストに追加しました');
+          arr.unshift(entry);
         }
+        state.lists[cat] = arr;
         saveAll();
         renderListsTab();
         closeModal('list-edit-modal');
+        showToast('リストを保存しました');
       });
 
-      const addShopQuick = () => {
+      // 買い物クイック追加・フィルタ・購入済み削除
+      document.getElementById('shop-quick-add-btn').addEventListener('click', () => {
         const input = document.getElementById('shop-quick-name');
         const name = input.value.trim();
-        if (!name) {
-          showToast('買うものを入力してください');
-          return;
-        }
+        if (!name) return;
         const category = document.getElementById('shop-quick-cat').value;
-        state.lists.shopping.unshift({ id: `shop_${Date.now()}`, name, category, done: false });
+        state.lists.shopping.unshift({ id: String(Date.now()), name, category, done: false });
         input.value = '';
         saveAll();
         renderListsTab();
-        showToast('買い物リストに追加しました');
-      };
-      document.getElementById('shop-quick-add-btn').addEventListener('click', addShopQuick);
-      document.getElementById('shop-quick-name').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); addShopQuick(); }
       });
-
       document.querySelectorAll('.shop-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.shopFilter = btn.dataset.shopFilter;
-          document.querySelectorAll('.shop-filter-btn').forEach(b => {
-            const active = b.dataset.shopFilter === state.shopFilter;
-            b.classList.toggle('t-btn-primary', active);
-            b.classList.toggle('t-btn-secondary', !active);
-          });
           renderListsTab();
         });
       });
-
       document.getElementById('shop-clear-done-btn').addEventListener('click', () => {
-        const cnt = state.lists.shopping.filter(i => i.done).length;
-        if (!cnt) { showToast('購入済みの項目はありません'); return; }
-        showConfirm(`購入済みの ${cnt}件 を削除しますか？`, () => {
-          state.lists.shopping = state.lists.shopping.filter(i => !i.done);
-          saveAll();
-          renderListsTab();
-          showToast('購入済みを削除しました');
-        });
+        const before = state.lists.shopping.length;
+        state.lists.shopping = state.lists.shopping.filter(i => !i.done);
+        if (state.lists.shopping.length === before) {
+          showToast('購入済みの項目はありません');
+          return;
+        }
+        saveAll();
+        renderListsTab();
+        showToast('購入済みを削除しました');
       });
 
-      // 日記
+      // 日記タブ
       document.querySelectorAll('.mood-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.selectedMood = btn.dataset.mood;
-          updateMoodUI();
+          updateMoodButtons();
         });
       });
-      document.getElementById('diary-cancel-edit').addEventListener('click', resetDiaryEditor);
+      document.getElementById('diary-cancel-edit').addEventListener('click', resetDiaryForm);
       document.getElementById('save-diary-btn').addEventListener('click', () => {
         const title = document.getElementById('diary-title-input').value.trim();
         const body = document.getElementById('diary-body-input').value.trim();
@@ -2508,25 +2855,42 @@
           return;
         }
         if (state.editingDiaryId) {
-          const t = state.diaries.find(d => d.id === state.editingDiaryId);
-          if (t) Object.assign(t, { mood: state.selectedMood, title: title || '今日の日記', body });
+          const target = state.diaries.find(d => d.id === state.editingDiaryId);
+          if (target) {
+            target.mood = state.selectedMood;
+            target.title = title;
+            target.body = body;
+          }
           showToast('日記を更新しました');
         } else {
+          const info = formatDateJa(getTodayStr());
           state.diaries.unshift({
-            id: `diary_${Date.now()}`,
-            date: getTodayStr().replace(/-/g, '/'),
+            id: String(Date.now()),
+            dateLabel: info.text,
             mood: state.selectedMood,
-            title: title || '今日の日記',
+            title,
             body
           });
           showToast('日記を保存しました');
         }
         saveAll();
-        resetDiaryEditor();
-        renderDiaryList();
+        resetDiaryForm();
+        renderDiaryTab();
       });
 
-      // 画面リサイズ時に体重グラフ再描画
+      // 確認モーダル
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+        confirmCallback = null;
+        closeModal('confirm-modal');
+      });
+      document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+        const fn = confirmCallback;
+        confirmCallback = null;
+        closeModal('confirm-modal');
+        if (fn) fn();
+      });
+
+      // リサイズ時に体重グラフ再描画
       window.addEventListener('resize', () => {
         if (state.activeTab === 'log') drawWeightChart();
       });
@@ -2535,22 +2899,16 @@
     // 起動処理
     window.onload = function() {
       loadAll();
-      populateSelects();
       generatePwaIcon();
       applyTheme(state.settings.theme);
-
-      document.getElementById('city-select').value = state.settings.city || 'kanazawa';
-      document.getElementById('zodiac-select').value = String(state.settings.zodiac ?? 0);
-
+      populateSelects();
       renderHeader();
       renderFortune();
       renderHomeSummary();
       renderLogTab();
       renderListsTab();
-      updateMoodUI();
-      renderDiaryList();
+      renderDiaryTab();
       bindEvents();
-
       fetchWeather();
       fetchNews('top');
     };
