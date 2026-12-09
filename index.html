@@ -430,15 +430,15 @@
           </button>
           <button type="button" onclick="switchTab('log')" class="t-sub rounded-xl p-3 text-left">
             <p class="text-xs font-bold" style="color:var(--c-orange);">🍽️ 食事</p>
-            <p id="sum-meals" class="text-xl font-extrabold mt-0.5">0 件</p>
+            <p id="sum-meals" class="text-xl font-extrabold mt-0.5">0 kcal</p>
           </button>
           <button type="button" onclick="switchTab('log')" class="t-sub rounded-xl p-3 text-left">
             <p class="text-xs font-bold" style="color:var(--c-orange);">🚶 運動・筋トレ</p>
             <p id="sum-workout" class="text-xl font-extrabold mt-0.5">0 分 • 0/4</p>
           </button>
           <button type="button" onclick="switchTab('log')" class="t-sub rounded-xl p-3 text-left">
-            <p class="text-xs font-bold" style="color:var(--c-orange);">🍺 お酒・禁酒</p>
-            <p id="sum-alcohol" class="text-xl font-extrabold mt-0.5">禁酒 0日</p>
+            <p class="text-xs font-bold" style="color:var(--c-orange);">🍺 お酒</p>
+            <p id="sum-alcohol" class="text-xl font-extrabold mt-0.5">記録なし</p>
           </button>
         </div>
       </div>
@@ -589,38 +589,27 @@
         <div id="workout-list" class="space-y-2.5"></div>
       </div>
 
-      <!-- ⑤ アルコール・禁酒カード -->
+      <!-- ⑤ アルコールカード -->
       <div class="t-card card-magenta p-4 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="text-xl">🚫</span>
-            <h2 class="text-lg font-extrabold">お酒・禁酒記録</h2>
+            <span class="text-xl">🍺</span>
+            <h2 class="text-lg font-extrabold">お酒</h2>
           </div>
-          <span id="sobriety-streak-badge" class="px-3 py-1 rounded-full text-xs font-extrabold" style="background:rgba(236,72,153,0.18); color:var(--c-magenta);">禁酒継続 0日</span>
+          <span id="alcohol-day-count" class="text-sm font-extrabold" style="color:var(--c-magenta);">0 件</span>
         </div>
 
-        <div class="t-sub rounded-xl p-3 flex items-center justify-between gap-2">
-          <div>
-            <p id="alcohol-day-status" class="text-sm font-extrabold">今日のステータス：未記録</p>
-            <p id="alcohol-day-detail" class="text-xs font-bold mt-0.5" style="color:var(--text-sub);">禁酒を続けて健康＆スッキリ習慣を応援！</p>
-          </div>
-          <button id="mark-sobriety-btn" type="button" class="t-btn-primary px-3.5 py-2 rounded-xl text-xs shrink-0">禁酒達成 ✓</button>
-        </div>
-
-        <div class="space-y-2">
-          <p class="text-xs font-bold" style="color:var(--text-sub);">飲酒してしまった場合はこちらから記録</p>
-          <div class="flex items-stretch gap-2">
-            <select id="alcohol-drink-type" class="t-input rounded-xl px-3 py-2.5 text-sm shrink-0">
-              <option value="ビール">ビール</option>
-              <option value="ハイボール">ハイボール</option>
-              <option value="チューハイ・サワー">チューハイ</option>
-              <option value="日本酒">日本酒</option>
-              <option value="ワイン">ワイン</option>
-              <option value="焼酎・ウイスキー">焼酎/ウイスキー</option>
-            </select>
-            <input id="alcohol-amount-input" type="text" placeholder="量（例: 350ml、2杯）" class="t-input flex-1 min-w-0 rounded-xl px-3 py-2.5 text-sm" />
-            <button id="add-alcohol-btn" type="button" class="t-btn-secondary px-4 rounded-xl text-sm shrink-0">記録</button>
-          </div>
+        <div class="flex items-stretch gap-2">
+          <select id="alcohol-drink-type" class="t-input rounded-xl px-3 py-2.5 text-sm shrink-0">
+            <option value="ビール">ビール</option>
+            <option value="ハイボール">ハイボール</option>
+            <option value="チューハイ・サワー">チューハイ</option>
+            <option value="日本酒">日本酒</option>
+            <option value="ワイン">ワイン</option>
+            <option value="焼酎・ウイスキー">焼酎/ウイスキー</option>
+          </select>
+          <input id="alcohol-amount-input" type="text" placeholder="量（例: 350ml、2杯）" class="t-input flex-1 min-w-0 rounded-xl px-3 py-2.5 text-sm" />
+          <button id="add-alcohol-btn" type="button" class="t-btn-primary px-4 rounded-xl text-sm shrink-0">記録</button>
         </div>
 
         <div id="alcohol-list" class="space-y-2"></div>
@@ -1747,44 +1736,16 @@
     // =========================================================
     // 6. ホーム画面「今日の記録サマリー」
     // =========================================================
-    function calcSobrietyStreak() {
-      let streak = 0;
-      let cursor = getTodayStr();
-      const todayLog = getLog(cursor);
-      if (todayLog.alcohol && todayLog.alcohol.length > 0) return 0;
-
-      for (let i = 0; i < 365; i++) {
-        const log = state.dailyLogs[cursor];
-        const hasDrink = Array.isArray(log?.alcohol) && log.alcohol.length > 0;
-        if (hasDrink) break;
-        const hasAnyData = log && (
-          log.sobrietyMark ||
-          log.weight !== null ||
-          (log.water || 0) > 0 ||
-          (log.meals && log.meals.length > 0) ||
-          (log.exercises && log.exercises.length > 0) ||
-          (log.workouts && log.workouts.some(w => w.done))
-        );
-        if (i === 0 || hasAnyData) {
-          streak++;
-        } else if (i > 1) {
-          break;
-        }
-        cursor = shiftDate(cursor, -1);
-      }
-      return streak;
-    }
-
     function renderHomeSummary() {
       const log = getLog(getTodayStr());
       document.getElementById('sum-water').textContent = `${log.water || 0} ml`;
-      document.getElementById('sum-meals').textContent = `${log.meals.length} 件`;
+      const totalKcal = (log.meals || []).reduce((s, m) => s + (Number(m.kcal) || 0), 0);
+      document.getElementById('sum-meals').textContent = `${totalKcal} kcal`;
       const totalMins = (log.exercises || []).reduce((s, ex) => s + (Number(ex.mins) || 0), 0);
       const doneW = log.workouts.filter(w => w.done).length;
       document.getElementById('sum-workout').textContent = `${totalMins}分 • ${doneW}/${log.workouts.length}`;
-      const streak = calcSobrietyStreak();
-      const hasDrinkToday = (log.alcohol || []).length > 0;
-      document.getElementById('sum-alcohol').textContent = hasDrinkToday ? '飲酒記録あり' : `禁酒 ${streak}日`;
+      const alcCount = (log.alcohol || []).length;
+      document.getElementById('sum-alcohol').textContent = alcCount > 0 ? `${alcCount} 件` : '記録なし';
     }
 
     // =========================================================
@@ -2214,26 +2175,13 @@
         `).join('');
       }
 
-      // ⑤ アルコール・禁酒記録
-      const streak = calcSobrietyStreak();
-      const hasDrink = log.alcohol.length > 0;
-      document.getElementById('sobriety-streak-badge').textContent = hasDrink ? '飲酒記録あり' : `禁酒継続 ${streak}日`;
-      const statusEl = document.getElementById('alcohol-day-status');
-      const detailEl = document.getElementById('alcohol-day-detail');
-      if (hasDrink) {
-        statusEl.textContent = 'この日のステータス：飲酒記録あり';
-        detailEl.textContent = 'また明日から禁酒リセット＆リスタートしていきましょう！';
-      } else if (log.sobrietyMark) {
-        statusEl.textContent = 'この日のステータス：禁酒達成 ✓';
-        detailEl.textContent = `素晴らしいです！現在 ${streak} 日連続で禁酒をキープ中。`;
-      } else {
-        statusEl.textContent = 'この日のステータス：ノンアルコール継続中';
-        detailEl.textContent = '「禁酒達成 ✓」を押すとこの日の禁酒スタンプを記録できます。';
-      }
+      // ⑤ アルコール記録
+      const alcCount = log.alcohol.length;
+      document.getElementById('alcohol-day-count').textContent = `${alcCount} 件`;
 
       const alcEl = document.getElementById('alcohol-list');
       if (!log.alcohol.length) {
-        alcEl.innerHTML = '';
+        alcEl.innerHTML = `<p class="text-sm font-bold text-center py-2" style="color:var(--text-muted);">まだお酒の記録はありません</p>`;
       } else {
         alcEl.innerHTML = log.alcohol.map((a, idx) => `
           <div class="t-sub rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
@@ -2968,22 +2916,13 @@
         showToast(`${name} ${mins}分 を記録しました`);
       });
 
-      // アルコール・禁酒記録
-      document.getElementById('mark-sobriety-btn').addEventListener('click', () => {
-        const log = getLog(state.selectedDate);
-        log.sobrietyMark = true;
-        saveAll();
-        renderLogTab();
-        renderHomeSummary();
-        showToast('禁酒達成を記録しました！ナイス継続！');
-      });
+      // アルコール記録
       document.getElementById('add-alcohol-btn').addEventListener('click', () => {
         const drink = document.getElementById('alcohol-drink-type').value;
         const amountEl = document.getElementById('alcohol-amount-input');
         const amount = amountEl.value.trim();
         const log = getLog(state.selectedDate);
         log.alcohol.push({ drink, amount });
-        log.sobrietyMark = false;
         amountEl.value = '';
         saveAll();
         renderLogTab();
