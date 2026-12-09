@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="DLOG" />
   <meta name="theme-color" content="#0F141B" />
   <title>DLOG - 毎日をととのえるライフログ</title>
@@ -103,6 +103,7 @@
 
     html {
       font-size: 16.5px;
+      background-color: var(--bg-app);
     }
 
     body {
@@ -116,6 +117,18 @@
       overflow-x: hidden;
       padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* iOS Webアプリモード時のステータスバー裏カバー帯 */
+    .status-bar-cover {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(env(safe-area-inset-top, 0px) + 6px);
+      background-color: var(--nav-bg);
+      z-index: 40;
+      pointer-events: none;
     }
 
     /* カード＆サーフェス */
@@ -190,19 +203,13 @@
     .app-header {
       background-color: var(--nav-bg);
       border-bottom: 2.5px solid var(--tab-accent);
-      padding-top: max(12px, env(safe-area-inset-top, 0px));
+      padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
     }
 
     .bottom-nav {
       background-color: var(--nav-bg);
       border-top: 1.5px solid var(--border-main);
       padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
-    }
-
-    .bottom-nav {
-      background-color: var(--nav-bg);
-      border-top: 1.5px solid var(--border-main);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     .nav-btn {
@@ -231,11 +238,12 @@
     /* モーダル */
     .modal-overlay {
       background-color: var(--modal-backdrop);
-      backdrop-filter: blur(4px);
     }
   </style>
 </head>
 <body>
+  <div class="status-bar-cover" aria-hidden="true"></div>
+
   <!-- =========================================================
        ヘッダー（B-1ロゴ＋日付＋テーマ切替＋設定）
        ========================================================= -->
