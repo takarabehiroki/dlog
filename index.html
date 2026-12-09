@@ -190,7 +190,13 @@
     .app-header {
       background-color: var(--nav-bg);
       border-bottom: 2.5px solid var(--tab-accent);
-      padding-top: env(safe-area-inset-top, 0px);
+      padding-top: max(12px, env(safe-area-inset-top, 0px));
+    }
+
+    .bottom-nav {
+      background-color: var(--nav-bg);
+      border-top: 1.5px solid var(--border-main);
+      padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
     }
 
     .bottom-nav {
