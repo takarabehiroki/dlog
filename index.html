@@ -185,7 +185,6 @@
     }
     .t-btn-primary:active { transform: scale(0.97); }
 
-    /* Extra Bold(800)を抑え、見やすいBold(700)に統一 */
     .font-extrabold {
       font-weight: 700 !important;
     }
@@ -231,13 +230,29 @@
       background-color: var(--tab-accent);
     }
 
-    /* スクロールバー非表示（横スクロールチップ用） */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* モーダル */
     .modal-overlay {
       background-color: var(--modal-backdrop);
+    }
+
+    /* ヘッダーキャラのまばたき＆タブ切り替えアニメーション */
+    @keyframes mascotBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95%, 97% { transform: scaleY(0.08); }
+    }
+    @keyframes mascotHop {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-4px) scale(1.06, 0.94); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    .mascot-eyes {
+      transform-origin: 60.5px 43px;
+      animation: mascotBlink 4.2s infinite;
+    }
+    .mascot-hop {
+      animation: mascotHop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
   </style>
 </head>
@@ -249,15 +264,16 @@
        ========================================================= -->
   <header class="app-header sticky top-0 z-30">
     <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <!-- 左側：B-1「D」キャラロゴ＆日付 -->
       <button type="button" onclick="switchTab('home')" class="flex items-center gap-3 text-left min-w-0 active:opacity-80 transition">
-        <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-md border border-white/15" style="background-color:#0F172A;">
+        <div id="header-logo-badge" class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-md border border-white/15" style="background-color:#0F172A;">
           <svg viewBox="0 0 100 100" class="w-9 h-9" aria-hidden="true">
-            <path d="M22 16 L48 16 C73 16 83 31 83 50 C83 69 73 84 48 84 L22 84 Z" fill="#F97316"/>
-            <circle cx="52" cy="43" r="7.5" fill="#FFFFFF"/>
-            <circle cx="54" cy="43" r="4" fill="#0F172A"/>
-            <circle cx="69" cy="43" r="7.5" fill="#FFFFFF"/>
-            <circle cx="71" cy="43" r="4" fill="#0F172A"/>
+            <path id="header-logo-body" d="M22 16 L48 16 C73 16 83 31 83 50 C83 69 73 84 48 84 L22 84 Z" fill="var(--tab-accent)" style="transition: fill 0.25s ease;"/>
+            <g class="mascot-eyes">
+              <circle cx="52" cy="43" r="7.5" fill="#FFFFFF"/>
+              <circle id="header-pupil-l" cx="54" cy="43" r="4" fill="#0F172A" style="transition: cx 0.25s ease, cy 0.25s ease;"/>
+              <circle cx="69" cy="43" r="7.5" fill="#FFFFFF"/>
+              <circle id="header-pupil-r" cx="71" cy="43" r="4" fill="#0F172A" style="transition: cx 0.25s ease, cy 0.25s ease;"/>
+            </g>
           </svg>
         </div>
         <div class="min-w-0">
@@ -266,7 +282,6 @@
         </div>
       </button>
 
-      <!-- 右側：テーマ切替＆設定 -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="theme-toggle-btn" type="button" aria-label="テーマ切替" class="t-btn-secondary w-11 h-11 rounded-xl flex items-center justify-center">
           <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -309,7 +324,6 @@
           </div>
         </div>
 
-        <!-- 現在の気温＆天気 -->
         <div class="t-sub rounded-2xl p-4 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <span id="weather-now-icon" class="text-5xl leading-none">⛅</span>
@@ -323,7 +337,6 @@
           </div>
         </div>
 
-        <!-- 今日・明日の2日分 -->
         <div id="weather-days-grid" class="grid grid-cols-2 gap-3">
           <div class="t-sub rounded-xl p-3 text-center">
             <p class="text-sm font-bold" style="color:var(--text-sub);">今日</p>
@@ -412,10 +425,6 @@
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="switchTab('log')" class="t-sub rounded-xl p-3 text-left">
-            <p class="text-xs font-bold" style="color:var(--c-orange);">⚖️ 体重</p>
-            <p id="sum-weight" class="text-xl font-extrabold mt-0.5">-- kg</p>
-          </button>
-          <button type="button" onclick="switchTab('log')" class="t-sub rounded-xl p-3 text-left">
             <p class="text-xs font-bold" style="color:var(--c-orange);">💧 水分</p>
             <p id="sum-water" class="text-xl font-extrabold mt-0.5">0 ml</p>
           </button>
@@ -424,8 +433,12 @@
             <p id="sum-meals" class="text-xl font-extrabold mt-0.5">0 件</p>
           </button>
           <button type="button" onclick="switchTab('log')" class="t-sub rounded-xl p-3 text-left">
-            <p class="text-xs font-bold" style="color:var(--c-orange);">💪 筋トレ</p>
-            <p id="sum-workout" class="text-xl font-extrabold mt-0.5">0 / 0</p>
+            <p class="text-xs font-bold" style="color:var(--c-orange);">🚶 運動・筋トレ</p>
+            <p id="sum-workout" class="text-xl font-extrabold mt-0.5">0 分 • 0/4</p>
+          </button>
+          <button type="button" onclick="switchTab('log')" class="t-sub rounded-xl p-3 text-left">
+            <p class="text-xs font-bold" style="color:var(--c-orange);">🍺 お酒・禁酒</p>
+            <p id="sum-alcohol" class="text-xl font-extrabold mt-0.5">禁酒 0日</p>
           </button>
         </div>
       </div>
@@ -436,36 +449,31 @@
       <div class="flex items-center justify-between gap-2">
         <div>
           <h2 class="text-xl font-extrabold">最新ニュース</h2>
-          <p id="news-updated-at" class="text-sm font-bold mt-0.5" style="color:var(--text-sub);">NHKニュース</p>
+          <p id="news-updated-at" class="text-xs font-bold" style="color:var(--text-muted);">読み込み待機中</p>
         </div>
-        <button id="news-refresh-btn" type="button" class="t-btn-secondary w-11 h-11 rounded-xl flex items-center justify-center" aria-label="ニュースを更新">
-          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-            <path d="M21 3v6h-6"/>
-          </svg>
+        <button id="news-refresh-btn" type="button" class="t-btn-secondary px-3.5 py-2 rounded-xl text-sm flex items-center gap-1.5">
+          <span>🔄</span>
+          <span>更新</span>
         </button>
       </div>
 
-      <!-- カテゴリチップ -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button type="button" data-cat="top" class="news-cat-btn t-btn-primary px-4 py-2 rounded-xl text-sm shrink-0">主要</button>
-        <button type="button" data-cat="domestic" class="news-cat-btn t-btn-secondary px-4 py-2 rounded-xl text-sm shrink-0">国内</button>
-        <button type="button" data-cat="world" class="news-cat-btn t-btn-secondary px-4 py-2 rounded-xl text-sm shrink-0">国際</button>
-        <button type="button" data-cat="business" class="news-cat-btn t-btn-secondary px-4 py-2 rounded-xl text-sm shrink-0">経済</button>
-        <button type="button" data-cat="entertainment" class="news-cat-btn t-btn-secondary px-4 py-2 rounded-xl text-sm shrink-0">エンタメ</button>
-        <button type="button" data-cat="sports" class="news-cat-btn t-btn-secondary px-4 py-2 rounded-xl text-sm shrink-0">スポーツ</button>
-        <button type="button" data-cat="it" class="news-cat-btn t-btn-secondary px-4 py-2 rounded-xl text-sm shrink-0">IT</button>
-        <button type="button" data-cat="science" class="news-cat-btn t-btn-secondary px-4 py-2 rounded-xl text-sm shrink-0">科学</button>
-        <button type="button" data-cat="saved" class="news-cat-btn t-btn-secondary px-4 py-2 rounded-xl text-sm shrink-0">★ 保存済み</button>
+        <button type="button" data-cat="top" class="news-cat-btn t-btn-primary px-3.5 py-2 rounded-xl text-sm shrink-0">主要</button>
+        <button type="button" data-cat="domestic" class="news-cat-btn t-btn-secondary px-3.5 py-2 rounded-xl text-sm shrink-0">国内</button>
+        <button type="button" data-cat="world" class="news-cat-btn t-btn-secondary px-3.5 py-2 rounded-xl text-sm shrink-0">国際</button>
+        <button type="button" data-cat="business" class="news-cat-btn t-btn-secondary px-3.5 py-2 rounded-xl text-sm shrink-0">経済</button>
+        <button type="button" data-cat="entertainment" class="news-cat-btn t-btn-secondary px-3.5 py-2 rounded-xl text-sm shrink-0">エンタメ</button>
+        <button type="button" data-cat="sports" class="news-cat-btn t-btn-secondary px-3.5 py-2 rounded-xl text-sm shrink-0">スポーツ</button>
+        <button type="button" data-cat="it" class="news-cat-btn t-btn-secondary px-3.5 py-2 rounded-xl text-sm shrink-0">IT</button>
+        <button type="button" data-cat="science" class="news-cat-btn t-btn-secondary px-3.5 py-2 rounded-xl text-sm shrink-0">科学</button>
+        <button type="button" data-cat="saved" class="news-cat-btn t-btn-secondary px-3.5 py-2 rounded-xl text-sm shrink-0">★ 保存済み</button>
       </div>
 
-      <!-- ニュース一覧 -->
-      <div id="news-list" class="space-y-3.5"></div>
+      <div id="news-list" class="space-y-3"></div>
     </section>
 
-    <!-- ==================== 3. 記録タブ（体重→水分→食事→筋トレ） ==================== -->
+    <!-- ==================== 3. 記録タブ（水分→食事→運動→筋トレ→アルコール→体重） ==================== -->
     <section id="tab-log" class="tab-panel hidden space-y-5">
-      <!-- 日付切り替えバー -->
       <div class="t-card card-magenta p-3 flex items-center justify-between gap-2">
         <button id="log-prev-day" type="button" class="t-btn-secondary w-11 h-11 rounded-xl flex items-center justify-center text-lg">◀</button>
         <div class="text-center">
@@ -475,7 +483,150 @@
         <button id="log-next-day" type="button" class="t-btn-secondary w-11 h-11 rounded-xl flex items-center justify-center text-lg">▶</button>
       </div>
 
-      <!-- ① 体重カード -->
+      <!-- ① 水分カード -->
+      <div class="t-card card-magenta p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">💧</span>
+            <h2 class="text-lg font-extrabold">水分</h2>
+          </div>
+          <p id="water-progress-text" class="text-base font-extrabold" style="color:var(--c-magenta);">0 / 2000 ml</p>
+        </div>
+
+        <div class="w-full h-4 rounded-full overflow-hidden t-sub">
+          <div id="water-bar" class="h-full rounded-full transition-all duration-300" style="width:0%; background-color:var(--c-magenta);"></div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" onclick="addWater(100)" class="t-btn-secondary py-2.5 rounded-xl text-sm">+100</button>
+          <button type="button" onclick="addWater(200)" class="t-btn-secondary py-2.5 rounded-xl text-sm">+200</button>
+          <button type="button" onclick="addWater(350)" class="t-btn-secondary py-2.5 rounded-xl text-sm">+350</button>
+          <button type="button" onclick="addWater(500)" class="t-btn-secondary py-2.5 rounded-xl text-sm">+500</button>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <button type="button" onclick="addWater(-100)" class="text-sm font-bold px-3 py-1.5 rounded-lg t-btn-secondary">-100ml</button>
+          <button type="button" onclick="resetWaterToday()" class="text-sm font-bold px-3 py-1.5 rounded-lg" style="color:var(--text-muted);">リセット</button>
+        </div>
+      </div>
+
+      <!-- ② 食事カード（自動カロリー推定つき） -->
+      <div class="t-card card-magenta p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🍽️</span>
+            <h2 class="text-lg font-extrabold">食事</h2>
+          </div>
+          <span id="meal-total-kcal" class="text-sm font-extrabold" style="color:var(--c-magenta);">合計 0 kcal</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" data-meal-type="朝食" class="meal-type-btn t-btn-primary py-2 rounded-xl text-sm">朝食</button>
+          <button type="button" data-meal-type="昼食" class="meal-type-btn t-btn-secondary py-2 rounded-xl text-sm">昼食</button>
+          <button type="button" data-meal-type="夕食" class="meal-type-btn t-btn-secondary py-2 rounded-xl text-sm">夕食</button>
+          <button type="button" data-meal-type="間食" class="meal-type-btn t-btn-secondary py-2 rounded-xl text-sm">間食</button>
+        </div>
+
+        <div class="space-y-2">
+          <input id="meal-name-input" type="text" placeholder="食べたものを入力（例: 鮭おにぎり、カレー、ラーメン）" class="t-input w-full rounded-xl px-3.5 py-2.5" />
+          <div class="flex items-center justify-between gap-2 px-1">
+            <span id="meal-auto-kcal-hint" class="text-xs font-bold" style="color:var(--c-magenta);">料理名を入れると目安kcalを自動計算します</span>
+            <button id="meal-recalc-btn" type="button" class="text-xs font-extrabold underline shrink-0" style="color:var(--c-magenta);">目安を再計算</button>
+          </div>
+          <div class="flex items-stretch gap-2">
+            <input id="meal-kcal-input" type="number" min="0" placeholder="目安kcal" class="t-input flex-1 min-w-0 rounded-xl px-3.5 py-2.5" />
+            <button id="add-meal-btn" type="button" class="t-btn-primary px-5 rounded-xl text-base shrink-0">追加</button>
+          </div>
+        </div>
+
+        <div id="meal-list" class="space-y-2"></div>
+      </div>
+
+      <!-- ③ 運動カード（ウォーキングなど分数で記録） -->
+      <div class="t-card card-magenta p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🚶</span>
+            <h2 class="text-lg font-extrabold">運動（ウォーキング・有酸素など）</h2>
+          </div>
+          <span id="exercise-total-mins" class="text-sm font-extrabold" style="color:var(--c-magenta);">合計 0 分</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" onclick="quickAddExercise('ウォーキング', 15)" class="t-btn-secondary py-2 rounded-xl text-xs">散歩 15分</button>
+          <button type="button" onclick="quickAddExercise('ウォーキング', 30)" class="t-btn-secondary py-2 rounded-xl text-xs">散歩 30分</button>
+          <button type="button" onclick="quickAddExercise('ストレッチ', 10)" class="t-btn-secondary py-2 rounded-xl text-xs">ストレッチ 10分</button>
+          <button type="button" onclick="quickAddExercise('ジョギング', 20)" class="t-btn-secondary py-2 rounded-xl text-xs">ジョグ 20分</button>
+        </div>
+
+        <div class="space-y-2">
+          <input id="exercise-name-input" type="text" placeholder="運動内容（例: ウォーキング、サイクリング、ヨガ）" class="t-input w-full rounded-xl px-3.5 py-2.5" />
+          <div class="flex items-stretch gap-2">
+            <input id="exercise-mins-input" type="number" min="1" max="600" placeholder="時間（分）" class="t-input flex-1 min-w-0 rounded-xl px-3.5 py-2.5" />
+            <span class="flex items-center text-sm font-extrabold px-1" style="color:var(--text-sub);">分</span>
+            <button id="add-exercise-btn" type="button" class="t-btn-primary px-5 rounded-xl text-base shrink-0">追加</button>
+          </div>
+        </div>
+
+        <div id="exercise-list" class="space-y-2"></div>
+      </div>
+
+      <!-- ④ 筋トレカード（定番4種目ルーティン） -->
+      <div class="t-card card-magenta p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">💪</span>
+            <h2 class="text-lg font-extrabold">筋トレ（定番4種目）</h2>
+          </div>
+          <span id="workout-progress-badge" class="text-sm font-extrabold" style="color:var(--c-magenta);">0 / 4 完了</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="load-core4-btn" type="button" class="t-btn-primary py-3 px-3 rounded-xl text-sm">⚡ 定番4種目をセット</button>
+          <button id="open-workout-catalog-btn" type="button" class="t-btn-secondary py-3 px-3 rounded-xl text-sm">📖 全18種目ガイド</button>
+        </div>
+
+        <div id="workout-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- ⑤ アルコール・禁酒カード -->
+      <div class="t-card card-magenta p-4 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🚫</span>
+            <h2 class="text-lg font-extrabold">お酒・禁酒記録</h2>
+          </div>
+          <span id="sobriety-streak-badge" class="px-3 py-1 rounded-full text-xs font-extrabold" style="background:rgba(236,72,153,0.18); color:var(--c-magenta);">禁酒継続 0日</span>
+        </div>
+
+        <div class="t-sub rounded-xl p-3 flex items-center justify-between gap-2">
+          <div>
+            <p id="alcohol-day-status" class="text-sm font-extrabold">今日のステータス：未記録</p>
+            <p id="alcohol-day-detail" class="text-xs font-bold mt-0.5" style="color:var(--text-sub);">禁酒を続けて健康＆スッキリ習慣を応援！</p>
+          </div>
+          <button id="mark-sobriety-btn" type="button" class="t-btn-primary px-3.5 py-2 rounded-xl text-xs shrink-0">禁酒達成 ✓</button>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs font-bold" style="color:var(--text-sub);">飲酒してしまった場合はこちらから記録</p>
+          <div class="flex items-stretch gap-2">
+            <select id="alcohol-drink-type" class="t-input rounded-xl px-3 py-2.5 text-sm shrink-0">
+              <option value="ビール">ビール</option>
+              <option value="ハイボール">ハイボール</option>
+              <option value="チューハイ・サワー">チューハイ</option>
+              <option value="日本酒">日本酒</option>
+              <option value="ワイン">ワイン</option>
+              <option value="焼酎・ウイスキー">焼酎/ウイスキー</option>
+            </select>
+            <input id="alcohol-amount-input" type="text" placeholder="量（例: 350ml、2杯）" class="t-input flex-1 min-w-0 rounded-xl px-3 py-2.5 text-sm" />
+            <button id="add-alcohol-btn" type="button" class="t-btn-secondary px-4 rounded-xl text-sm shrink-0">記録</button>
+          </div>
+        </div>
+
+        <div id="alcohol-list" class="space-y-2"></div>
+      </div>
+
+      <!-- ⑥ 体重カード（一番下に配置） -->
       <div class="t-card card-magenta p-4 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -491,90 +642,12 @@
           <button id="save-weight-btn" type="button" class="t-btn-primary px-5 rounded-xl text-base shrink-0">保存</button>
         </div>
 
-        <!-- 体重推移グラフ（直近14件） -->
         <div class="t-sub rounded-xl p-3">
           <p class="text-xs font-bold mb-2" style="color:var(--text-sub);">直近の推移グラフ（最大14件）</p>
           <div id="weight-chart-wrap" class="w-full h-44 relative">
             <canvas id="weight-chart" class="w-full h-full block"></canvas>
           </div>
         </div>
-      </div>
-
-      <!-- ② 水分カード -->
-      <div class="t-card card-magenta p-4 space-y-4">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="text-xl">💧</span>
-            <h2 class="text-lg font-extrabold">水分</h2>
-          </div>
-          <p id="water-progress-text" class="text-base font-extrabold" style="color:var(--c-magenta);">0 / 2000 ml</p>
-        </div>
-
-        <!-- プログレスバー -->
-        <div class="w-full h-4 rounded-full overflow-hidden t-sub">
-          <div id="water-bar" class="h-full rounded-full transition-all duration-300" style="width:0%; background-color:var(--c-magenta);"></div>
-        </div>
-
-        <!-- ワンタップ追加ボタン -->
-        <div class="grid grid-cols-4 gap-2">
-          <button type="button" onclick="addWater(100)" class="t-btn-secondary py-2.5 rounded-xl text-sm">+100</button>
-          <button type="button" onclick="addWater(200)" class="t-btn-secondary py-2.5 rounded-xl text-sm">+200</button>
-          <button type="button" onclick="addWater(350)" class="t-btn-secondary py-2.5 rounded-xl text-sm">+350</button>
-          <button type="button" onclick="addWater(500)" class="t-btn-secondary py-2.5 rounded-xl text-sm">+500</button>
-        </div>
-
-        <div class="flex items-center justify-between pt-1">
-          <button type="button" onclick="addWater(-100)" class="text-sm font-bold px-3 py-1.5 rounded-lg t-btn-secondary">-100ml</button>
-          <button type="button" onclick="resetWaterToday()" class="text-sm font-bold px-3 py-1.5 rounded-lg" style="color:var(--text-muted);">リセット</button>
-        </div>
-      </div>
-
-      <!-- ③ 食事カード -->
-      <div class="t-card card-magenta p-4 space-y-3.5">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="text-xl">🍽️</span>
-            <h2 class="text-lg font-extrabold">食事</h2>
-          </div>
-          <span id="meal-total-kcal" class="text-sm font-extrabold" style="color:var(--c-magenta);">合計 0 kcal</span>
-        </div>
-
-        <!-- 区分ボタン -->
-        <div class="grid grid-cols-4 gap-2">
-          <button type="button" data-meal-type="朝食" class="meal-type-btn t-btn-primary py-2 rounded-xl text-sm">朝食</button>
-          <button type="button" data-meal-type="昼食" class="meal-type-btn t-btn-secondary py-2 rounded-xl text-sm">昼食</button>
-          <button type="button" data-meal-type="夕食" class="meal-type-btn t-btn-secondary py-2 rounded-xl text-sm">夕食</button>
-          <button type="button" data-meal-type="間食" class="meal-type-btn t-btn-secondary py-2 rounded-xl text-sm">間食</button>
-        </div>
-
-        <!-- 入力エリア（2段で崩れない構成） -->
-        <div class="space-y-2">
-          <input id="meal-name-input" type="text" placeholder="食べたものを入力（例: 鮭おにぎり）" class="t-input w-full rounded-xl px-3.5 py-2.5" />
-          <div class="flex items-stretch gap-2">
-            <input id="meal-kcal-input" type="number" min="0" placeholder="kcal（任意）" class="t-input flex-1 min-w-0 rounded-xl px-3.5 py-2.5" />
-            <button id="add-meal-btn" type="button" class="t-btn-primary px-5 rounded-xl text-base shrink-0">追加</button>
-          </div>
-        </div>
-
-        <div id="meal-list" class="space-y-2"></div>
-      </div>
-
-      <!-- ④ 筋トレカード -->
-      <div class="t-card card-magenta p-4 space-y-3.5">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="text-xl">💪</span>
-            <h2 class="text-lg font-extrabold">筋トレ</h2>
-          </div>
-          <span id="workout-progress-badge" class="text-sm font-extrabold" style="color:var(--c-magenta);">0 / 0 完了</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button id="open-workout-consult-btn" type="button" class="t-btn-primary py-3 px-3 rounded-xl text-sm">🤖 メニューを相談</button>
-          <button id="open-workout-catalog-btn" type="button" class="t-btn-secondary py-3 px-3 rounded-xl text-sm">📖 種目ガイドから選ぶ</button>
-        </div>
-
-        <div id="workout-list" class="space-y-2.5"></div>
       </div>
     </section>
 
@@ -585,7 +658,6 @@
         <button id="open-list-add-btn" type="button" class="t-btn-primary px-4 py-2 rounded-xl text-sm">＋ 追加する</button>
       </div>
 
-      <!-- 4カテゴリ切替 -->
       <div class="grid grid-cols-4 gap-2">
         <button type="button" data-list-cat="books" class="list-cat-btn py-2.5 rounded-xl text-sm font-extrabold">📚 読書</button>
         <button type="button" data-list-cat="movies" class="list-cat-btn py-2.5 rounded-xl text-sm font-extrabold">🎬 映画</button>
@@ -593,7 +665,6 @@
         <button type="button" data-list-cat="shopping" class="list-cat-btn py-2.5 rounded-xl text-sm font-extrabold">🛒 買い物</button>
       </div>
 
-      <!-- 買い物専用クイック追加＆フィルタ -->
       <div id="shopping-controls" class="hidden space-y-3">
         <div class="t-card card-emerald p-3.5 space-y-2.5">
           <input id="shop-quick-name" type="text" placeholder="買うものを入力（例: 牛乳、洗剤）" class="t-input w-full rounded-xl px-3.5 py-2.5" />
@@ -618,7 +689,6 @@
         </div>
       </div>
 
-      <!-- リスト本体 -->
       <div id="lists-container" class="space-y-3"></div>
     </section>
 
@@ -630,7 +700,6 @@
           <button id="diary-cancel-edit" type="button" class="hidden text-sm font-bold px-3 py-1 rounded-lg t-btn-secondary">キャンセル</button>
         </div>
 
-        <!-- 5段階気分スタンプ -->
         <div>
           <p class="text-xs font-bold mb-2" style="color:var(--text-sub);">今日の気分</p>
           <div class="grid grid-cols-5 gap-2">
@@ -716,7 +785,6 @@
         <button type="button" onclick="closeModal('settings-modal')" class="t-btn-secondary w-10 h-10 rounded-xl text-lg">✕</button>
       </div>
 
-      <!-- 基本設定 -->
       <div class="space-y-3.5">
         <div>
           <label for="setting-city" class="block text-sm font-extrabold mb-1.5">天気予報の地域</label>
@@ -749,7 +817,6 @@
         <button id="save-basic-settings-btn" type="button" class="t-btn-primary w-full py-3 rounded-xl text-base">設定を保存する</button>
       </div>
 
-      <!-- データ管理（バックアップ＆復元） -->
       <div class="pt-4 border-t space-y-2.5" style="border-color:var(--border-main);">
         <p class="text-sm font-extrabold">データ管理（スマホ内保存）</p>
         <div class="grid grid-cols-2 gap-2.5">
@@ -764,7 +831,7 @@
     </div>
   </div>
 
-  <!-- 2. ニュース詳細モーダル（本文自動取得） -->
+  <!-- 2. ニュース詳細モーダル -->
   <div id="news-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-3">
     <div class="t-card card-amber w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-4">
       <div class="flex items-start justify-between gap-2">
@@ -781,60 +848,7 @@
     </div>
   </div>
 
-  <!-- 3. 筋トレメニュー相談モーダル -->
-  <div id="workout-consult-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-3">
-    <div class="t-card card-magenta w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold">🤖 筋トレメニューを相談</h3>
-        <button type="button" onclick="closeModal('workout-consult-modal')" class="t-btn-secondary w-9 h-9 rounded-xl">✕</button>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs font-bold mb-1" style="color:var(--text-sub);">今日の体調</label>
-          <select id="consult-condition" class="t-input w-full rounded-xl px-3 py-2 text-sm">
-            <option value="light">軽めにしたい</option>
-            <option value="normal" selected>ふつう</option>
-            <option value="hard">しっかり追い込む</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1" style="color:var(--text-sub);">鍛えたい部位</label>
-          <select id="consult-part" class="t-input w-full rounded-xl px-3 py-2 text-sm">
-            <option value="full">全身バランス</option>
-            <option value="upper">上半身（胸・腕・背中）</option>
-            <option value="lower">下半身（脚・お尻）</option>
-            <option value="core">お腹・体幹</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1" style="color:var(--text-sub);">目安時間</label>
-          <select id="consult-time" class="t-input w-full rounded-xl px-3 py-2 text-sm">
-            <option value="5">5分（2種目）</option>
-            <option value="15" selected>15分（3種目）</option>
-            <option value="25">25分（4種目）</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1" style="color:var(--text-sub);">器具</label>
-          <select id="consult-equip" class="t-input w-full rounded-xl px-3 py-2 text-sm">
-            <option value="none" selected>器具なし（自重）</option>
-            <option value="dumbbell">ダンベルあり</option>
-          </select>
-        </div>
-      </div>
-
-      <button id="generate-workout-btn" type="button" class="t-btn-primary w-full py-3 rounded-xl text-base">おすすめメニューを提案してもらう</button>
-
-      <div id="consult-result-area" class="hidden space-y-3 pt-2 border-t" style="border-color:var(--border-main);">
-        <p class="text-sm font-extrabold" style="color:var(--c-magenta);">提案メニュー（「やり方」で図解を確認できます）</p>
-        <div id="consult-result-list" class="space-y-2"></div>
-        <button id="apply-consult-btn" type="button" class="t-btn-primary w-full py-3 rounded-xl text-base">このメニューを今日に追加する</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. 筋トレ種目ガイド一覧モーダル -->
+  <!-- 3. 筋トレ種目ガイド一覧モーダル -->
   <div id="workout-catalog-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-3">
     <div class="t-card card-magenta w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -845,7 +859,7 @@
     </div>
   </div>
 
-  <!-- 5. 筋トレ種目「やり方＆SVG図解」モーダル -->
+  <!-- 4. 筋トレ種目「やり方＆SVG図解」モーダル -->
   <div id="exercise-guide-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-3">
     <div class="t-card card-magenta w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-4">
       <div class="flex items-start justify-between gap-2">
@@ -857,16 +871,13 @@
         <button type="button" onclick="closeModal('exercise-guide-modal')" class="t-btn-secondary w-9 h-9 rounded-xl shrink-0">✕</button>
       </div>
 
-      <!-- SVGフォーム図解 -->
       <div id="guide-svg-box" class="t-sub rounded-2xl p-4 flex items-center justify-center"></div>
 
-      <!-- 手順 -->
       <div class="space-y-2">
         <p class="text-sm font-extrabold">やり方の手順</p>
         <ol id="guide-steps" class="space-y-1.5 text-sm font-bold list-decimal list-inside" style="color:var(--text-sub);"></ol>
       </div>
 
-      <!-- ポイント -->
       <div class="t-sub rounded-xl p-3 flex items-start gap-2">
         <span class="text-lg shrink-0">💡</span>
         <p id="guide-tip" class="text-sm font-bold" style="color:var(--text-main);"></p>
@@ -876,7 +887,7 @@
     </div>
   </div>
 
-  <!-- 6. リスト追加・編集モーダル（読書・映画・ドラマ） -->
+  <!-- 5. リスト追加・編集モーダル -->
   <div id="list-edit-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-3">
     <div class="t-card card-emerald w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -923,7 +934,7 @@
     </div>
   </div>
 
-  <!-- 7. 確認モーダル（confirm代替） -->
+  <!-- 6. 確認モーダル -->
   <div id="confirm-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div class="t-card w-full max-w-sm p-5 space-y-4">
       <p id="confirm-message" class="text-base font-extrabold leading-relaxed"></p>
@@ -937,16 +948,12 @@
   <!-- トースト通知 -->
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 px-4 py-2.5 rounded-xl text-sm font-extrabold shadow-lg whitespace-nowrap" style="background-color:var(--text-main); color:var(--bg-app);"></div>
 
-  <!-- =========================================================
-       アプリケーションロジック（完全単一ファイル）
-       ========================================================= -->
   <script>
     // =========================================================
     // 1. 定数・マスターデータ＆アプリ状態
     // =========================================================
     const LS_KEY = 'hiyori_app_data_v1';
 
-    // 全国主要18都市（Open-Meteo座標＋気象庁公式API地域コード）
     const CITIES = {
       sapporo:    { name: '札幌',   lat: 43.0618, lon: 141.3545, jma: '016000' },
       sendai:     { name: '仙台',   lat: 38.2682, lon: 140.8694, jma: '040000' },
@@ -975,6 +982,17 @@
       '山羊座 (12/22〜1/19)','水瓶座 (1/20〜2/18)','魚座 (2/19〜3/20)'
     ];
 
+    const NHK_NEWS_FEEDS = {
+      top:           'https://www.nhk.or.jp/rss/news/cat0.xml',
+      domestic:      'https://www.nhk.or.jp/rss/news/cat1.xml',
+      world:         'https://www.nhk.or.jp/rss/news/cat6.xml',
+      business:      'https://www.nhk.or.jp/rss/news/cat5.xml',
+      entertainment: 'https://www.nhk.or.jp/rss/news/cat2.xml',
+      sports:        'https://www.nhk.or.jp/rss/news/cat7.xml',
+      it:            'https://www.nhk.or.jp/rss/news/cat3.xml',
+      science:       'https://www.nhk.or.jp/rss/news/cat4.xml'
+    };
+
     const NEWS_FEEDS = {
       top:           { label: '主要',     url: 'https://news.yahoo.co.jp/rss/topics/top-picks.xml' },
       domestic:      { label: '国内',     url: 'https://news.yahoo.co.jp/rss/topics/domestic.xml' },
@@ -986,8 +1004,51 @@
       science:       { label: '科学',     url: 'https://news.yahoo.co.jp/rss/topics/science.xml' }
     };
 
-    // 筋トレ種目ガイド（全18種目）
+    const GOOGLE_NEWS_FEEDS = {
+      top:           'https://news.google.com/rss?hl=ja&gl=JP&ceid=JP:ja',
+      domestic:      'https://news.google.com/rss/headlines/section/topic/NATION?hl=ja&gl=JP&ceid=JP:ja',
+      world:         'https://news.google.com/rss/headlines/section/topic/WORLD?hl=ja&gl=JP&ceid=JP:ja',
+      business:      'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ja&gl=JP&ceid=JP:ja',
+      entertainment: 'https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=ja&gl=JP&ceid=JP:ja',
+      sports:        'https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ja&gl=JP&ceid=JP:ja',
+      it:            'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ja&gl=JP&ceid=JP:ja',
+      science:       'https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=ja&gl=JP&ceid=JP:ja'
+    };
+
+    const LIST_META = {
+      books:    { label: '読書',     card: 'card-emerald', statuses: ['積読・読みたい', '読書中', '読了'], hasProgress: false },
+      movies:   { label: '映画',     card: 'card-emerald', statuses: ['観たい', '鑑賞済み'], hasProgress: false },
+      dramas:   { label: 'ドラマ',   card: 'card-emerald', statuses: ['観たい', '視聴中', '完走'], hasProgress: true },
+      shopping: { label: '買い物',   card: 'card-emerald', statuses: ['未購入', '購入済み'], hasProgress: false }
+    };
+
+    const CORE4_WORKOUT_IDS = ['db_squat', 'db_row', 'knee_pushup', 'crunch'];
+
     const EXERCISES = [
+      {
+        id: 'db_squat', name: 'ゴブレットスクワット', sub: 'ダンベル1個を抱えて下半身＆体幹を強化',
+        part: 'lower', partLabel: '下半身', level: '初級', equip: 'dumbbell', reps: '10〜12回 × 2セット', pose: 'squat',
+        steps: ['ダンベル1個を胸の前で両手で縦に抱える', '足を肩幅より少し広く開き、お尻を後ろへ引いてしゃがむ', 'かかとで床を押して力強く立ち上がる'],
+        tip: '重りが前にあることで自然と姿勢が安定します。疲れている日は1周だけでもOK！'
+      },
+      {
+        id: 'db_row', name: 'ダンベルベントオーバーロウ', sub: '背中の引き締めと姿勢改善に最適',
+        part: 'upper', partLabel: '上半身・背中', level: '初級', equip: 'dumbbell', reps: '10〜12回 × 2セット', pose: 'squat',
+        steps: ['両手にダンベルを持ち、足を腰幅に開く', '背筋を伸ばしたまま上体を少し前傾させる', '肘を後ろへ引くようにダンベルを腰の横へ引き上げる'],
+        tip: '腕の力だけで引かず、肩甲骨を寄せる意識で背中に効かせます。'
+      },
+      {
+        id: 'knee_pushup', name: '膝つきプッシュアップ', sub: '胸・二の腕をバランスよく鍛える',
+        part: 'upper', partLabel: '上半身・胸/腕', level: '入門', equip: 'none', reps: '10〜15回 × 2セット', pose: 'pushup',
+        steps: ['床に膝をつき、肩幅より少し広く手をつく', '頭から膝までを一直線に保ちながら胸を床へ近づける', '胸と腕の力でゆっくり押し戻す'],
+        tip: '慣れたら通常の腕立て伏せにしてもOK。無理のない回数からコツコツ続けましょう。'
+      },
+      {
+        id: 'crunch', name: 'クランチ（腹筋）', sub: 'お腹を引き締める定番の体幹トレーニング',
+        part: 'core', partLabel: 'お腹・体幹', level: '入門', equip: 'none', reps: '15回 × 2セット', pose: 'crunch',
+        steps: ['仰向けに寝て膝を立て、手は胸の前か耳の横に添える', '息を吐きながら、おへそを覗き込むように上体を起こす', 'お腹が縮まったところで1秒止め、ゆっくり戻す'],
+        tip: '首を引っ張らず、背中を丸める意識で行うと首に負担がかかりません。'
+      },
       {
         id: 'squat', name: 'スクワット', sub: '太もも・お尻の基本トレーニング',
         part: 'lower', partLabel: '下半身', level: '初級', equip: 'none', reps: '15回 × 2セット', pose: 'squat',
@@ -1025,12 +1086,6 @@
         tip: '腰が落ちないように腹筋に力を入れ、呼吸を止めずに動作しましょう。'
       },
       {
-        id: 'knee_pushup', name: '膝つきプッシュアップ', sub: '初心者でも安心の胸・二の腕トレ',
-        part: 'upper', partLabel: '上半身', level: '入門', equip: 'none', reps: '12回 × 2セット', pose: 'pushup',
-        steps: ['床に膝をつき、肩幅より少し広く手をつく', '頭から膝までを一直線に保ちながら胸を床へ近づける', '胸と腕の力でゆっくり押し戻す'],
-        tip: 'お尻が後ろに残らないよう、体を斜め一直線に保つと胸に効きやすくなります。'
-      },
-      {
         id: 'chair_dips', name: 'リバースプッシュアップ', sub: '椅子を使って二の腕の裏を引き締める',
         part: 'upper', partLabel: '上半身', level: '初級', equip: 'none', reps: '12回 × 2セット', pose: 'dips',
         steps: ['安定した椅子やソファの縁に後ろ向きで手をつく', 'お尻を浮かせて足を前に出し、肘を曲げて体を下ろす', '二の腕の裏側を意識して肘を伸ばし、元の高さに戻る'],
@@ -1050,15 +1105,9 @@
       },
       {
         id: 'plank', name: 'プランク', sub: '体幹全体を鍛える定番アイソメトリック',
-        part: 'core', partLabel: 'お腹・体幹', level: '初級', equip: 'none', reps: '30〜45秒 × 2セット', pose: 'plank',
+        part: 'core', partLabel: 'お腹・体幹', level: '初級', equip: 'none', reps: '30秒 × 2セット', pose: 'plank',
         steps: ['肩の真下に肘をつき、前腕とつま先で体を支える', '頭・背中・お尻・かかとが一直線になる姿勢を作る', '自然な呼吸を続けながら、お腹を引き締めてキープする'],
         tip: '腰が反ったりお尻が高くなりすぎたりしないよう、おへそを背中に近づける意識で。'
-      },
-      {
-        id: 'crunch', name: 'クランチ（腹筋）', sub: 'お腹の上部を集中的に引き締める',
-        part: 'core', partLabel: 'お腹・体幹', level: '入門', equip: 'none', reps: '15回 × 2セット', pose: 'crunch',
-        steps: ['仰向けに寝て膝を立て、手は胸の前か耳の横に添える', '息を吐きながら、おへそを覗き込むように肩甲骨を床から浮かせる', 'お腹が縮まったところで1秒止め、ゆっくり戻す'],
-        tip: '首を引っ張らず、背中を丸める意識で行うと首に負担がかかりません。'
       },
       {
         id: 'leg_raise', name: 'レッグレイズ', sub: 'ぽっこり下腹にアプローチする種目',
@@ -1083,20 +1132,15 @@
         part: 'upper', partLabel: '上半身', level: '中級', equip: 'dumbbell', reps: '12回 × 2セット', pose: 'stand',
         steps: ['ダンベルを耳の横あたりに構え、背筋を伸ばす', '頭上へ向かってまっすぐ押し上げる', '耳の高さまでコントロールしながらゆっくり下ろす'],
         tip: '腰が反らないようお腹に力を入れ、肘を完全にロックせずに行います。'
-      },
-      {
-        id: 'db_row', name: 'ダンベルベントオーバーロウ', sub: '背中の引き締めと姿勢改善に最適',
-        part: 'upper', partLabel: '上半身', level: '中級', equip: 'dumbbell', reps: '12回 × 2セット', pose: 'squat',
-        steps: ['足を腰幅に開き、背筋を伸ばしたまま上体を45度ほど前傾させる', '肩甲骨を寄せるように、ダンベルを腰の横へ引き上げる', 'ゆっくり腕を伸ばして戻す'],
-        tip: '腕の力だけで引かず、肘を後ろへ引く意識で背中に効かせます。'
-      },
-      {
-        id: 'db_squat', name: 'ゴブレットスクワット', sub: 'ダンベルを抱えて下半身＆体幹を強化',
-        part: 'lower', partLabel: '下半身', level: '中級', equip: 'dumbbell', reps: '12回 × 2セット', pose: 'squat',
-        steps: ['ダンベル1本を胸の前で両手で縦に抱える', '胸を張ったまま、お尻を後ろへ引いて深くしゃがむ', 'かかとで床を押して力強く立ち上がる'],
-        tip: '重りが前にあることで自然と姿勢が安定し、深いスクワットがやりやすくなります。'
       }
     ];
+
+    function createDefaultWorkouts() {
+      return CORE4_WORKOUT_IDS.map(id => {
+        const ex = EXERCISES.find(e => e.id === id);
+        return { exId: ex.id, name: ex.name, reps: ex.reps, done: false };
+      });
+    }
 
     const state = {
       activeTab: 'home',
@@ -1116,7 +1160,6 @@
       activeNewsItem: null,
       newsBodyCache: {},
       selectedMealType: '朝食',
-      consultSuggestions: [],
       activeGuideExId: null,
       listCategory: 'books',
       shopFilter: 'all',
@@ -1161,6 +1204,83 @@
         .replace(/'/g, '&#39;');
     }
 
+    function cleanNewsText(htmlOrText) {
+      if (!htmlOrText) return '';
+      const div = document.createElement('div');
+      div.innerHTML = String(htmlOrText);
+      return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    window.closeModal = function(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    };
+
+    function showConfirm(message, onOk) {
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onOk;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function generatePwaIcon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        ctx.fillStyle = '#0F172A';
+        ctx.fillRect(0, 0, 180, 180);
+
+        ctx.fillStyle = '#F97316';
+        ctx.beginPath();
+        ctx.moveTo(40, 30);
+        ctx.lineTo(86, 30);
+        ctx.bezierCurveTo(132, 30, 150, 56, 150, 90);
+        ctx.bezierCurveTo(150, 124, 132, 150, 86, 150);
+        ctx.lineTo(40, 150);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(94, 78, 13, 0, Math.PI * 2);
+        ctx.arc(124, 78, 13, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath();
+        ctx.arc(97, 78, 7, 0, Math.PI * 2);
+        ctx.arc(127, 78, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        const dataUrl = canvas.toDataURL('image/png');
+        let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
+        if (!appleLink) {
+          appleLink = document.createElement('link');
+          appleLink.rel = 'apple-touch-icon';
+          document.head.appendChild(appleLink);
+        }
+        appleLink.href = dataUrl;
+      } catch (e) {
+        // アイコン生成失敗時は無視
+      }
+    }
+
     function loadAll() {
       state.selectedDate = getTodayStr();
       try {
@@ -1193,80 +1313,98 @@
 
     function getLog(dateStr) {
       if (!state.dailyLogs[dateStr]) {
-        state.dailyLogs[dateStr] = { weight: null, water: 0, meals: [], workouts: [] };
+        state.dailyLogs[dateStr] = {
+          weight: null,
+          water: 0,
+          meals: [],
+          exercises: [],
+          workouts: createDefaultWorkouts(),
+          alcohol: [],
+          sobrietyMark: false
+        };
       }
       const log = state.dailyLogs[dateStr];
       if (!Array.isArray(log.meals)) log.meals = [];
-      if (!Array.isArray(log.workouts)) log.workouts = [];
+      if (!Array.isArray(log.exercises)) log.exercises = [];
+      if (!Array.isArray(log.workouts)) log.workouts = createDefaultWorkouts();
+      if (!Array.isArray(log.alcohol)) log.alcohol = [];
       if (typeof log.water !== 'number') log.water = 0;
       return log;
     }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove('opacity-0');
-      el.classList.add('opacity-100');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove('opacity-100');
-        el.classList.add('opacity-0');
-      }, 2200);
-    }
+    const MEAL_KCAL_TABLE = [
+      { keys: ['おにぎり', '塩むすび'], kcal: 180, label: 'おにぎり1個目安' },
+      { keys: ['鮭おにぎり', '梅おにぎり', 'ツナマヨ'], kcal: 210, label: '具入りおにぎり目安' },
+      { keys: ['白米', 'ごはん', 'ライス', 'ご飯'], kcal: 250, label: 'ごはん1膳目安' },
+      { keys: ['カレー', 'カレーライス'], kcal: 750, label: 'カレーライス1皿目安' },
+      { keys: ['ラーメン', '中華そば'], kcal: 550, label: 'ラーメン1杯目安' },
+      { keys: ['うどん', 'かけうどん'], kcal: 320, label: 'うどん1杯目安' },
+      { keys: ['そば', 'ざるそば'], kcal: 360, label: 'そば1人前目安' },
+      { keys: ['パスタ', 'スパゲティ'], kcal: 620, label: 'パスタ1皿目安' },
+      { keys: ['チャーハン', '炒飯', '焼き飯'], kcal: 700, label: 'チャーハン1人前目安' },
+      { keys: ['丼', '親子丼', '牛丼', 'カツ丼', '天丼'], kcal: 720, label: '丼もの1杯目安' },
+      { keys: ['トースト', '食パン'], kcal: 170, label: '食パン1枚目安' },
+      { keys: ['パン', '菓子パン', 'メロンパン', 'クロワッサン'], kcal: 320, label: 'パン1個目安' },
+      { keys: ['サンドイッチ'], kcal: 380, label: 'サンドイッチ目安' },
+      { keys: ['味噌汁', 'みそ汁', 'スープ'], kcal: 60, label: '汁もの1杯目安' },
+      { keys: ['サラダ'], kcal: 90, label: 'サラダ1皿目安' },
+      { keys: ['からあげ', '唐揚げ'], kcal: 240, label: '唐揚げ数個目安' },
+      { keys: ['ハンバーグ'], kcal: 420, label: 'ハンバーグ1個目安' },
+      { keys: ['焼き魚', '鮭', 'サバ', '鯖', '魚'], kcal: 220, label: '魚料理1切れ目安' },
+      { keys: ['鶏むね', 'ささみ', 'サラダチキン'], kcal: 130, label: '鶏むね・ささみ目安' },
+      { keys: ['卵', 'たまご', 'ゆで卵', '目玉焼き', '卵焼き'], kcal: 110, label: '卵料理目安' },
+      { keys: ['納豆'], kcal: 100, label: '納豆1パック目安' },
+      { keys: ['豆腐', '冷奴', '湯豆腐'], kcal: 110, label: '豆腐目安' },
+      { keys: ['ヨーグルト'], kcal: 90, label: 'ヨーグルト1食目安' },
+      { keys: ['バナナ'], kcal: 90, label: 'バナナ1本目安' },
+      { keys: ['りんご', 'リンゴ'], kcal: 130, label: 'りんご1個目安' },
+      { keys: ['プロテイン'], kcal: 120, label: 'プロテイン1杯目安' },
+      { keys: ['コーヒー', 'カフェラテ', 'ラテ'], kcal: 90, label: 'ドリンク目安' },
+      { keys: ['スイーツ', 'ケーキ', 'プリン', 'アイス', 'チョコ', 'クッキー', 'お菓子'], kcal: 260, label: 'おやつ・スイーツ目安' },
+      { keys: ['弁当', 'お弁当'], kcal: 650, label: 'お弁当1食目安' }
+    ];
 
-    function showConfirm(msg, onOk) {
-      document.getElementById('confirm-message').textContent = msg;
-      confirmCallback = onOk;
-      document.getElementById('confirm-modal').classList.remove('hidden');
-    }
+    function estimateMealKcal(name) {
+      const q = String(name || '').trim().toLowerCase();
+      if (!q) return null;
 
-    window.closeModal = function(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-    };
+      let mult = 1;
+      let modNote = '';
+      if (q.includes('大盛') || q.includes('特盛') || q.includes('2個') || q.includes('2杯') || q.includes('2枚')) {
+        mult = 1.4;
+        modNote = '（多め補正）';
+      } else if (q.includes('ハーフ') || q.includes('半分') || q.includes('少なめ') || q.includes('ミニ')) {
+        mult = 0.65;
+        modNote = '（少なめ補正）';
+      }
 
-    // B-1「D」キャラ（オレンジ×ダークネイビー）のホーム画面アイコン＆ファビコン生成
-    function generatePwaIcon() {
-      try {
-        const svg = `
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
-            <rect width="180" height="180" rx="40" fill="#0F172A"/>
-            <path d="M40 30 L86 30 C131 30 149 56 149 90 C149 124 131 150 86 150 L40 150 Z" fill="#F97316"/>
-            <circle cx="94" cy="77" r="13.5" fill="#FFFFFF"/>
-            <circle cx="97" cy="77" r="7.2" fill="#0F172A"/>
-            <circle cx="124" cy="77" r="13.5" fill="#FFFFFF"/>
-            <circle cx="127" cy="77" r="7.2" fill="#0F172A"/>
-          </svg>
-        `.trim();
-        const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-
-        let fav = document.querySelector('link[rel="icon"]');
-        if (!fav) {
-          fav = document.createElement('link');
-          fav.rel = 'icon';
-          document.head.appendChild(fav);
+      for (const entry of MEAL_KCAL_TABLE) {
+        if (entry.keys.some(k => q.includes(k.toLowerCase()))) {
+          const val = Math.round((entry.kcal * mult) / 10) * 10;
+          return { kcal: val, reason: `${entry.label}${modNote}` };
         }
-        fav.href = url;
+      }
 
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          c.width = 180;
-          c.height = 180;
-          c.getContext('2d').drawImage(img, 0, 0, 180, 180);
-          const png = c.toDataURL('image/png');
-          let apple = document.querySelector('link[rel="apple-touch-icon"]');
-          if (!apple) {
-            apple = document.createElement('link');
-            apple.rel = 'apple-touch-icon';
-            document.head.appendChild(apple);
-          }
-          apple.href = png;
-        };
-        img.src = url;
-      } catch (e) {
-        // アイコン生成に失敗しても本体動作に影響なし
+      return { kcal: Math.round(350 * mult), reason: `一般メニュー目安${modNote}` };
+    }
+
+    function autoFillMealKcal(force = false) {
+      const nameVal = document.getElementById('meal-name-input').value.trim();
+      const kcalEl = document.getElementById('meal-kcal-input');
+      const hintEl = document.getElementById('meal-auto-kcal-hint');
+
+      if (!nameVal) {
+        hintEl.textContent = '料理名を入れると目安kcalを自動計算します';
+        if (force) kcalEl.value = '';
+        return;
+      }
+
+      const est = estimateMealKcal(nameVal);
+      if (!est) return;
+      hintEl.textContent = `自動推定: ${est.reason} → ${est.kcal} kcal`;
+      if (force || kcalEl.dataset.autoFilled === 'true' || kcalEl.value === '') {
+        kcalEl.value = String(est.kcal);
+        kcalEl.dataset.autoFilled = 'true';
       }
     }
 
@@ -1301,11 +1439,42 @@
       const h = new Date().getHours();
       const greet = h < 5 ? 'おやすみなさい' : h < 11 ? 'おはようございます' : h < 17 ? 'こんにちは' : 'こんばんは';
       document.getElementById('header-greeting').textContent = `DLOG • ${greet}`;
+      updateHeaderMascot(state.activeTab);
+    }
+
+    function updateHeaderMascot(tab) {
+      // 各タブで黒目の位置（dx, dy）を少し変えてキョロッとさせ、軽く弾ませる
+      const gazeMap = {
+        home:  { dx: 2.0,  dy: 0.0 },
+        news:  { dx: 2.8,  dy: -1.5 },
+        log:   { dx: -1.5, dy: 2.0 },
+        lists: { dx: 0.5,  dy: -2.2 },
+        diary: { dx: -2.5, dy: -1.0 }
+      };
+      const g = gazeMap[tab] || gazeMap.home;
+      const pupilL = document.getElementById('header-pupil-l');
+      const pupilR = document.getElementById('header-pupil-r');
+      if (pupilL) {
+        pupilL.setAttribute('cx', String(52 + g.dx));
+        pupilL.setAttribute('cy', String(43 + g.dy));
+      }
+      if (pupilR) {
+        pupilR.setAttribute('cx', String(69 + g.dx));
+        pupilR.setAttribute('cy', String(43 + g.dy));
+      }
+
+      const badge = document.getElementById('header-logo-badge');
+      if (badge) {
+        badge.classList.remove('mascot-hop');
+        void badge.offsetWidth;
+        badge.classList.add('mascot-hop');
+      }
     }
 
     window.switchTab = function(tab) {
       state.activeTab = tab;
       document.documentElement.setAttribute('data-tab', tab);
+      updateHeaderMascot(tab);
 
       document.querySelectorAll('.tab-panel').forEach(p => {
         p.classList.toggle('hidden', p.id !== `tab-${tab}`);
@@ -1318,12 +1487,16 @@
         renderLogTab();
       } else if (tab === 'home') {
         renderHomeSummary();
+      } else if (tab === 'lists') {
+        renderListsTab();
+      } else if (tab === 'diary') {
+        renderDiaryTab();
       }
       window.scrollTo({ top: 0, behavior: 'instant' });
     };
 
     // =========================================================
-    // 4. 天気予報（Open-Meteo ＋ 気象庁公式APIフォールバック）＆おすすめコーデ
+    // 4. 天気予報＆おすすめコーデ
     // =========================================================
     function getWeatherInfo(code) {
       if (code === 0) return { icon: '☀️', desc: '快晴' };
@@ -1416,7 +1589,6 @@
           ]
         });
       } catch (e) {
-        // Open-Meteo失敗時は気象庁公式APIへ自動フォールバック
         try {
           const jmaData = await fetchWeatherFromJMA(city);
           jmaData.nowDesc = `${city.name} • ${jmaData.nowDesc}`;
@@ -1575,54 +1747,49 @@
     // =========================================================
     // 6. ホーム画面「今日の記録サマリー」
     // =========================================================
+    function calcSobrietyStreak() {
+      let streak = 0;
+      let cursor = getTodayStr();
+      const todayLog = getLog(cursor);
+      if (todayLog.alcohol && todayLog.alcohol.length > 0) return 0;
+
+      for (let i = 0; i < 365; i++) {
+        const log = state.dailyLogs[cursor];
+        const hasDrink = Array.isArray(log?.alcohol) && log.alcohol.length > 0;
+        if (hasDrink) break;
+        const hasAnyData = log && (
+          log.sobrietyMark ||
+          log.weight !== null ||
+          (log.water || 0) > 0 ||
+          (log.meals && log.meals.length > 0) ||
+          (log.exercises && log.exercises.length > 0) ||
+          (log.workouts && log.workouts.some(w => w.done))
+        );
+        if (i === 0 || hasAnyData) {
+          streak++;
+        } else if (i > 1) {
+          break;
+        }
+        cursor = shiftDate(cursor, -1);
+      }
+      return streak;
+    }
+
     function renderHomeSummary() {
       const log = getLog(getTodayStr());
-      document.getElementById('sum-weight').textContent = log.weight !== null ? `${log.weight} kg` : '-- kg';
       document.getElementById('sum-water').textContent = `${log.water || 0} ml`;
       document.getElementById('sum-meals').textContent = `${log.meals.length} 件`;
+      const totalMins = (log.exercises || []).reduce((s, ex) => s + (Number(ex.mins) || 0), 0);
       const doneW = log.workouts.filter(w => w.done).length;
-      document.getElementById('sum-workout').textContent = `${doneW} / ${log.workouts.length}`;
+      document.getElementById('sum-workout').textContent = `${totalMins}分 • ${doneW}/${log.workouts.length}`;
+      const streak = calcSobrietyStreak();
+      const hasDrinkToday = (log.alcohol || []).length > 0;
+      document.getElementById('sum-alcohol').textContent = hasDrinkToday ? '飲酒記録あり' : `禁酒 ${streak}日`;
     }
 
     // =========================================================
-    // 7. 最新ニュース取得（NHKニュース最優先 → Yahoo! → Google）
+    // 7. ニュース取得・一覧・本文抽出モーダル
     // =========================================================
-    // NHKニュース公式RSS（要約文つきで即座に綺麗に表示可能）
-    const NHK_NEWS_FEEDS = {
-      top:           'https://www.nhk.or.jp/rss/news/cat0.xml',
-      domestic:      'https://www.nhk.or.jp/rss/news/cat1.xml',
-      world:         'https://www.nhk.or.jp/rss/news/cat6.xml',
-      business:      'https://www.nhk.or.jp/rss/news/cat5.xml',
-      entertainment: 'https://www.nhk.or.jp/rss/news/cat2.xml',
-      sports:        'https://www.nhk.or.jp/rss/news/cat7.xml',
-      it:            'https://www.nhk.or.jp/rss/news/cat3.xml',
-      science:       'https://www.nhk.or.jp/rss/news/cat3.xml'
-    };
-
-    // Googleニュース日本語版RSS（最終フォールバック用）
-    const GOOGLE_NEWS_FEEDS = {
-      top:           'https://news.google.com/rss?hl=ja&gl=JP&ceid=JP:ja',
-      domestic:      'https://news.google.com/rss/headlines/section/topic/NATION?hl=ja&gl=JP&ceid=JP:ja',
-      world:         'https://news.google.com/rss/headlines/section/topic/WORLD?hl=ja&gl=JP&ceid=JP:ja',
-      business:      'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ja&gl=JP&ceid=JP:ja',
-      entertainment: 'https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=ja&gl=JP&ceid=JP:ja',
-      sports:        'https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ja&gl=JP&ceid=JP:ja',
-      it:            'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ja&gl=JP&ceid=JP:ja',
-      science:       'https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=ja&gl=JP&ceid=JP:ja'
-    };
-
-    // HTMLタグ・実体参照を除去して綺麗なテキストに整える
-    function cleanNewsText(raw) {
-      if (!raw) return '';
-      const tmp = document.createElement('div');
-      tmp.innerHTML = String(raw);
-      return (tmp.textContent || tmp.innerText || '')
-        .replace(/\u00A0/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    // 説明文・本文がタイトルと重複していないか判定（Googleニュース等の重複対策）
     function isDuplicateDesc(title, desc) {
       if (!desc) return true;
       const norm = (s) => s
@@ -1643,7 +1810,6 @@
       return false;
     }
 
-    // タイムアウト付きシンプルfetch（CORSプリフライトを誘発しない設定）
     async function fetchWithTimeout(url, timeoutMs = 8000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -1654,7 +1820,6 @@
       }
     }
 
-    // 複数プロキシを並列実行し、最も早く有効なテキストを返したものを採用
     async function fetchTextWithProxy(targetUrl) {
       const encoded = encodeURIComponent(targetUrl);
       const tasks = [
@@ -1699,7 +1864,6 @@
       });
     }
 
-    // rss2json（CORS完全対応のJSON API・鮮度チェック付き）
     async function fetchViaRss2Json(rssUrl, catLabel, requireFresh = true) {
       const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
       const res = await fetchWithTimeout(apiUrl, 8000);
@@ -1727,7 +1891,6 @@
         };
       }).filter(x => x.title).sort((a, b) => b.ts - a.ts);
 
-      // 古いキャッシュ（7日以上前）が返ってきた場合はスキップ
       if (requireFresh && items.length && (Date.now() - items[0].ts > 7 * 24 * 60 * 60 * 1000)) {
         throw new Error('rss2json stale cache');
       }
@@ -1773,7 +1936,6 @@
       state.newsCategory = cat;
       const listEl = document.getElementById('news-list');
 
-      // カテゴリボタンの見た目更新
       document.querySelectorAll('.news-cat-btn').forEach(btn => {
         const active = btn.dataset.cat === cat;
         btn.classList.toggle('t-btn-primary', active);
@@ -1794,7 +1956,6 @@
       let items = null;
       let sourceName = 'NHKニュース';
 
-      // NHKニュースを最優先（公式要約付き）、取得できない場合のみYahoo!→Googleへフォールバック
       const attempts = [
         async () => {
           const xml = await fetchTextWithProxy(nhkUrl);
@@ -1872,7 +2033,6 @@
       }).join('');
     }
 
-    // 記事HTMLからタイトルと重複しない本文段落を綺麗に抽出
     function extractArticleParagraphs(html, title) {
       const doc = new DOMParser().parseFromString(html, 'text/html');
       doc.querySelectorAll('script, style, nav, header, footer, aside, noscript').forEach(el => el.remove());
@@ -1902,7 +2062,6 @@
 
       if (collected.length) return collected;
 
-      // 段落が取れない場合のみ、タイトルと重複しないメタ要約を確認
       const metaDesc = cleanNewsText(
         doc.querySelector('meta[property="og:description"]')?.getAttribute('content') ||
         doc.querySelector('meta[name="description"]')?.getAttribute('content') ||
@@ -1929,7 +2088,6 @@
       const bodyEl = document.getElementById('modal-news-body');
       document.getElementById('news-modal').classList.remove('hidden');
 
-      // 1. RSSにタイトルとは別の十分な公式要約文（NHKニュース等）がある場合は0秒で即表示
       const cleanDesc = cleanNewsText(item.desc || '');
       if (cleanDesc.length >= 20 && !isDuplicateDesc(item.title, cleanDesc)) {
         bodyEl.innerHTML = `
@@ -1939,19 +2097,16 @@
         return;
       }
 
-      // 2. キャッシュがあれば即表示
       if (state.newsBodyCache[item.id]) {
         bodyEl.innerHTML = state.newsBodyCache[item.id];
         return;
       }
 
-      // 3. Googleニュースの中継URLはプロキシ経由で本文取得できないため即座に案内
       if (item.link && item.link.includes('news.google.com/')) {
         bodyEl.innerHTML = `<p style="color:var(--text-sub);">この記事はアプリ内での本文取得に対応していません。下の「元記事を開く」から全文をご覧ください。</p>`;
         return;
       }
 
-      // 4. 元記事ページからタイトルと重複しない本文段落を抽出
       bodyEl.innerHTML = `<p style="color:var(--text-sub);">本文を読み込んでいます...</p>`;
       try {
         const html = await fetchTextWithProxy(item.link);
@@ -1980,7 +2135,7 @@
     }
 
     // =========================================================
-    // 8. 記録タブ（体重・水分・食事・筋トレ＆SVG図解）
+    // 8. 記録タブ（水分・食事・運動・筋トレ・アルコール・体重）
     // =========================================================
     function renderLogTab() {
       const dateStr = state.selectedDate;
@@ -1992,31 +2147,13 @@
 
       const log = getLog(dateStr);
 
-      // 体重
-      document.getElementById('weight-input').value = log.weight !== null ? log.weight : '';
-      const sortedDates = Object.keys(state.dailyLogs)
-        .filter(d => state.dailyLogs[d]?.weight !== null && state.dailyLogs[d]?.weight !== undefined && d < dateStr)
-        .sort();
-      const diffEl = document.getElementById('weight-diff-badge');
-      if (log.weight !== null && sortedDates.length > 0) {
-        const prevW = state.dailyLogs[sortedDates[sortedDates.length - 1]].weight;
-        const diff = Math.round((log.weight - prevW) * 10) / 10;
-        const sign = diff > 0 ? '+' : '';
-        diffEl.textContent = `前回比 ${sign}${diff.toFixed(1)} kg`;
-        diffEl.style.color = 'var(--c-magenta)';
-      } else {
-        diffEl.textContent = '前回比 --';
-        diffEl.style.color = 'var(--c-magenta)';
-      }
-      drawWeightChart();
-
-      // 水分
+      // ① 水分
       const goal = state.settings.waterGoal || 2000;
       const pct = Math.min(100, Math.round((log.water / goal) * 100));
       document.getElementById('water-progress-text').textContent = `${log.water} / ${goal} ml (${pct}%)`;
       document.getElementById('water-bar').style.width = `${pct}%`;
 
-      // 食事
+      // ② 食事
       const totalKcal = log.meals.reduce((s, m) => s + (Number(m.kcal) || 0), 0);
       document.getElementById('meal-total-kcal').textContent = `合計 ${totalKcal} kcal`;
       const mealEl = document.getElementById('meal-list');
@@ -2035,12 +2172,30 @@
         `).join('');
       }
 
-      // 筋トレ
+      // ③ 運動（分数ベース）
+      const totalMins = (log.exercises || []).reduce((s, ex) => s + (Number(ex.mins) || 0), 0);
+      document.getElementById('exercise-total-mins').textContent = `合計 ${totalMins} 分`;
+      const exEl = document.getElementById('exercise-list');
+      if (!log.exercises.length) {
+        exEl.innerHTML = `<p class="text-sm font-bold text-center py-2" style="color:var(--text-muted);">ウォーキングやストレッチなどを分数で記録できます</p>`;
+      } else {
+        exEl.innerHTML = log.exercises.map((ex, idx) => `
+          <div class="t-sub rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-sm font-extrabold">${escapeHtml(ex.name)}</span>
+              <span class="text-xs font-extrabold ml-2 px-2 py-0.5 rounded-md" style="background:rgba(236,72,153,0.18); color:var(--c-magenta);">${ex.mins} 分</span>
+            </div>
+            <button type="button" onclick="deleteExercise(${idx})" class="text-sm font-bold px-2 py-1" style="color:var(--text-muted);">✕</button>
+          </div>
+        `).join('');
+      }
+
+      // ④ 筋トレ
       const doneW = log.workouts.filter(w => w.done).length;
       document.getElementById('workout-progress-badge').textContent = `${doneW} / ${log.workouts.length} 完了`;
       const wEl = document.getElementById('workout-list');
       if (!log.workouts.length) {
-        wEl.innerHTML = `<p class="text-sm font-bold text-center py-2" style="color:var(--text-muted);">「メニューを相談」または「種目ガイド」から追加できます</p>`;
+        wEl.innerHTML = `<p class="text-sm font-bold text-center py-2" style="color:var(--text-muted);">「定番4種目をセット」からいつでも呼び出せます</p>`;
       } else {
         wEl.innerHTML = log.workouts.map((w, idx) => `
           <div class="t-sub rounded-xl p-3 flex items-center justify-between gap-2 ${w.done ? 'opacity-65' : ''}">
@@ -2058,6 +2213,56 @@
           </div>
         `).join('');
       }
+
+      // ⑤ アルコール・禁酒記録
+      const streak = calcSobrietyStreak();
+      const hasDrink = log.alcohol.length > 0;
+      document.getElementById('sobriety-streak-badge').textContent = hasDrink ? '飲酒記録あり' : `禁酒継続 ${streak}日`;
+      const statusEl = document.getElementById('alcohol-day-status');
+      const detailEl = document.getElementById('alcohol-day-detail');
+      if (hasDrink) {
+        statusEl.textContent = 'この日のステータス：飲酒記録あり';
+        detailEl.textContent = 'また明日から禁酒リセット＆リスタートしていきましょう！';
+      } else if (log.sobrietyMark) {
+        statusEl.textContent = 'この日のステータス：禁酒達成 ✓';
+        detailEl.textContent = `素晴らしいです！現在 ${streak} 日連続で禁酒をキープ中。`;
+      } else {
+        statusEl.textContent = 'この日のステータス：ノンアルコール継続中';
+        detailEl.textContent = '「禁酒達成 ✓」を押すとこの日の禁酒スタンプを記録できます。';
+      }
+
+      const alcEl = document.getElementById('alcohol-list');
+      if (!log.alcohol.length) {
+        alcEl.innerHTML = '';
+      } else {
+        alcEl.innerHTML = log.alcohol.map((a, idx) => `
+          <div class="t-sub rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-md mr-1.5" style="background:rgba(236,72,153,0.18); color:var(--c-magenta);">🍺 ${escapeHtml(a.drink)}</span>
+              <span class="text-sm font-bold">${escapeHtml(a.amount || '記録あり')}</span>
+            </div>
+            <button type="button" onclick="deleteAlcohol(${idx})" class="text-sm font-bold px-2 py-1" style="color:var(--text-muted);">✕</button>
+          </div>
+        `).join('');
+      }
+
+      // ⑥ 体重（一番下）
+      document.getElementById('weight-input').value = log.weight !== null ? log.weight : '';
+      const sortedDates = Object.keys(state.dailyLogs)
+        .filter(d => state.dailyLogs[d]?.weight !== null && state.dailyLogs[d]?.weight !== undefined && d < dateStr)
+        .sort();
+      const diffEl = document.getElementById('weight-diff-badge');
+      if (log.weight !== null && sortedDates.length > 0) {
+        const prevW = state.dailyLogs[sortedDates[sortedDates.length - 1]].weight;
+        const diff = Math.round((log.weight - prevW) * 10) / 10;
+        const sign = diff > 0 ? '+' : '';
+        diffEl.textContent = `前回比 ${sign}${diff.toFixed(1)} kg`;
+        diffEl.style.color = 'var(--c-magenta)';
+      } else {
+        diffEl.textContent = '前回比 --';
+        diffEl.style.color = 'var(--c-magenta)';
+      }
+      drawWeightChart();
     }
 
     function drawWeightChart() {
@@ -2102,7 +2307,6 @@
       let maxV = Math.max(...vals) + 1;
       if (maxV - minV < 2) { minV -= 0.5; maxV += 0.5; }
 
-      // グリッド＆Y軸ラベル
       ctx.strokeStyle = gridColor;
       ctx.lineWidth = 1;
       ctx.fillStyle = textColor;
@@ -2124,7 +2328,6 @@
         return { x, y, ...e };
       });
 
-      // 折れ線
       ctx.strokeStyle = lineColor;
       ctx.lineWidth = 3;
       ctx.lineJoin = 'round';
@@ -2132,7 +2335,6 @@
       pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
       ctx.stroke();
 
-      // 点とラベル
       pts.forEach((p, i) => {
         ctx.fillStyle = lineColor;
         ctx.beginPath();
@@ -2155,7 +2357,6 @@
       });
     }
 
-    // 水分操作
     window.addWater = function(amount) {
       const log = getLog(state.selectedDate);
       log.water = Math.max(0, (log.water || 0) + amount);
@@ -2176,7 +2377,6 @@
       });
     };
 
-    // 食事削除
     window.deleteMeal = function(idx) {
       const log = getLog(state.selectedDate);
       log.meals.splice(idx, 1);
@@ -2185,7 +2385,31 @@
       renderHomeSummary();
     };
 
-    // 筋トレチェック切替＆削除
+    window.quickAddExercise = function(name, mins) {
+      const log = getLog(state.selectedDate);
+      log.exercises.push({ name, mins });
+      saveAll();
+      renderLogTab();
+      renderHomeSummary();
+      showToast(`${name} ${mins}分 を記録しました`);
+    };
+
+    window.deleteExercise = function(idx) {
+      const log = getLog(state.selectedDate);
+      log.exercises.splice(idx, 1);
+      saveAll();
+      renderLogTab();
+      renderHomeSummary();
+    };
+
+    window.deleteAlcohol = function(idx) {
+      const log = getLog(state.selectedDate);
+      log.alcohol.splice(idx, 1);
+      saveAll();
+      renderLogTab();
+      renderHomeSummary();
+    };
+
     window.toggleWorkout = function(idx) {
       const log = getLog(state.selectedDate);
       if (!log.workouts[idx]) return;
@@ -2203,7 +2427,6 @@
       renderHomeSummary();
     };
 
-    // 筋トレSVGフォーム図解
     function getExerciseSvg(pose) {
       const stroke = 'var(--c-magenta)';
       const head = 'var(--text-main)';
@@ -2253,26 +2476,44 @@
           <path d="M138 56 Q146 38 134 26" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
         `,
         dips: `
-          <rect x="28" y="64" width="38" height="44" rx="4" fill="none" stroke="${floor}" stroke-width="3"/>
           <line x1="20" y1="108" x2="180" y2="108" stroke="${floor}" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="96" cy="36" r="9" fill="${head}"/>
-          <path d="M96 46 L96 76 L138 76 L154 106" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M94 52 L66 64" fill="none" stroke="${stroke}" stroke-width="5" stroke-linecap="round"/>
+          <rect x="116" y="64" width="38" height="8" rx="3" fill="${floor}"/>
+          <circle cx="84" cy="36" r="9" fill="${head}"/>
+          <path d="M84 46 L92 78 L126 72 M92 78 L52 104" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         `,
         prone: `
           <line x1="20" y1="104" x2="180" y2="104" stroke="${floor}" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="144" cy="70" r="9" fill="${head}"/>
-          <path d="M40 100 L102 98 Q124 94 136 78" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round"/>
-          <path d="M134 60 L146 46" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="136" cy="58" r="9" fill="${head}"/>
+          <path d="M44 100 L96 96 L128 66" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         `,
         stand: `
           <line x1="20" y1="108" x2="180" y2="108" stroke="${floor}" stroke-width="3" stroke-linecap="round"/>
           <circle cx="100" cy="24" r="10" fill="${head}"/>
-          <path d="M100 34 L100 72 M100 72 L90 106 M100 72 L110 106" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round"/>
-          <path d="M100 44 L78 58 L74 38 M100 44 L122 58 L126 38" fill="none" stroke="${stroke}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M100 34 L100 72 L86 106 M100 72 L114 106" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M100 44 L80 62 L84 36 M100 44 L120 62 L116 36" fill="none" stroke="${stroke}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
         `
       };
-      return `<svg viewBox="0 0 200 120" class="w-full max-w-[240px] h-auto">${poses[pose] || poses.stand}</svg>`;
+      return `<svg viewBox="0 0 200 120" class="w-48 h-28" aria-hidden="true">${poses[pose] || poses.stand}</svg>`;
+    }
+
+    function renderWorkoutCatalog() {
+      const listEl = document.getElementById('workout-catalog-list');
+      listEl.innerHTML = EXERCISES.map(ex => `
+        <div class="t-sub rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-md" style="background:rgba(236,72,153,0.18); color:var(--c-magenta);">${escapeHtml(ex.partLabel)}</span>
+              <span class="text-xs font-bold" style="color:var(--text-muted);">${escapeHtml(ex.level)}</span>
+            </div>
+            <p class="text-sm font-extrabold mt-1">${escapeHtml(ex.name)}</p>
+            <p class="text-xs font-bold" style="color:var(--text-sub);">${escapeHtml(ex.reps)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="openExerciseGuide('${ex.id}')" class="t-btn-secondary px-2.5 py-1.5 rounded-lg text-xs">やり方</button>
+            <button type="button" onclick="addExerciseToToday('${ex.id}')" class="t-btn-primary px-3 py-1.5 rounded-lg text-xs">追加</button>
+          </div>
+        </div>
+      `).join('');
     }
 
     window.openExerciseGuide = function(exId) {
@@ -2288,7 +2529,7 @@
       document.getElementById('exercise-guide-modal').classList.remove('hidden');
     };
 
-    function addExerciseToToday(exId) {
+    window.addExerciseToToday = function(exId) {
       const ex = EXERCISES.find(e => e.id === exId);
       if (!ex) return;
       const log = getLog(state.selectedDate);
@@ -2296,48 +2537,19 @@
       saveAll();
       renderLogTab();
       renderHomeSummary();
-      showToast(`「${ex.name}」を追加しました`);
-    }
-
-    function renderWorkoutCatalog() {
-      const el = document.getElementById('workout-catalog-list');
-      el.innerHTML = EXERCISES.map(ex => `
-        <div class="t-sub rounded-xl p-3 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-xs font-extrabold px-2 py-0.5 rounded-md" style="background:rgba(236,72,153,0.18); color:var(--c-magenta);">${ex.partLabel}</span>
-              <span class="text-xs font-bold" style="color:var(--text-muted);">${ex.level}</span>
-            </div>
-            <p class="text-sm font-extrabold mt-1">${escapeHtml(ex.name)}</p>
-            <p class="text-xs font-bold" style="color:var(--c-magenta);">${escapeHtml(ex.reps)}</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="openExerciseGuide('${ex.id}')" class="t-btn-secondary px-2.5 py-2 rounded-lg text-xs">やり方</button>
-            <button type="button" onclick="addExerciseToToday('${ex.id}')" class="t-btn-primary px-3 py-2 rounded-lg text-xs">追加</button>
-          </div>
-        </div>
-      `).join('');
-    }
-    window.addExerciseToToday = addExerciseToToday;
+      showToast(`${ex.name} を追加しました`);
+    };
 
     // =========================================================
     // 9. リストタブ（読書・映画・ドラマ・買い物）
     // =========================================================
-    const LIST_META = {
-      books:    { label: '読書',   card: 'card-emerald', statuses: ['読みたい', '読書中', '読了'],     hasProgress: false },
-      movies:   { label: '映画',   card: 'card-emerald', statuses: ['観たい', '鑑賞済み'],              hasProgress: false },
-      dramas:   { label: 'ドラマ', card: 'card-emerald', statuses: ['観たい', '視聴中', '完走'],       hasProgress: true },
-      shopping: { label: '買い物', card: 'card-emerald', statuses: [],                                  hasProgress: false }
-    };
-
     function renderListsTab() {
       const cat = state.listCategory;
-      const meta = LIST_META[cat];
+      const meta = LIST_META[cat] || LIST_META.books;
 
       document.querySelectorAll('.list-cat-btn').forEach(btn => {
         const active = btn.dataset.listCat === cat;
-        btn.classList.toggle('t-btn-primary', active);
-        btn.classList.toggle('t-btn-secondary', !active);
+        btn.className = `list-cat-btn py-2.5 rounded-xl text-sm font-extrabold ${active ? 't-btn-primary' : 't-btn-secondary'}`;
       });
 
       const isShop = cat === 'shopping';
@@ -2542,13 +2754,11 @@
     }
 
     function bindEvents() {
-      // テーマ切替
       document.getElementById('theme-toggle-btn').addEventListener('click', () => {
         applyTheme(state.settings.theme === 'dark' ? 'light' : 'dark');
         updateSettingsThemeBtns();
       });
 
-      // 設定モーダル開閉
       document.getElementById('open-settings-btn').addEventListener('click', () => {
         document.getElementById('setting-city').value = state.settings.city || 'kanazawa';
         document.getElementById('setting-zodiac').value = String(state.settings.zodiac || 0);
@@ -2581,7 +2791,6 @@
         showToast('設定を保存しました');
       });
 
-      // バックアップ書き出し・復元・初期化
       document.getElementById('export-json-btn').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify({
           settings: state.settings,
@@ -2634,7 +2843,6 @@
         });
       });
 
-      // 天気・星座セレクト変更
       document.getElementById('city-select').addEventListener('change', (e) => {
         state.settings.city = e.target.value;
         document.getElementById('setting-city').value = e.target.value;
@@ -2652,7 +2860,6 @@
         renderFortune();
       });
 
-      // ニュースカテゴリ＆更新＆ブックマーク
       document.querySelectorAll('.news-cat-btn').forEach(btn => {
         btn.addEventListener('click', () => fetchNews(btn.dataset.cat));
       });
@@ -2672,7 +2879,6 @@
         showToast(exists ? '保存を解除しました' : 'ニュースを保存しました');
       });
 
-      // 記録タブ：日付切替
       document.getElementById('log-prev-day').addEventListener('click', () => {
         state.selectedDate = shiftDate(state.selectedDate, -1);
         renderLogTab();
@@ -2682,7 +2888,6 @@
         renderLogTab();
       });
 
-      // 体重保存
       document.getElementById('save-weight-btn').addEventListener('click', () => {
         const val = parseFloat(document.getElementById('weight-input').value);
         if (isNaN(val) || val < 20 || val > 250) {
@@ -2697,7 +2902,7 @@
         showToast(`体重 ${log.weight}kg を保存しました`);
       });
 
-      // 食事区分＆追加
+      // 食事区分＆自動カロリー＆追加
       document.querySelectorAll('.meal-type-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.selectedMealType = btn.dataset.mealType;
@@ -2708,6 +2913,16 @@
           });
         });
       });
+      document.getElementById('meal-name-input').addEventListener('input', () => {
+        autoFillMealKcal(false);
+      });
+      document.getElementById('meal-kcal-input').addEventListener('input', (e) => {
+        e.target.dataset.autoFilled = 'false';
+      });
+      document.getElementById('meal-recalc-btn').addEventListener('click', () => {
+        autoFillMealKcal(true);
+        showToast('目安カロリーを再計算しました');
+      });
       document.getElementById('add-meal-btn').addEventListener('click', () => {
         const nameEl = document.getElementById('meal-name-input');
         const kcalEl = document.getElementById('meal-kcal-input');
@@ -2716,60 +2931,74 @@
           showToast('食べたものを入力してください');
           return;
         }
-        const kcal = parseInt(kcalEl.value, 10) || 0;
+        let kcal = parseInt(kcalEl.value, 10);
+        if (isNaN(kcal) || kcal < 0) {
+          const est = estimateMealKcal(name);
+          kcal = est ? est.kcal : 0;
+        }
         const log = getLog(state.selectedDate);
         log.meals.push({ type: state.selectedMealType, name, kcal });
         nameEl.value = '';
         kcalEl.value = '';
+        kcalEl.dataset.autoFilled = 'false';
+        document.getElementById('meal-auto-kcal-hint').textContent = '料理名を入れると目安kcalを自動計算します';
         saveAll();
         renderLogTab();
         renderHomeSummary();
-        showToast('食事を記録しました');
+        showToast(`食事を記録しました（${kcal} kcal）`);
       });
 
-      // 筋トレ相談＆ガイド
-      document.getElementById('open-workout-consult-btn').addEventListener('click', () => {
-        document.getElementById('consult-result-area').classList.add('hidden');
-        document.getElementById('workout-consult-modal').classList.remove('hidden');
-      });
-      document.getElementById('generate-workout-btn').addEventListener('click', () => {
-        const cond = document.getElementById('consult-condition').value;
-        const part = document.getElementById('consult-part').value;
-        const time = Number(document.getElementById('consult-time').value) || 15;
-        const equip = document.getElementById('consult-equip').value;
-        const count = time <= 5 ? 2 : time <= 15 ? 3 : 4;
-
-        let pool = EXERCISES.filter(e => (equip === 'dumbbell' ? true : e.equip === 'none'));
-        if (part !== 'full') pool = pool.filter(e => e.part === part);
-        if (cond === 'light') {
-          const easy = pool.filter(e => e.level === '入門' || e.level === '初級');
-          if (easy.length >= 2) pool = easy;
+      // 運動（分数）追加
+      document.getElementById('add-exercise-btn').addEventListener('click', () => {
+        const nameEl = document.getElementById('exercise-name-input');
+        const minsEl = document.getElementById('exercise-mins-input');
+        const name = nameEl.value.trim() || 'ウォーキング';
+        const mins = parseInt(minsEl.value, 10);
+        if (isNaN(mins) || mins <= 0) {
+          showToast('運動した時間（分）を入力してください');
+          return;
         }
-
-        const shuffled = [...pool].sort(() => Math.random() - 0.5);
-        state.consultSuggestions = shuffled.slice(0, count);
-
-        document.getElementById('consult-result-list').innerHTML = state.consultSuggestions.map(ex => `
-          <div class="t-sub rounded-xl p-3 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="text-sm font-extrabold">${escapeHtml(ex.name)}</p>
-              <p class="text-xs font-bold" style="color:var(--text-sub);">${escapeHtml(ex.partLabel)} • ${escapeHtml(ex.reps)}</p>
-            </div>
-            <button type="button" onclick="openExerciseGuide('${ex.id}')" class="t-btn-secondary px-2.5 py-1.5 rounded-lg text-xs shrink-0">やり方</button>
-          </div>
-        `).join('');
-        document.getElementById('consult-result-area').classList.remove('hidden');
-      });
-      document.getElementById('apply-consult-btn').addEventListener('click', () => {
         const log = getLog(state.selectedDate);
-        state.consultSuggestions.forEach(ex => {
-          log.workouts.push({ exId: ex.id, name: ex.name, reps: ex.reps, done: false });
-        });
+        log.exercises.push({ name, mins });
+        nameEl.value = '';
+        minsEl.value = '';
         saveAll();
         renderLogTab();
         renderHomeSummary();
-        closeModal('workout-consult-modal');
-        showToast(`${state.consultSuggestions.length}種目を追加しました`);
+        showToast(`${name} ${mins}分 を記録しました`);
+      });
+
+      // アルコール・禁酒記録
+      document.getElementById('mark-sobriety-btn').addEventListener('click', () => {
+        const log = getLog(state.selectedDate);
+        log.sobrietyMark = true;
+        saveAll();
+        renderLogTab();
+        renderHomeSummary();
+        showToast('禁酒達成を記録しました！ナイス継続！');
+      });
+      document.getElementById('add-alcohol-btn').addEventListener('click', () => {
+        const drink = document.getElementById('alcohol-drink-type').value;
+        const amountEl = document.getElementById('alcohol-amount-input');
+        const amount = amountEl.value.trim();
+        const log = getLog(state.selectedDate);
+        log.alcohol.push({ drink, amount });
+        log.sobrietyMark = false;
+        amountEl.value = '';
+        saveAll();
+        renderLogTab();
+        renderHomeSummary();
+        showToast(`${drink}を記録しました`);
+      });
+
+      // 筋トレ定番4種目セット＆ガイド
+      document.getElementById('load-core4-btn').addEventListener('click', () => {
+        const log = getLog(state.selectedDate);
+        log.workouts = createDefaultWorkouts();
+        saveAll();
+        renderLogTab();
+        renderHomeSummary();
+        showToast('定番4種目をセットしました');
       });
 
       document.getElementById('open-workout-catalog-btn').addEventListener('click', () => {
@@ -2820,7 +3049,6 @@
         showToast('リストを保存しました');
       });
 
-      // 買い物クイック追加・フィルタ・購入済み削除
       document.getElementById('shop-quick-add-btn').addEventListener('click', () => {
         const input = document.getElementById('shop-quick-name');
         const name = input.value.trim();
@@ -2900,13 +3128,11 @@
         if (fn) fn();
       });
 
-      // リサイズ時に体重グラフ再描画
       window.addEventListener('resize', () => {
         if (state.activeTab === 'log') drawWeightChart();
       });
     }
 
-    // 起動処理
     window.onload = function() {
       loadAll();
       generatePwaIcon();
